@@ -448,6 +448,42 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
 .announcement[data-state="unpublished"] .announcement-ornament i{animation:none;translate:0 0}
 @media(prefers-reduced-motion:reduce){.announcement-ornament i{animation:none!important}}
 
+
+/* Return announcement copy and ornament to the earlier clean treatment. */
+.announcement:before,.announcement:after{content:none!important;display:none!important}
+.announcement-title{display:flex;align-items:center;justify-content:center;gap:0;position:relative;z-index:2;text-shadow:none}
+.announcement-title small{display:none}
+.announcement-title strong{
+  font-family:inherit;font-size:clamp(17px,4.5vw,21px);font-weight:700;
+  letter-spacing:3px;color:#f4e8d0;background:none;
+  -webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:currentColor;filter:none;text-shadow:0 1px 1px #0008;
+}
+.announcement-ornament{
+  position:relative;z-index:2;width:auto;height:42px;display:flex;
+  align-items:center;justify-content:center;gap:3px;padding:0;
+  border:0;border-radius:0;background:none;box-shadow:none;overflow:hidden;
+}
+.announcement-ornament:before,.announcement-ornament:after{content:none!important;display:none!important}
+.announcement-ornament i{
+  display:block!important;position:relative;flex:none;width:9px;height:25px;
+  transform:skewY(-32deg);border:1px solid #e3c47f;border-radius:0;
+  background:linear-gradient(90deg,#4d381c,#e7c77d 45%,#765323);
+  box-shadow:inset 1px 0 #fff8,1px 2px 3px #000b;
+  transform-origin:center center;
+  animation:goldBarFloat 2.8s ease-in-out infinite;
+}
+.announcement-ornament i:nth-child(2){height:34px;width:11px;animation-delay:-.9s}
+.announcement-ornament i:nth-child(3){height:25px;animation-delay:-1.8s}
+.announcement-ornament.right{transform:scaleX(-1)}
+@keyframes goldBarFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -3px}
+}
+.announcement[data-state="unpublished"] .announcement-ornament i{animation:none;translate:0 0}
+@media(max-width:380px){.announcement-title strong{font-size:17px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){.announcement-ornament i{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -462,7 +498,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   <section id="marketPage">
     <header class="announcement">
   <span class="announcement-ornament left" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span class="announcement-title"><small>HUOYAN X · MARKET SIGNAL</small><strong class="announcement-status">今日代码已公布</strong></span>
+  <span class="announcement-title"><strong class="announcement-status">今日代码已公布</strong></span>
   <span class="announcement-ornament right" aria-hidden="true"><i></i><i></i><i></i></span>
 </header>
     <div class="winrate">截至 2026-12-11日，总胜率：<strong>66.7%</strong></div>
