@@ -145,6 +145,62 @@ html,body{background:#dce8f7;color:var(--xp-text);font-family:Tahoma,"Microsoft 
 @media(min-width:600px){.topline{margin-left:-28px;margin-right:-28px;padding-left:20px;padding-right:20px}}
 @media(max-width:360px){.profile-card{padding-left:11px;padding-right:11px}.profile-card:before{margin-left:-11px;margin-right:-11px}}
 
+
+/* Obsidian + champagne gold visual system: deep surfaces, restrained metallic highlights. */
+:root{--gold:#d8b56b;--gold-hi:#f5dfaa;--gold-deep:#8b672c;--ink:#f3ead8;--muted:#a99c84;--edge:#66502e;--red:#ed6666;--green:#53b987}
+html,body{background:#080a0d;color:var(--ink);font-family:Inter,"SF Pro Display",Tahoma,"Microsoft YaHei",sans-serif}
+body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#07080a 100%);background-attachment:fixed}
+.app{background:linear-gradient(180deg,rgba(25,25,26,.98),rgba(12,13,15,.99));border-left:1px solid #403521;border-right:1px solid #403521;box-shadow:0 0 50px #0008}
+.topline{margin:0 -16px 16px;padding:9px 13px;background:linear-gradient(180deg,#242321,#111214 75%);border-top:1px solid #6e5938;border-bottom:1px solid #6a512c;box-shadow:inset 0 1px #ffffff12,0 4px 14px #0008}
+.account{border:1px solid #9b7a42;border-radius:7px;background:linear-gradient(180deg,#5a4728 0%,#302719 48%,#1a1712 100%);color:#f5dfaa;padding:6px 11px;box-shadow:inset 0 1px 1px #fff5c0aa,inset 0 -2px 3px #0009,0 2px 5px #0009;font-weight:650}
+.avatar{border:1px solid #c6a35f;background:linear-gradient(145deg,#e8d29a,#74572c);box-shadow:inset 0 1px #fff9}
+.announcement{height:62px;border:1px solid #b18b49;border-radius:8px;background:linear-gradient(180deg,#5a4829 0%,#302719 22%,#171512 58%,#302719 100%);color:#f8e4b2;letter-spacing:3px;text-shadow:0 1px 1px #000,0 0 12px #d7ad5a55;box-shadow:inset 0 1px 1px #fff6d088,inset 0 -3px 5px #000c,0 5px 14px #0009;position:relative}
+.announcement:after{content:"";position:absolute;inset:3px;border:1px solid #e2c17b33;border-radius:5px;pointer-events:none}
+.chevrons{color:#f0cc7d;text-shadow:0 1px #000,2px 0 #8d6429}
+.winrate{color:#c9b995;margin-top:25px}
+.winrate strong{color:#f0c879;text-shadow:0 1px 1px #000,0 0 10px #d7a84c55}
+.rule{height:2px;background:linear-gradient(90deg,transparent,#8b6a37 18%,#e4c27d 50%,#8b6a37 82%,transparent);border:0;box-shadow:0 1px 5px #d2a34b33;margin-bottom:22px}
+.latest-note{color:#b9aa8d}
+.latest-note strong{color:#f2dfb5}
+.stock-list{gap:13px}
+.stock-card{position:relative;overflow:hidden;border:1px solid #80663a;border-radius:10px;background:linear-gradient(145deg,#30302e 0%,#1c1d1e 42%,#111214 100%);padding:14px 13px 13px;box-shadow:inset 0 1px 1px #ffffff22,inset 0 -2px 4px #000b,0 5px 12px #0008;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.stock-card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#f4dfa6aa,transparent);pointer-events:none}
+.stock-card:after{content:"";position:absolute;top:0;right:0;width:76px;height:76px;background:radial-gradient(circle at top right,#d9b66a12,transparent 70%);pointer-events:none}
+.stock-top,.stock-bottom{position:relative;z-index:1;gap:7px}
+.meta{color:#aa9d83;font-size:clamp(11px,3vw,14px)}
+.meta b{color:#f0dfbc;font-weight:600}
+.stock-code{color:#b9a77f}
+.latest-tag{border:1px solid #b58b45;border-radius:4px;background:linear-gradient(180deg,#f2d48e 0%,#bd8e3d 48%,#805a24 100%);color:#241a0c;font-weight:800;letter-spacing:.5px;box-shadow:inset 0 1px #fff9,inset 0 -1px #674619,0 1px 4px #0008}
+.price b{color:#f0d69d}
+.target{color:#b5a88f}
+.change.up{color:#62c795}
+.change.down{color:#f07878}
+.separator{height:1px;background:linear-gradient(90deg,transparent,#80633a,#c9a55f,#80633a,transparent);margin:17px 0 3px}
+.bottom-nav{background:linear-gradient(180deg,#252321 0%,#151516 48%,#0b0c0e 100%);border-top:1px solid #96733b;box-shadow:0 -4px 18px #000b,inset 0 1px #fff1}
+.nav-item{color:#8f836e;font-weight:500}
+.nav-item.active{color:#f0d18d;text-shadow:0 0 10px #d6ac5a55}
+.nav-item.active svg{filter:drop-shadow(0 0 4px #d4ad5d66)}
+.nav-item.active svg path:first-child{fill:#b98b43;stroke:#f4d99c}
+.nav-item:active{background:#ffffff0a}
+.mine-page{background:radial-gradient(ellipse at 50% 0%,#302619 0%,#171719 43%,#0b0c0e 100%);padding-top:17px}
+.profile-card{position:relative;overflow:hidden;min-height:0;margin-bottom:17px;padding:0 14px 19px;border:1px solid #96743e;border-radius:11px;background:linear-gradient(145deg,#34302a 0%,#1c1b19 45%,#111214 100%);box-shadow:inset 0 1px 1px #fff2,inset 0 -3px 6px #000c,0 8px 20px #0009}
+.profile-card:before{content:"账户资料";display:block;margin:0 -14px 17px;padding:10px 13px;color:#f4dfad;font-size:14px;font-weight:700;letter-spacing:1px;text-shadow:0 1px #000;background:linear-gradient(180deg,#6b542e 0%,#3b2e1c 48%,#211b13 100%);border-bottom:1px solid #9d7a40;box-shadow:inset 0 1px #fff3}
+.profile-mark{width:72px;height:72px;margin-bottom:11px;border:2px solid #d6b66f;outline:1px solid #6d542c;border-radius:50%;background:radial-gradient(circle at 32% 25%,#5c4a2c,#191715 72%);box-shadow:inset 0 2px 5px #fff2,0 4px 10px #000a;color:#e7c477;text-shadow:0 2px 3px #000;font-size:43px}
+.welcome{color:#b5a486}
+.username{color:#f4e3c0;text-shadow:0 1px #000}
+.vip-pill{border:1px solid #c39b4e;border-radius:6px;background:linear-gradient(180deg,#f3dda0 0%,#c69b4e 45%,#8b642b 100%);color:#24190a;padding:8px 15px;box-shadow:inset 0 1px #fff9,inset 0 -2px 3px #5b3e15,0 3px 7px #0008;text-shadow:0 1px #fff5;font-weight:800}
+.menu-card{border:1px solid #725a35;border-radius:9px;background:linear-gradient(145deg,#292827,#151618);box-shadow:inset 0 1px #fff2,0 6px 16px #0009;margin-bottom:17px}
+.menu-row{position:relative;min-height:62px;border:0;border-bottom:1px solid #4b3d29;background:linear-gradient(180deg,#292826 0%,#1b1b1b 100%);color:#e6d7b8;padding:10px 14px;font-size:15px;letter-spacing:.2px}
+.menu-row:last-child{border-bottom:0}
+.menu-row:active{background:linear-gradient(180deg,#403521,#282116)}
+.menu-icon{width:36px;height:36px;border:1px solid #8e703e;border-radius:7px!important;background:linear-gradient(145deg,#5a482a,#211b12)!important;color:#e4c27a!important;box-shadow:inset 0 1px #fff3,inset 0 -2px 3px #0009,0 2px 4px #0007;font-size:19px}
+.menu-row .arrow{color:#c5a25e;font-size:25px;text-shadow:0 1px #000}
+.logout{height:50px;border:1px solid #866b43;border-radius:7px;background:linear-gradient(180deg,#39302a 0%,#211a17 50%,#131213 100%);color:#e6c58b;font-size:15px;box-shadow:inset 0 1px #fff2,inset 0 -2px 4px #000b,0 4px 10px #0008}
+.logout:active{background:linear-gradient(#211a17,#39302a)}
+@media(min-width:600px){.topline{margin-left:-28px;margin-right:-28px;padding-left:20px;padding-right:20px}}
+@media(hover:hover){.stock-card:hover{transform:translateY(-3px);border-color:#c09a54;box-shadow:inset 0 1px 1px #ffffff2b,0 9px 22px #000b,0 0 0 1px #d2ad5b22}.menu-row:hover{background:linear-gradient(90deg,#3b3020,#211d17)}}
+@media(prefers-reduced-motion:reduce){.stock-card,.announcement,.latest-tag{animation:none!important}}
+
 </style>
 </head>
 <body>
