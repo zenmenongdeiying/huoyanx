@@ -625,6 +625,27 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   animation-duration:2.25s!important;
 }
 
+
+/* AUTHORITATIVE FINAL OVERRIDES — keep these after all legacy styles. */
+#marketPage .announcement .announcement-title strong.announcement-status {
+  background: linear-gradient(180deg,#fffef5 0%,#fff1c9 30%,#d8c58f 66%,#fff9e8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #f8edcf !important;
+}
+#marketPage .announcement .announcement-title strong.announcement-status::after {
+  animation: titleLightSweep 2.25s ease-in-out infinite !important;
+}
+#marketPage .stock-card:first-child > .latest-tag {
+  color: #b9aa86 !important;
+  background: linear-gradient(180deg,#ffaaa0 0%,#f06c63 26%,#d94340 58%,#a5222b 100%) !important;
+  border: 1px solid #e58a78 !important;
+  box-shadow: inset 0 1px 2px #fff9,inset 0 -2px 3px #74191f,0 2px 5px #000a !important;
+  text-shadow: 0 1px 0 #fff5,0 1px 2px #35100e !important;
+  animation: latestPulse 1.0625s ease-in-out infinite !important;
+}
+
 </style>
 </head>
 <body>
