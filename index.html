@@ -734,6 +734,58 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   pointer-events: none !important;
 }
 
+
+/* Dedicated featured card styling; isolated from all historical records. */
+#marketPage .stock-list > article.featured-stock-card {
+  box-sizing: border-box !important;
+  border: 4px solid #c9a45e !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(145deg, #302311 0%, #1d170d 22%, #111214 55%, #090a0b 100%) !important;
+  box-shadow:
+    inset 0 2px 2px #fff7,
+    inset 0 -5px 9px #000e,
+    inset 2px 0 5px #e6bf681f,
+    0 0 0 1px #f2d18a,
+    0 2px 0 #62471f,
+    0 8px 20px #000d !important;
+  position: relative !important;
+}
+#marketPage .stock-list > article.featured-stock-card:before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  height: 3px !important;
+  background: linear-gradient(90deg, #67481f 0%, #fff0bd 16%, #9b7135 36%, #f7dfa1 58%, #72501f 78%, #f2d18a 100%) !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+#marketPage .stock-list > article.featured-stock-card:after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 4px !important;
+  background:
+    linear-gradient(115deg, #f6d98a1c 0%, transparent 27%, transparent 67%, #d9aa501c 100%),
+    radial-gradient(ellipse at 15% 0%, #f0ce7b2b, transparent 58%),
+    linear-gradient(180deg, #ffffff08 0%, transparent 35%, #00000030 100%) !important;
+  box-shadow: inset 0 1px 0 #fff3, inset 0 -3px 6px #0009 !important;
+  pointer-events: none !important;
+}
+#marketPage .stock-list > article.featured-stock-card .stock-top,
+#marketPage .stock-list > article.featured-stock-card .stock-bottom,
+#marketPage .stock-list > article.featured-stock-card > .latest-tag {
+  position: relative !important;
+  z-index: 2 !important;
+}
+#marketPage .stock-list > article.featured-stock-card .meta {
+  color: #c8b58e !important;
+}
+#marketPage .stock-list > article.featured-stock-card .meta b {
+  color: #f2dfb5 !important;
+}
+
 </style>
 </head>
 <body>
@@ -755,7 +807,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
     <div class="rule"></div>
     <p class="latest-note">重要提示：每个交易日只狙击1支股票，代码公布时会员用户实时可见，非会员用户15:00后公开可见，次日验证结果！</p>
     <section class="stock-list" aria-label="股票公布列表">
-      <article class="stock-card">
+      <article class="stock-card featured-stock-card">
         <span class="latest-tag">最新</span>
         <div class="stock-top"><span class="meta publish-info">公布时间：<b>2026-12-11 20:31</b></span><span class="meta stock-code">股票代码：<b>600001</b></span></div>
         <div class="stock-bottom"><span class="meta price">公布时价格：<b>35元</b></span><span class="meta target">次日冲高价：待统计</span><span class="meta change">涨跌幅：待统计</span></div>
