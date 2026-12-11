@@ -646,6 +646,37 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   animation: latestPulse 1.0625s ease-in-out infinite !important;
 }
 
+
+/* Focused market-card polish: white title, premium current pick, tighter columns. */
+#marketPage .announcement .announcement-title strong.announcement-status{
+  background:linear-gradient(180deg,#ffffff 0%,#fffefa 52%,#f0f0ec 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  color:#fff!important;
+}
+#marketPage .stock-list > .stock-card:first-of-type{
+  border:2px solid #c7a15c!important;
+  background:linear-gradient(135deg,#11100e 0%,#201a10 48%,#0c0c0c 100%)!important;
+  box-shadow:inset 0 1px 0 #f8e5b355,inset 0 -2px 5px #000c,0 0 0 1px #5d451f,0 5px 14px #0008!important;
+}
+#marketPage .stock-list > .stock-card:first-of-type:after{
+  background:radial-gradient(circle at top right,#e5bd6a22,transparent 72%)!important;
+}
+#marketPage .stock-list > .stock-card:first-of-type .meta{color:#c7b58f!important}
+#marketPage .stock-list > .stock-card:first-of-type .meta b{color:#f2dfb5!important}
+#marketPage .stock-list > .stock-card:first-of-type .stock-code{color:#d2b879!important}
+#marketPage .stock-bottom{
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) auto!important;
+  column-gap:4px!important;
+}
+#marketPage .stock-bottom .target{text-align:left!important}
+#marketPage .stock-top .stock-code{padding-right:9px!important}
+@media(max-width:380px){
+  #marketPage .stock-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;column-gap:3px!important}
+  #marketPage .stock-top .stock-code{padding-right:7px!important}
+}
+
 </style>
 </head>
 <body>
