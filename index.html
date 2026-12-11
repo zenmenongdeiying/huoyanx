@@ -932,6 +932,28 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   }
 }
 
+
+/* Quiet section label separating the latest pick from historical announcements. */
+#marketPage .history-heading{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:12px 2px 9px;
+  color:#b9a982;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:2px;
+  line-height:1.4;
+  text-shadow:0 1px 2px #0009;
+}
+#marketPage .history-heading-mark{
+  display:block;
+  width:3px;
+  height:13px;
+  background:linear-gradient(180deg,#f3dfa6 0%,#98703a 100%);
+  box-shadow:0 0 5px #d4ad6655,1px 0 0 #4c3518;
+}
+
 </style>
 </head>
 <body>
@@ -960,6 +982,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
         <div class="stock-bottom"><span class="meta price">公布时价格：<b>35元</b></span><span class="meta target">次日冲高价：待统计</span><span class="meta change">涨跌幅：待统计</span></div>
       </article>
       <div class="separator" aria-hidden="true"></div>
+      <div class="history-heading"><span class="history-heading-mark"></span><span>往期回顾</span></div>
       <article class="stock-card">
         <div class="stock-top"><span class="meta">公布时间：<b>2026-04-11 00:00</b></span><span class="meta stock-code">股票代码：<b>示例代码A</b></span></div>
         <div class="stock-bottom"><span class="meta price">公布时价格：<b>1元</b></span><span class="meta target">次日冲高价：待统计</span><span class="meta change">涨跌幅：待统计</span></div>
