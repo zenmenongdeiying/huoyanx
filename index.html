@@ -484,6 +484,26 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
 @media(max-width:380px){.announcement-title strong{font-size:17px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){.announcement-ornament i{animation:none!important}}
 
+
+/* Announcement label and floating gold bars. */
+.announcement-title small{display:block;font-size:10px;line-height:1.2;letter-spacing:3px;color:#d8b56b;font-weight:700;text-shadow:0 1px 2px #0008;margin-bottom:4px}
+.announcement-title{gap:0}
+.announcement-ornament i{animation-duration:1.4s!important}
+.announcement[data-state="unpublished"] .announcement-ornament i{animation:none!important}
+.latest-note{font-size:12px!important;line-height:1.65;text-shadow:0 1px 0 #fff,0 1px 2px #0002;letter-spacing:.1px}
+.stock-card:first-child{position:relative;margin-top:9px}
+.stock-card:first-child .latest-tag{
+ display:block;position:absolute;z-index:4;left:50%;top:-10px;transform:translateX(-50%);
+ margin:0;padding:1px 9px;font-size:10px;line-height:16px;white-space:nowrap;
+ border:1px solid #b52f2f;border-radius:5px;
+ box-shadow:0 1px 3px #0005,inset 0 1px #ffffff66;
+ animation:latestPulse .85s ease-in-out infinite;
+ transform-origin:center;
+}
+.stock-card:first-child .latest-tag{left:50%}
+.stock-card:first-child{padding-top:16px}
+@media(prefers-reduced-motion:reduce){.announcement-ornament i,.stock-card:first-child .latest-tag{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -498,15 +518,15 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   <section id="marketPage">
     <header class="announcement">
   <span class="announcement-ornament left" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span class="announcement-title"><strong class="announcement-status">今日代码已公布</strong></span>
+  <span class="announcement-title"><small>火眼 · 狙击</small><strong class="announcement-status">今日代码已公布</strong></span>
   <span class="announcement-ornament right" aria-hidden="true"><i></i><i></i><i></i></span>
 </header>
     <div class="winrate">截至 2026-12-11日，总胜率：<strong>66.7%</strong></div>
     <div class="rule"></div>
-    <p class="latest-note">当前最新公布（会员当天实时可见，非会员15:00公开后可见）</p>
+    <p class="latest-note">提示：新公布动态会员实时可见，非会员15:00后公开可见，可作为次日验证。</p>
     <section class="stock-list" aria-label="股票公布列表">
       <article class="stock-card">
-        <div class="stock-top"><span class="meta publish-info"><span class="latest-tag">最新</span>公布时间：<b>2026-12-11 20:31</b></span><span class="meta stock-code">股票代码：<b>600001</b></span></div>
+        <div class="stock-top"><span class="meta publish-info">公布时间：<b>2026-12-11 20:31</b></span><span class="meta stock-code">股票代码：<b>600001</b></span></div>
         <div class="stock-bottom"><span class="meta price">当前价格：<b>35元</b></span><span class="meta target">次日冲高价：待统计</span><span class="meta change">涨跌幅：待统计</span></div>
       </article>
       <div class="separator" aria-hidden="true"></div>
