@@ -16,10 +16,6 @@ body{font-family:Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:
   padding:env(safe-area-inset-top) max(5.5vw,18px) env(safe-area-inset-bottom);
   display:flex;flex-direction:column;align-items:stretch;
 }
-.brand{min-height:clamp(130px,23vh,210px);display:flex;align-items:center;justify-content:center;flex-direction:column;flex-shrink:0;gap:12px;padding:24px 0 18px}
-.brand-name{font-size:clamp(42px,11vw,68px);font-weight:900;letter-spacing:5px;color:#111;text-shadow:1px 1px #fff}
-.brand-name span{color:#b00000}
-.brand-tagline{font-size:clamp(13px,3.4vw,18px);letter-spacing:2px;color:#333}
 .form{width:100%;max-width:650px;margin:0 auto;position:relative;z-index:2;flex:0 0 auto;padding:clamp(17px,4vw,28px);background:#c0c0c0;border:2px solid;border-color:#fff #555 #555 #fff;box-shadow:2px 2px 0 #777,4px 4px 0 #333}
 .form:before{content:"火眼X — 用户登录";display:block;height:30px;line-height:30px;margin:-8px -8px 22px;padding:0 10px;background:linear-gradient(90deg,#7b7b7b,#b7b7b7);color:#fff;font-size:14px;font-weight:bold;text-shadow:1px 1px #444}
 .row{display:grid;grid-template-columns:clamp(42px,10vw,74px) clamp(62px,15vw,105px) minmax(0,1fr);gap:clamp(7px,2vw,16px);align-items:center;margin:0 0 clamp(15px,2.8vh,32px)}
@@ -30,10 +26,10 @@ body{font-family:Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:
 .options{display:flex;justify-content:space-between;align-items:center;margin:clamp(1px,1.3vh,14px) 0 clamp(24px,4.5vh,50px);padding:0 2px}
 .remember{display:flex;align-items:center;gap:clamp(10px,2.5vw,20px);font-size:clamp(19px,4.7vw,32px);font-weight:600;white-space:nowrap}
 .remember input{appearance:none;width:clamp(27px,5.5vw,42px);height:clamp(27px,5.5vw,42px);margin:0;border:3px solid #111;background:#fff;position:relative;flex-shrink:0}
-.remember input:checked:after{content:"✓";position:absolute;left:1px;top:-9px;color:#111;font-size:clamp(29px,6vw,45px);font-weight:900}
+.remember input:checked:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#111;font-family:Arial,sans-serif;font-size:clamp(20px,4.2vw,30px);line-height:1;font-weight:900;transform:translateY(-1px)}
 .guest{font-size:clamp(20px,4.8vw,32px);font-weight:900;color:#050505;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
 .buttons{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4.2vw,40px);padding:0 1%}
-.btn{height:clamp(62px,8.2vh,88px);border:2px solid;border-color:#fff #555 #555 #fff;border-radius:2px;background:#c0c0c0;box-shadow:inset 1px 1px #eee,1px 1px 0 #777;font-size:clamp(27px,6vw,42px);font-weight:900;letter-spacing:clamp(5px,1.5vw,12px);color:#000;cursor:pointer}
+.btn{height:clamp(62px,8.2vh,88px);border:2px solid;border-color:#fff #555 #555 #fff;border-radius:2px;background:#c0c0c0;box-shadow:inset 1px 1px #eee,1px 1px 0 #777;font-size:clamp(27px,6vw,42px);font-weight:900;letter-spacing:clamp(5px,1.5vw,12px);color:#000!important;-webkit-text-fill-color:#000;font-family:inherit;appearance:none;cursor:pointer}
 .btn:active{border-color:#555 #fff #fff #555;box-shadow:inset 2px 2px 3px #777;transform:translate(1px,1px)}
 .chart{position:relative;display:block;left:auto;bottom:auto;width:100%;height:clamp(105px,17vh,160px);margin-top:clamp(28px,5vh,52px);opacity:.9;pointer-events:none;z-index:0;flex:0 0 auto}
 .agreement{position:relative;z-index:2;margin-top:auto;padding-top:clamp(22px,4vh,40px);padding-bottom:9px;text-align:center;font-size:clamp(11px,2.9vw,19px);white-space:normal;font-weight:600}
@@ -52,7 +48,6 @@ body{font-family:Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:
 .small-btn{min-width:90px;height:36px;border:2px solid;border-color:#fff #555 #555 #fff;background:#c0c0c0;font-weight:bold}
 .notice{min-height:17px;color:#000080;font-size:12px;margin-top:9px}
 @media(max-height:680px){
- .brand{min-height:110px;padding:16px 0 12px}
  .row{margin-bottom:11px}
  .options{margin-bottom:18px}
  .chart{height:95px;margin-top:20px}
@@ -67,7 +62,7 @@ body{font-family:Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:
 <body>
 <div class="refresh-indicator" role="status" aria-live="polite"></div>
 <main class="app">
-<header class="brand"><div class="brand-name">火眼<span>X</span></div><div class="brand-tagline">洞察行情先机，一击命中标的</div></header>
+
 <section class="form">
  <div class="row">
   <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="12" r="9"/><path d="M7 43Q7 26 24 26Q41 26 41 43Z"/></svg>
