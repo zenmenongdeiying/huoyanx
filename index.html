@@ -677,6 +677,25 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   #marketPage .stock-top .stock-code{padding-right:7px!important}
 }
 
+
+/* Pull-to-refresh indicator and latest label touch-up. */
+#pullRefreshHint{
+  position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;
+  z-index:20;transform:translate(-50%,-150%);
+  padding:7px 14px;border:1px solid #a98546;border-radius:18px;
+  color:#f4dfb0;background:linear-gradient(180deg,#29231a,#11100e);
+  box-shadow:0 3px 12px #0008,inset 0 1px #fff2;
+  font-size:12px;letter-spacing:.5px;white-space:nowrap;
+  opacity:0;transition:transform .16s ease,opacity .16s ease;pointer-events:none;
+}
+#pullRefreshHint.visible{transform:translate(-50%,0);opacity:1}
+#pullRefreshHint.ready{color:#fff2cf;border-color:#e1bd72}
+#marketPage .stock-card:first-child>.latest-tag{
+  color:#fff!important;
+  font-size:12px!important;
+}
+@media(prefers-reduced-motion:reduce){#pullRefreshHint{transition:none}}
+
 </style>
 </head>
 <body>
@@ -770,6 +789,48 @@ document.querySelectorAll('.menu-row').forEach(button=>{
   button.addEventListener('click',()=>alert(button.dataset.feature+'：该功能将在后续阶段开发。'));
 });
 document.getElementById('logoutButton').addEventListener('click',()=>alert('退出登录功能将在账号系统接入后启用。'));
+
+/* Mobile pull-to-refresh: release after a deliberate downward pull to reload. */
+const pullHint=document.createElement('div');
+pullHint.id='pullRefreshHint';
+pullHint.textContent='下拉刷新';
+document.body.appendChild(pullHint);
+let pullStartY=0;
+let pullDistance=0;
+let pulling=false;
+const pullThreshold=76;
+document.addEventListener('touchstart',event=>{
+  if(event.touches.length!==1||window.scrollY>0)return;
+  pullStartY=event.touches[0].clientY;
+  pullDistance=0;
+  pulling=true;
+},{passive:true});
+document.addEventListener('touchmove',event=>{
+  if(!pulling||event.touches.length!==1||window.scrollY>0)return;
+  pullDistance=Math.max(0,event.touches[0].clientY-pullStartY);
+  if(pullDistance>8){
+    pullHint.classList.add('visible');
+    pullHint.classList.toggle('ready',pullDistance>=pullThreshold);
+    pullHint.textContent=pullDistance>=pullThreshold?'松开立即刷新':'下拉刷新';
+  }
+},{passive:true});
+document.addEventListener('touchend',()=>{
+  if(!pulling)return;
+  if(pullDistance>=pullThreshold){
+    pullHint.textContent='正在刷新…';
+    pullHint.classList.add('visible');
+    window.location.reload();
+  }else{
+    pullHint.classList.remove('visible','ready');
+  }
+  pulling=false;
+  pullDistance=0;
+},{passive:true});
+document.addEventListener('touchcancel',()=>{
+  pulling=false;pullDistance=0;
+  pullHint.classList.remove('visible','ready');
+},{passive:true});
+
 </script>
 </body>
 </html>
