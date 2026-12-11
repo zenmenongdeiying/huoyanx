@@ -9,7 +9,7 @@
 :root{--ink:#171717;--muted:#777;--line:#222;--red:#d94b4b;--green:#43875a;--purple:#54209a;--panel:#fff}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#f5f5f5;color:var(--ink);font-family:Arial,"Microsoft YaHei",sans-serif}
-body{padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+body{padding-bottom:calc(62px + env(safe-area-inset-bottom));}
 button{font:inherit;color:inherit}
 .app{width:100%;max-width:760px;min-height:100dvh;margin:0 auto;background:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 24px}
 .topline{display:flex;justify-content:flex-end;align-items:center;min-height:34px;margin-bottom:10px}
@@ -31,19 +31,35 @@ button{font:inherit;color:inherit}
 .meta{font-size:clamp(12px,3.15vw,15px);color:#777;white-space:nowrap}
 .meta b{font-weight:500;color:#444}
 .stock-code{text-align:right}
-.latest-tag{display:inline-block;background:linear-gradient(#f07a7a,#d94b4b);color:#fff;border-radius:6px;padding:2px 6px;font-size:11px;margin-left:4px}
+.latest-tag{display:inline-block;align-self:flex-start;background:linear-gradient(#f07a7a,#d94b4b);color:#fff;border-radius:5px;padding:1px 5px;font-size:10px;line-height:1.35;margin:0 0 2px;animation:latestPulse 1.7s ease-in-out infinite;transform-origin:center;}
 .price{color:#444}
 .target{text-align:center}
 .change{text-align:right}
 .change.up{color:var(--green)}
 .change.down{color:var(--red)}
 .separator{height:3px;background:#161616;margin:24px 0 5px}
-.bottom-nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);height:calc(72px + env(safe-area-inset-bottom));padding:8px 10px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);background:#f4f4f4;border-top:1px solid #d6d6d6;box-shadow:0 -2px 6px #0000000a}
-.nav-item{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#888;font-size:13px;cursor:pointer}
-.nav-item svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);height:calc(58px + env(safe-area-inset-bottom));padding:5px 10px calc(5px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);background:#f4f4f4;border-top:1px solid #d6d6d6;box-shadow:0 -2px 6px #0000000a;}
+.nav-item{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#888;font-size:12px;cursor:pointer;transition:color .2s ease,transform .2s ease;}
+.nav-item svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
 .nav-item.active{color:#111;font-weight:700}
 .nav-item.active svg{fill:#111;stroke:#111}
 .nav-item.active .headset,.nav-item.active .user-icon{fill:none}
+.mine-page{display:none;min-height:calc(100dvh - 110px);margin:0 -16px;padding:18px 16px 26px;background:linear-gradient(180deg,#f7f7f7 0%,#fbf8f0 52%,#f4f4f4 100%);}
+.profile-card{min-height:210px;border-radius:24px;background:linear-gradient(145deg,#fff 0%,#f1f1f1 100%);box-shadow:0 12px 28px rgba(0,0,0,.12),inset 0 1px #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 14px;margin:0 0 24px;}
+.profile-mark{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:#202938;color:#f04b53;font-size:48px;font-weight:700;margin-bottom:12px;}
+.welcome{color:#888;font-size:14px;margin-bottom:6px;}
+.username{font-size:21px;font-weight:700;margin-bottom:16px;color:#111;}
+.vip-pill{border-radius:22px;background:linear-gradient(90deg,#d9a900,#b98700);color:#fff;padding:9px 18px;font-size:14px;font-weight:600;box-shadow:inset 0 1px rgba(255,255,255,.35);}
+.menu-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 5px 18px rgba(0,0,0,.035);margin-bottom:24px;}
+.menu-row{width:100%;min-height:75px;border:0;border-bottom:1px solid #eee;background:#fff;display:flex;align-items:center;gap:14px;padding:13px 20px;text-align:left;font-size:17px;cursor:pointer;}
+.menu-row:last-child{border-bottom:0;}
+.menu-icon{width:44px;height:44px;flex:none;border-radius:15px;display:grid;place-items:center;font-size:22px;font-weight:700;}
+.menu-row .arrow{margin-left:auto;color:#888;font-size:27px;font-weight:300;}
+.menu-row:active,.logout:active{background:#f7f7f7;}
+.logout{width:100%;height:76px;border:0;border-radius:20px;background:#fff;color:#df5555;font-size:18px;font-weight:700;box-shadow:0 5px 18px rgba(0,0,0,.06);cursor:pointer;}
+.logout span{margin-right:8px;font-size:22px;}
+@media(min-width:600px){.mine-page{margin:0 -28px;padding:24px 28px}.profile-card{max-width:650px;margin:0 auto 26px}.menu-card,.logout{max-width:650px;margin-left:auto;margin-right:auto}}
+@media(max-width:360px){.mine-page{margin:0 -11px;padding:14px 11px}.menu-row{min-height:68px;padding:11px 15px;font-size:16px}.profile-card{min-height:195px}}
 .page-placeholder{display:none;padding:42px 12px;text-align:center;color:#666}
 .page-placeholder h2{font-size:20px;color:#222}
 @media(min-width:600px){.app{padding-left:28px;padding-right:28px}.stock-card{padding:16px 18px}.stock-list{gap:17px}}
@@ -103,7 +119,7 @@ button{font:inherit;color:inherit}
     <p class="latest-note">当前最新公布（会员当天实时可见，非会员15:00公开后可见）</p>
     <section class="stock-list" aria-label="股票公布列表">
       <article class="stock-card">
-        <div class="stock-top"><span class="meta">公布时间：<b>2026-12-11 20:31</b></span><span class="meta stock-code">股票代码：<b>600001</b><span class="latest-tag">最新</span></span></div>
+        <div class="stock-top"><span class="meta publish-info"><span class="latest-tag">最新</span>公布时间：<b>2026-12-11 20:31</b></span><span class="meta stock-code">股票代码：<b>600001</b></span></div>
         <div class="stock-bottom"><span class="meta price">当前价格：<b>35元</b></span><span class="meta target">次日冲高价：待统计</span><span class="meta change">涨跌幅：待统计</span></div>
       </article>
       <div class="separator" aria-hidden="true"></div>
@@ -129,7 +145,24 @@ button{font:inherit;color:inherit}
       </article>
     </section>
   </section>
-  <section class="page-placeholder" id="otherPage" aria-live="polite"><h2 id="otherTitle"></h2><p>此功能页面将在后续阶段开发。</p></section>
+  <section class="page-placeholder" id="otherPage" aria-live="polite"><h2 id="otherTitle"></h2><p>客服功能将在后续阶段接入。</p></section>
+<section class="mine-page" id="minePage" aria-label="我的">
+  <div class="profile-card">
+    <div class="profile-mark" aria-hidden="true">♨</div>
+    <div class="welcome">欢迎回来，与你分享每一次先机！</div>
+    <div class="username">HuoYan_188****8888</div>
+    <div class="vip-pill">♛ VIP 会员 · 有效期至 2026-04-20</div>
+  </div>
+  <div class="menu-card">
+    <button class="menu-row" type="button" data-feature="会员中心"><span class="menu-icon" style="background:#fbf5e5;color:#c99b00">♛</span><span>会员中心</span><span class="arrow">›</span></button>
+    <button class="menu-row" type="button" data-feature="账号安全"><span class="menu-icon" style="background:#edf3ff;color:#4385e8">⬟</span><span>账号安全</span><span class="arrow">›</span></button>
+    <button class="menu-row" type="button" data-feature="在线客服"><span class="menu-icon" style="background:#e8f8f3;color:#1caf87">◉</span><span>在线客服</span><span class="arrow">›</span></button>
+    <button class="menu-row" type="button" data-feature="关于我们"><span class="menu-icon" style="background:#f2edff;color:#9160e8">i</span><span>关于我们</span><span class="arrow">›</span></button>
+    <button class="menu-row" type="button" data-feature="分享好友"><span class="menu-icon" style="background:#ffedf5;color:#e45b9d">⌯</span><span>分享好友</span><span class="arrow">›</span></button>
+    <button class="menu-row" type="button" data-feature="注销账户"><span class="menu-icon" style="background:#fff0f0;color:#e65b5b">×</span><span>注销账户</span><span class="arrow">›</span></button>
+  </div>
+  <button class="logout" id="logoutButton" type="button"><span>⇥</span>退出登录</button>
+</section>
 </main>
 <nav class="bottom-nav" aria-label="主导航">
   <button class="nav-item active" data-page="market" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z"/><path d="m9 15 2-5 5-2-2 5-5 2Z" fill="#fff" stroke="#fff"/></svg><span>发现</span></button>
@@ -139,20 +172,23 @@ button{font:inherit;color:inherit}
 <script>
 const marketPage=document.getElementById('marketPage');
 const otherPage=document.getElementById('otherPage');
+const minePage=document.getElementById('minePage');
 const otherTitle=document.getElementById('otherTitle');
+function showPage(page){
+  marketPage.style.display=page==='market'?'block':'none';
+  otherPage.style.display=page==='service'?'block':'none';
+  minePage.style.display=page==='mine'?'block':'none';
+  document.querySelectorAll('.nav-item').forEach(item=>item.classList.toggle('active',item.dataset.page===page));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 document.querySelectorAll('.nav-item').forEach(button=>{
-  button.addEventListener('click',()=>{
-    document.querySelectorAll('.nav-item').forEach(item=>item.classList.toggle('active',item===button));
-    const page=button.dataset.page;
-    marketPage.style.display=page==='market'?'block':'none';
-    otherPage.style.display=page==='market'?'none':'block';
-    otherTitle.textContent=page==='service'?'客服':'我的';
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
+  button.addEventListener('click',()=>showPage(button.dataset.page));
 });
-document.getElementById('accountEntry').addEventListener('click',()=>{
-  alert('登录入口：登录页面将在后续阶段接入。');
+document.getElementById('accountEntry').addEventListener('click',()=>showPage('mine'));
+document.querySelectorAll('.menu-row').forEach(button=>{
+  button.addEventListener('click',()=>alert(button.dataset.feature+'：该功能将在后续阶段开发。'));
 });
+document.getElementById('logoutButton').addEventListener('click',()=>alert('退出登录功能将在账号系统接入后启用。'));
 </script>
 </body>
 </html>
