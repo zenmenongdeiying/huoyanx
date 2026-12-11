@@ -12,13 +12,16 @@ html,body{margin:0;width:100%;min-height:100%;overflow-x:clip;overscroll-behavio
 body{font-family:Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
 .app{
   position:relative;width:100%;min-height:100vh;min-height:100dvh;
-  overflow:clip;margin:0 auto;background:linear-gradient(145deg,#e6e6e8 0%,#d9d9dc 100%);
+  overflow-x:clip;margin:0 auto;background:linear-gradient(145deg,#e6e6e8 0%,#d9d9dc 100%);
   padding:env(safe-area-inset-top) max(5.5vw,18px) env(safe-area-inset-bottom);
   display:flex;flex-direction:column;align-items:stretch;
 }
-.brand{height:39vh;min-height:190px;max-height:430px;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;flex-shrink:0}
-.brand img{display:block;width:min(74vw,440px);height:100%;max-height:100%;object-fit:contain;object-position:center top}
-.form{width:100%;max-width:650px;margin:0 auto;position:relative;z-index:2;flex:0 0 auto}
+.brand{min-height:clamp(130px,23vh,210px);display:flex;align-items:center;justify-content:center;flex-direction:column;flex-shrink:0;gap:12px;padding:24px 0 18px}
+.brand-name{font-size:clamp(42px,11vw,68px);font-weight:900;letter-spacing:5px;color:#111;text-shadow:1px 1px #fff}
+.brand-name span{color:#b00000}
+.brand-tagline{font-size:clamp(13px,3.4vw,18px);letter-spacing:2px;color:#333}
+.form{width:100%;max-width:650px;margin:0 auto;position:relative;z-index:2;flex:0 0 auto;padding:clamp(17px,4vw,28px);background:#c0c0c0;border:2px solid;border-color:#fff #555 #555 #fff;box-shadow:2px 2px 0 #777,4px 4px 0 #333}
+.form:before{content:"火眼X — 用户登录";display:block;height:30px;line-height:30px;margin:-8px -8px 22px;padding:0 10px;background:linear-gradient(90deg,#7b7b7b,#b7b7b7);color:#fff;font-size:14px;font-weight:bold;text-shadow:1px 1px #444}
 .row{display:grid;grid-template-columns:clamp(42px,10vw,74px) clamp(62px,15vw,105px) minmax(0,1fr);gap:clamp(7px,2vw,16px);align-items:center;margin:0 0 clamp(15px,2.8vh,32px)}
 .icon{width:clamp(35px,8vw,62px);height:clamp(35px,8vw,62px);fill:#050505;justify-self:center}
 .label{font-size:clamp(20px,5vw,34px);font-weight:700;white-space:nowrap}
@@ -27,14 +30,14 @@ body{font-family:Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:
 .options{display:flex;justify-content:space-between;align-items:center;margin:clamp(1px,1.3vh,14px) 0 clamp(24px,4.5vh,50px);padding:0 2px}
 .remember{display:flex;align-items:center;gap:clamp(10px,2.5vw,20px);font-size:clamp(19px,4.7vw,32px);font-weight:600;white-space:nowrap}
 .remember input{appearance:none;width:clamp(27px,5.5vw,42px);height:clamp(27px,5.5vw,42px);margin:0;border:3px solid #111;background:#fff;position:relative;flex-shrink:0}
-.remember input:checked:after{content:"✓";position:absolute;left:1px;top:-9px;color:#0000b8;font-size:clamp(29px,6vw,45px);font-weight:900}
+.remember input:checked:after{content:"✓";position:absolute;left:1px;top:-9px;color:#111;font-size:clamp(29px,6vw,45px);font-weight:900}
 .guest{font-size:clamp(20px,4.8vw,32px);font-weight:900;color:#050505;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
 .buttons{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4.2vw,40px);padding:0 1%}
-.btn{height:clamp(62px,8.2vh,88px);border:3px solid #080808;border-radius:9px;background:linear-gradient(110deg,#f7f7f7,#c7c7c9);box-shadow:inset 4px 4px #fff,inset -4px -4px #999,2px 3px 0 #555;font-size:clamp(27px,6vw,42px);font-weight:900;letter-spacing:clamp(5px,1.5vw,12px);cursor:pointer}
-.btn:active{transform:translate(1px,2px);box-shadow:inset 3px 3px 5px #777}
-.chart{position:absolute;left:0;bottom:clamp(34px,7vh,90px);width:100%;height:24%;opacity:.76;pointer-events:none;z-index:0}
-.agreement{position:relative;z-index:2;margin-top:auto;padding-top:clamp(100px,20vh,220px);padding-bottom:9px;text-align:center;font-size:clamp(11px,2.9vw,19px);white-space:normal;font-weight:600}
-.agreement a{color:#0000a8;text-decoration:underline;text-underline-offset:3px}
+.btn{height:clamp(62px,8.2vh,88px);border:2px solid;border-color:#fff #555 #555 #fff;border-radius:2px;background:#c0c0c0;box-shadow:inset 1px 1px #eee,1px 1px 0 #777;font-size:clamp(27px,6vw,42px);font-weight:900;letter-spacing:clamp(5px,1.5vw,12px);color:#000;cursor:pointer}
+.btn:active{border-color:#555 #fff #fff #555;box-shadow:inset 2px 2px 3px #777;transform:translate(1px,1px)}
+.chart{position:relative;display:block;left:auto;bottom:auto;width:100%;height:clamp(105px,17vh,160px);margin-top:clamp(28px,5vh,52px);opacity:.9;pointer-events:none;z-index:0;flex:0 0 auto}
+.agreement{position:relative;z-index:2;margin-top:auto;padding-top:clamp(22px,4vh,40px);padding-bottom:9px;text-align:center;font-size:clamp(11px,2.9vw,19px);white-space:normal;font-weight:600}
+.agreement a{color:#111;text-decoration:underline;text-underline-offset:3px}
 .shade{position:fixed;inset:0;z-index:10;background:#0006;display:none;align-items:center;justify-content:center;padding:18px}
 .shade.open{display:flex}
 .dialog{width:min(100%,390px);background:#c0c0c0;border:2px solid;border-color:#fff #555 #555 #fff;box-shadow:2px 2px 0 #111;padding:4px}
@@ -49,15 +52,14 @@ body{font-family:Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:
 .small-btn{min-width:90px;height:36px;border:2px solid;border-color:#fff #555 #555 #fff;background:#c0c0c0;font-weight:bold}
 .notice{min-height:17px;color:#000080;font-size:12px;margin-top:9px}
 @media(max-height:680px){
- .brand{height:33vh;min-height:155px}
+ .brand{min-height:110px;padding:16px 0 12px}
  .row{margin-bottom:11px}
  .options{margin-bottom:18px}
- .chart{height:19%}
+ .chart{height:95px;margin-top:20px}
 }
 @media(min-width:700px){
  .app{max-width:560px;box-shadow:0 0 25px #aaa}
 }
-.brand img{mix-blend-mode:normal}
 .refresh-indicator{position:fixed;top:env(safe-area-inset-top);left:50%;transform:translate(-50%,-120%);z-index:20;background:#c0c0c0;border:2px outset #eee;padding:8px 14px;font-size:14px;pointer-events:none}
 .refresh-indicator.visible{transform:translate(-50%,8px)}
 </style>
@@ -82,10 +84,10 @@ body{font-family:Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:
  <div class="buttons"><button class="btn" onclick="demo('登录')">登录</button><button class="btn" onclick="demo('注册')">注册</button></div>
 </section>
 <svg class="chart" viewBox="0 0 460 150" preserveAspectRatio="none" aria-hidden="true">
- <g stroke="#999" stroke-width="3"><path d="M12 55V112M48 45V103M84 63V120M120 76V132M156 87V140M192 80V130M228 65V115M264 53V104M300 39V92M336 28V80M372 16V67M408 6V56M448 0V48"/></g>
- <g fill="#aaa" stroke="#999"><rect x="6" y="72" width="12" height="24"/><rect x="42" y="59" width="12" height="25"/><rect x="78" y="81" width="12" height="23"/><rect x="150" y="101" width="12" height="21"/><rect x="222" y="79" width="12" height="21"/><rect x="294" y="53" width="12" height="22"/><rect x="366" y="30" width="12" height="22"/><rect x="442" y="16" width="12" height="20"/></g>
- <g stroke="#fff" stroke-width="3"><path d="M30 53V108M66 55V115M102 70V126M138 82V138M174 85V136M210 70V121M246 57V108M282 44V96M318 32V85M354 20V73M390 10V61M426 3V54"/></g>
- <g fill="#fff" stroke="#eee"><rect x="24" y="68" width="12" height="22"/><rect x="60" y="76" width="12" height="22"/><rect x="96" y="88" width="12" height="23"/><rect x="132" y="101" width="12" height="21"/><rect x="168" y="100" width="12" height="22"/><rect x="204" y="87" width="12" height="21"/><rect x="240" y="73" width="12" height="22"/><rect x="276" y="60" width="12" height="21"/><rect x="312" y="47" width="12" height="20"/><rect x="348" y="35" width="12" height="20"/><rect x="384" y="23" width="12" height="20"/><rect x="420" y="16" width="12" height="18"/></g>
+ <g stroke="#b00000" stroke-width="3"><path d="M12 55V112M48 45V103M84 63V120M120 76V132M156 87V140M192 80V130M228 65V115M264 53V104M300 39V92M336 28V80M372 16V67M408 6V56M448 0V48"/></g>
+ <g fill="#d00000" stroke="#a00000"><rect x="6" y="72" width="12" height="24"/><rect x="42" y="59" width="12" height="25"/><rect x="78" y="81" width="12" height="23"/><rect x="150" y="101" width="12" height="21"/><rect x="222" y="79" width="12" height="21"/><rect x="294" y="53" width="12" height="22"/><rect x="366" y="30" width="12" height="22"/><rect x="442" y="16" width="12" height="20"/></g>
+ <g stroke="#16823b" stroke-width="3"><path d="M30 53V108M66 55V115M102 70V126M138 82V138M174 85V136M210 70V121M246 57V108M282 44V96M318 32V85M354 20V73M390 10V61M426 3V54"/></g>
+ <g fill="#20a050" stroke="#08752d"><rect x="24" y="68" width="12" height="22"/><rect x="60" y="76" width="12" height="22"/><rect x="96" y="88" width="12" height="23"/><rect x="132" y="101" width="12" height="21"/><rect x="168" y="100" width="12" height="22"/><rect x="204" y="87" width="12" height="21"/><rect x="240" y="73" width="12" height="22"/><rect x="276" y="60" width="12" height="21"/><rect x="312" y="47" width="12" height="20"/><rect x="348" y="35" width="12" height="20"/><rect x="384" y="23" width="12" height="20"/><rect x="420" y="16" width="12" height="18"/></g>
 </svg>
 <footer class="agreement">登录即代表同意 <a href="#" onclick="return false">《服务条款》</a> 与 <a href="#" onclick="return false">《隐私政策》</a></footer>
 </main>
