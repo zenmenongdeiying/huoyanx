@@ -201,6 +201,58 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
 @media(hover:hover){.stock-card:hover{transform:translateY(-3px);border-color:#c09a54;box-shadow:inset 0 1px 1px #ffffff2b,0 9px 22px #000b,0 0 0 1px #d2ad5b22}.menu-row:hover{background:linear-gradient(90deg,#3b3020,#211d17)}}
 @media(prefers-reduced-motion:reduce){.stock-card,.announcement,.latest-tag{animation:none!important}}
 
+
+/* Sculpted black-gold redesign: layered metal, engraved ornaments and dimensional controls. */
+:root{--gold:#d8b56b;--gold-light:#f8e6b5;--gold-shadow:#60451d;--obsidian:#111214;--surface:#1c1b19}
+.announcement{height:76px;display:grid;grid-template-columns:54px minmax(0,1fr) 54px;align-items:center;gap:4px;padding:0 10px;border-radius:10px;overflow:hidden}
+.announcement-title{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;z-index:1}
+.announcement-title small{font-size:8px;letter-spacing:2.2px;color:#c7a96e;font-weight:600}
+.announcement-title strong{font-size:clamp(17px,4.7vw,22px);letter-spacing:2px;white-space:nowrap}
+.announcement-ornament{height:42px;display:flex;align-items:center;justify-content:center;gap:3px;overflow:hidden}
+.announcement-ornament i{display:block;width:9px;height:25px;transform:skewY(-32deg);border:1px solid #e3c47f;background:linear-gradient(90deg,#4d381c,#e7c77d 45%,#765323);box-shadow:inset 1px 0 #fff8,1px 2px 3px #000b}
+.announcement-ornament i:nth-child(2){height:34px;width:11px}
+.announcement-ornament i:nth-child(3){height:25px}
+.announcement-ornament.right{transform:scaleX(-1)}
+.chevrons{display:none}
+.profile-card{padding:0 16px 20px;border-radius:13px;background:linear-gradient(145deg,#393126 0%,#211e19 36%,#111214 100%);box-shadow:inset 0 2px 2px #fff3,inset 0 -5px 8px #000c,0 12px 24px #000b}
+.profile-card:after{content:"";position:absolute;inset:38px 0 0;background:radial-gradient(ellipse at 50% 10%,#d6b36a13,transparent 60%),repeating-linear-gradient(135deg,transparent 0 13px,#fff 13px 14px);opacity:.08;pointer-events:none}
+.profile-card:before{margin:0 -16px 18px;padding:11px 14px;background:linear-gradient(180deg,#725a32,#342718 48%,#1a1712);border-bottom:1px solid #b18b49;box-shadow:inset 0 1px #fff5,0 3px 7px #0008;letter-spacing:2px}
+.profile-medallion{position:relative;width:94px;height:94px;margin:0 auto 12px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 34% 25%,#fff0c8 0%,#c49a50 18%,#6d4d20 42%,#1a1712 67%);box-shadow:inset 0 3px 5px #fff9,inset 0 -7px 10px #000d,0 7px 14px #000b,0 0 0 2px #b18b49,0 0 0 5px #322514,0 0 0 6px #e1c27c}
+.medallion-ring{position:absolute;inset:7px;border:1px solid #f7dfa0;border-radius:50%;box-shadow:inset 0 1px #fff7,0 1px 2px #000}
+.medallion-ring svg{width:100%;height:100%;padding:10px;fill:#d8b56b;stroke:#4b3519;stroke-width:1.2;filter:drop-shadow(0 1px 1px #fff7)}
+.profile-medallion>span{z-index:1;font-family:Georgia,serif;font-size:22px;font-weight:900;color:#251b0d;text-shadow:0 1px #fff9}
+.profile-kicker{font-size:8px;letter-spacing:2.3px;color:#c5a66b;margin-bottom:6px}
+.welcome{font-size:12px;letter-spacing:1px;color:#d3c09b;margin-bottom:8px}
+.username{font-family:Georgia,"Microsoft YaHei",serif;font-size:22px;letter-spacing:.7px;color:#f4e4c1;margin:0 0 15px;text-shadow:0 2px 2px #000}
+.vip-plaque{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-width:min(100%,280px);padding:10px 22px;border:1px solid #d8b56b;background:linear-gradient(180deg,#fff0bd 0%,#d9b56c 17%,#9b7133 50%,#d8b56b 80%,#75501f 100%);clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%);box-shadow:0 4px 10px #0009;color:#261a09;text-align:left}
+.vip-crown{font-size:28px;text-shadow:0 1px #fff8}
+.vip-plaque span:nth-child(2){display:flex;flex-direction:column;gap:1px}
+.vip-plaque small{font-size:8px;letter-spacing:2px}
+.vip-plaque b{font-size:14px}
+.vip-plaque em{font-style:normal;font-size:10px}
+.plaque-star{font-size:20px}
+.menu-section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 3px 10px;color:#e7d3a8;font-size:14px;font-weight:700;letter-spacing:1px}
+.menu-section-title small{font-size:8px;letter-spacing:2px;color:#88734f}
+.menu-card{border:1px solid #84683b;border-radius:12px;overflow:visible;background:linear-gradient(145deg,#29251f,#121315);box-shadow:inset 0 1px #fff2,inset 0 -3px 5px #000b,0 8px 18px #0009}
+.menu-row{min-height:68px;gap:14px;padding:10px 15px;background:linear-gradient(180deg,#302b23 0%,#1b1a18 55%,#141517 100%);border-bottom:1px solid #57452b;box-shadow:inset 0 1px #fff1}
+.menu-row:first-child{border-radius:11px 11px 0 0}
+.menu-row:last-child{border-radius:0 0 11px 11px}
+.menu-row:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:2px;background:linear-gradient(180deg,transparent,#d8b56b,transparent);opacity:0;transition:opacity .2s}
+.menu-row:active:before{opacity:1}
+.menu-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid #a18049!important;border-radius:9px!important;background:linear-gradient(145deg,#6a532f 0%,#332617 48%,#171411 100%)!important;box-shadow:inset 0 2px 2px #fff5,inset 0 -3px 4px #000b,0 3px 6px #0009!important}
+.menu-icon svg{width:26px;height:26px;fill:#d8b56b;stroke:#f5dfaa;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 1px #000)}
+.menu-row>span:nth-child(2){font-size:15px;font-weight:600;letter-spacing:.5px}
+.menu-row .arrow{display:grid;place-items:center;width:25px;height:25px;border:1px solid #80633a;border-radius:50%;background:linear-gradient(145deg,#4a3a22,#1a1712);color:#e7c77f;font-size:21px;line-height:1;box-shadow:inset 0 1px #fff3,0 2px 3px #0008}
+.logout{height:54px;margin-top:5px;border:1px solid #805e39;border-radius:9px;background:linear-gradient(180deg,#4a3027,#261714 52%,#171112);color:#e6b99b;box-shadow:inset 0 2px #fff2,inset 0 -3px 5px #000c,0 5px 12px #0009;letter-spacing:1px}
+.bottom-nav{height:calc(70px + env(safe-area-inset-bottom));padding:6px 12px calc(6px + env(safe-area-inset-bottom));grid-template-columns:repeat(3,1fr);background:linear-gradient(180deg,#30291f 0%,#191715 30%,#0a0b0d 100%);border-top:1px solid #b28a49;box-shadow:0 -5px 18px #000c,inset 0 2px 2px #fff2}
+.nav-item{gap:3px;color:#8d7b5b;font-size:11px;letter-spacing:1px}
+.nav-glyph{width:39px;height:37px;display:grid;place-items:center;border:1px solid #66502e;border-radius:9px;background:linear-gradient(145deg,#4a3a22 0%,#242019 48%,#121214 100%);box-shadow:inset 0 2px 2px #fff3,inset 0 -3px 5px #000c,0 3px 6px #000b;transition:transform .2s,box-shadow .2s}
+.nav-glyph svg{width:25px;height:25px;fill:#94713a;stroke:#e2c27c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 1px #000)}
+.nav-item.active{color:#f3d89a}
+.nav-item.active .nav-glyph{border-color:#d2ad65;background:linear-gradient(145deg,#8c6a34,#49351d 52%,#20180f);box-shadow:inset 0 2px 2px #fff9,inset 0 -3px 5px #2c1b08,0 0 0 1px #f3d89a33,0 4px 9px #000c;transform:translateY(-3px)}
+.nav-item.active .nav-glyph svg{fill:#e0bd73;stroke:#fff0c2;filter:drop-shadow(0 2px 1px #51350f)}
+@media(max-width:380px){.announcement{grid-template-columns:39px minmax(0,1fr) 39px;padding:0 6px}.announcement-ornament i{width:7px}.announcement-title small{font-size:7px;letter-spacing:1.4px}.announcement-title strong{letter-spacing:1px}.menu-row{min-height:62px}.menu-icon{width:39px;height:39px}.vip-plaque{min-width:0;padding:9px 15px}}
+
 </style>
 </head>
 <body>
@@ -212,7 +264,11 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
     </button>
   </div>
   <section id="marketPage">
-    <header class="announcement"><span class="chevrons left">❮❮</span><span>今日代码已公布</span><span class="chevrons right">❮❮</span></header>
+    <header class="announcement">
+  <span class="announcement-ornament left" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="announcement-title"><small>HUOYAN X · MARKET SIGNAL</small><strong>今日代码已公布</strong></span>
+  <span class="announcement-ornament right" aria-hidden="true"><i></i><i></i><i></i></span>
+</header>
     <div class="winrate">截至 2026-12-11日，总胜率：<strong>66.7%</strong></div>
     <div class="rule"></div>
     <p class="latest-note">当前最新公布（会员当天实时可见，非会员15:00公开后可见）</p>
@@ -247,26 +303,26 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   <section class="page-placeholder" id="otherPage" aria-live="polite"><h2 id="otherTitle"></h2><p>客服功能将在后续阶段接入。</p></section>
 <section class="mine-page" id="minePage" aria-label="我的">
   <div class="profile-card">
-    <div class="profile-mark" aria-hidden="true">♨</div>
-    <div class="welcome">欢迎回来，与你分享每一次先机！</div>
+    <div class="profile-medallion" aria-hidden="true"><div class="medallion-ring"><svg viewBox="0 0 64 64"><path d="M32 8 38 23 54 18 44 32 55 45 38 42 32 57 26 42 9 45 20 32 10 18 26 23Z"/><circle cx="32" cy="32" r="10"/><path d="M27 32h10M32 27v10"/></svg></div><span>HX</span></div>
+    <div class="profile-kicker">PRIVATE MEMBER · HUOYAN X</div><div class="welcome">洞察行情先机，一击命中标的</div>
     <div class="username">HuoYan_188****8888</div>
-    <div class="vip-pill">♛ VIP 会员 · 有效期至 2026-04-20</div>
+    <div class="vip-plaque"><span class="vip-crown">♛</span><span><small>MEMBERSHIP</small><b>VIP 尊享会员</b><em>有效期至 2026-04-20</em></span><span class="plaque-star">✦</span></div>
   </div>
-  <div class="menu-card">
-    <button class="menu-row" type="button" data-feature="会员中心"><span class="menu-icon" style="background:#fbf5e5;color:#c99b00">♛</span><span>会员中心</span><span class="arrow">›</span></button>
-    <button class="menu-row" type="button" data-feature="账号安全"><span class="menu-icon" style="background:#edf3ff;color:#4385e8">⬟</span><span>账号安全</span><span class="arrow">›</span></button>
-    <button class="menu-row" type="button" data-feature="在线客服"><span class="menu-icon" style="background:#e8f8f3;color:#1caf87">◉</span><span>在线客服</span><span class="arrow">›</span></button>
-    <button class="menu-row" type="button" data-feature="关于我们"><span class="menu-icon" style="background:#f2edff;color:#9160e8">i</span><span>关于我们</span><span class="arrow">›</span></button>
-    <button class="menu-row" type="button" data-feature="分享好友"><span class="menu-icon" style="background:#ffedf5;color:#e45b9d">⌯</span><span>分享好友</span><span class="arrow">›</span></button>
-    <button class="menu-row" type="button" data-feature="注销账户"><span class="menu-icon" style="background:#fff0f0;color:#e65b5b">×</span><span>注销账户</span><span class="arrow">›</span></button>
+  <div class="menu-section-title"><span>账户与服务</span><small>ACCOUNT SERVICES</small></div><div class="menu-card">
+    <button class="menu-row" type="button" data-feature="会员中心"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m24 5 5.2 10.5 11.6 1.7-8.4 8.2 2 11.5L24 31.5 13.6 37l2-11.5-8.4-8.2 11.6-1.7Z"/><path d="m18 24 4 4 8-9"/></svg></span><span>会员中心</span><span class="arrow">›</span></button>
+    <button class="menu-row" type="button" data-feature="账号安全"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 39 11v12c0 9-6.3 15.5-15 20-8.7-4.5-15-11-15-20V11Z"/><rect x="18" y="21" width="12" height="10" rx="2"/><path d="M21 21v-4a3 3 0 0 1 6 0v4"/></svg></span><span>账号安全</span><span class="arrow">›</span></button>
+    <button class="menu-row" type="button" data-feature="在线客服"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 25v-4a16 16 0 0 1 32 0v4"/><path d="M8 24h7v13h-3a4 4 0 0 1-4-4Zm32 0h-7v13h3a4 4 0 0 0 4-4Z"/><path d="M33 38c-2 3-5 4-10 4"/></svg></span><span>在线客服</span><span class="arrow">›</span></button>
+    <button class="menu-row" type="button" data-feature="关于我们"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 22v11M24 15h.02"/></svg></span><span>关于我们</span><span class="arrow">›</span></button>
+    <button class="menu-row" type="button" data-feature="分享好友"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="35" cy="10" r="5"/><circle cx="12" cy="24" r="5"/><circle cx="35" cy="39" r="5"/><path d="m17 22 13-9M17 27l13 9"/></svg></span><span>分享好友</span><span class="arrow">›</span></button>
+    <button class="menu-row" type="button" data-feature="注销账户"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="m18 18 12 12m0-12L18 30"/></svg></span><span>注销账户</span><span class="arrow">›</span></button>
   </div>
   <button class="logout" id="logoutButton" type="button"><span>⇥</span>退出登录</button>
 </section>
 </main>
 <nav class="bottom-nav" aria-label="主导航">
-  <button class="nav-item active" data-page="market" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z"/><path d="m9 15 2-5 5-2-2 5-5 2Z" fill="#fff" stroke="#fff"/></svg><span>发现</span></button>
-  <button class="nav-item" data-page="service" type="button"><svg class="headset" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v-2a9 9 0 0 1 18 0v2"/><path d="M3 13h3v7H5a2 2 0 0 1-2-2Zm18 0h-3v7h1a2 2 0 0 0 2-2Z"/><path d="M18 20c-1 1-2.5 1.5-5 1.5"/></svg><span>客服</span></button>
-  <button class="nav-item" data-page="mine" type="button"><svg class="user-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2Z"/></svg><span>我的</span></button>
+  <button class="nav-item active" data-page="market" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="m24 4 19 16-19 24L5 20Z"/><path d="m24 14 9 7-9 13-9-13Z"/><path d="m24 14 9 7-9 13Z"/></svg></span><span>发现</span></button>
+  <button class="nav-item" data-page="service" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="M7 26v-5a17 17 0 0 1 34 0v5"/><path d="M7 24h8v15h-4a4 4 0 0 1-4-4Zm34 0h-8v15h4a4 4 0 0 0 4-4Z"/><path d="M34 40c-3 4-7 5-13 5"/></svg></span><span>客服</span></button>
+  <button class="nav-item" data-page="mine" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="9"/><path d="M7 43v-5a17 17 0 0 1 34 0v5Z"/></svg></span><span>我的</span></button>
 </nav>
 <script>
 const marketPage=document.getElementById('marketPage');
