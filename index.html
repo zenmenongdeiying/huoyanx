@@ -253,6 +253,133 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
 .nav-item.active .nav-glyph svg{fill:#e0bd73;stroke:#fff0c2;filter:drop-shadow(0 2px 1px #51350f)}
 @media(max-width:380px){.announcement{grid-template-columns:39px minmax(0,1fr) 39px;padding:0 6px}.announcement-ornament i{width:7px}.announcement-title small{font-size:7px;letter-spacing:1.4px}.announcement-title strong{letter-spacing:1px}.menu-row{min-height:62px}.menu-icon{width:39px;height:39px}.vip-plaque{min-width:0;padding:9px 15px}}
 
+
+/* Final detail pass: make the announcement and login chip feel like crafted metal hardware. */
+.announcement{
+  height:82px;
+  grid-template-columns:58px minmax(0,1fr) 58px;
+  gap:7px;
+  padding:0 12px;
+  border:1px solid #d2ad68;
+  border-radius:11px;
+  background:
+    linear-gradient(135deg,#594323 0%,#2d2417 13%,#171513 38%,#292116 68%,#4b381e 100%);
+  box-shadow:
+    inset 0 2px 2px #fff8,
+    inset 0 -3px 5px #000e,
+    inset 0 0 0 3px #17130d,
+    inset 0 0 0 4px #8d6b37,
+    0 2px 0 #3b2a13,
+    0 7px 14px #000b,
+    0 0 0 1px #050505;
+  letter-spacing:0;
+}
+.announcement:before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid #d7b87966;
+  border-radius:6px;
+  box-shadow:inset 0 1px 2px #000a,0 1px #fff2;
+  pointer-events:none;
+}
+.announcement:after{
+  content:"";
+  position:absolute;
+  inset:11px 17%;
+  background:linear-gradient(180deg,#fff1 0%,transparent 35%,#0003 100%);
+  border-radius:4px;
+  pointer-events:none;
+}
+.announcement-title{position:relative;z-index:2;gap:5px;text-shadow:0 2px 1px #000,0 -1px 1px #fff3}
+.announcement-title small{font-size:8px;letter-spacing:2.6px;color:#d7bd87;text-shadow:0 1px #000}
+.announcement-title strong{
+  font-family:Georgia,"Microsoft YaHei",serif;
+  font-size:clamp(18px,4.8vw,23px);
+  font-weight:800;
+  letter-spacing:2px;
+  color:#f8e5b8;
+  background:linear-gradient(180deg,#fff3ce 0%,#e7c77f 42%,#b98b45 78%,#f6dfa8 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 1px #000) drop-shadow(0 0 5px #d2aa5c44);
+}
+.announcement-ornament{
+  position:relative;
+  z-index:2;
+  width:48px;
+  height:48px;
+  justify-self:center;
+  gap:0;
+  border:1px solid #b58c4d;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#fff0c7 0%,#c49a53 13%,#765323 38%,#241a0d 68%,#0b0a08 100%);
+  box-shadow:inset 0 2px 2px #fff9,inset 0 -4px 5px #000e,0 2px 0 #4d3718,0 4px 7px #000c;
+}
+.announcement-ornament:before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px solid #f1d89a;
+  border-radius:50%;
+  box-shadow:inset 0 1px 2px #0009,0 1px #fff7;
+}
+.announcement-ornament:after{
+  content:"✦";
+  position:relative;
+  z-index:1;
+  color:#f7dfa3;
+  font-size:20px;
+  line-height:1;
+  text-shadow:0 2px 1px #3d2609,0 -1px #fff8;
+}
+.announcement-ornament i{display:none}
+.announcement-ornament.right{transform:none}
+.account{
+  position:relative;
+  gap:9px;
+  min-height:39px;
+  padding:5px 14px 5px 6px;
+  border:1px solid #c6a05d;
+  border-radius:22px;
+  color:#f6dfaa;
+  background:linear-gradient(180deg,#6a512d 0%,#3a2a17 43%,#19140e 100%);
+  box-shadow:inset 0 2px 2px #fff7,inset 0 -3px 4px #000c,0 2px 0 #60451e,0 4px 8px #000a,0 0 0 1px #090806;
+  text-shadow:0 1px 2px #000;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.7px;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+.account:before{
+  content:"";
+  position:absolute;
+  inset:3px;
+  border:1px solid #f1d79b33;
+  border-radius:19px;
+  pointer-events:none;
+}
+.account .avatar{
+  position:relative;
+  width:27px;
+  height:27px;
+  border:1px solid #e4c783;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 24%,#fff1c8,#c49a50 42%,#5a3d1b 78%);
+  box-shadow:inset 0 1px 2px #fff9,inset 0 -2px 3px #0009,0 1px 3px #000b;
+}
+.account .avatar svg{width:16px;height:16px}
+.account .avatar svg circle,.account .avatar svg path{fill:#3c2911}
+.account:hover{filter:brightness(1.12);background:linear-gradient(180deg,#7c6034,#241a10)}
+.account:active{transform:translateY(1px);box-shadow:inset 0 3px 5px #000a,0 1px 0 #60451e}
+@media(max-width:380px){
+  .announcement{grid-template-columns:47px minmax(0,1fr) 47px;gap:4px;padding:0 8px}
+  .announcement-ornament{width:40px;height:40px}
+  .announcement-title small{letter-spacing:1.7px;font-size:7px}
+  .announcement-title strong{letter-spacing:1px;font-size:17px}
+}
+
 </style>
 </head>
 <body>
