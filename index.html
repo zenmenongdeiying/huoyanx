@@ -797,6 +797,73 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   animation-duration: 1.38125s !important;
 }
 
+
+/* Featured card: a restrained traveling edge-light and subtle breathing frame. */
+@property --featured-edge-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+#marketPage .stock-list > article.featured-stock-card {
+  animation: featuredFrameBreath 3.2s ease-in-out infinite !important;
+}
+#marketPage .stock-list > article.featured-stock-card > .featured-frame-light {
+  position:absolute;
+  z-index:1;
+  inset:-3px;
+  border-radius:0;
+  padding:2px;
+  pointer-events:none;
+  background:conic-gradient(
+    from var(--featured-edge-angle),
+    #6f4b1d 0deg,
+    #b78a43 42deg,
+    #fff0b8 68deg,
+    #9b7136 100deg,
+    #60431d 180deg,
+    #a77b39 245deg,
+    #f8e4a8 278deg,
+    #76501f 315deg,
+    #6f4b1d 360deg
+  );
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:.82;
+  animation:featuredEdgeTravel 5s linear infinite,featuredEdgeBreath 3.2s ease-in-out infinite;
+}
+@keyframes featuredEdgeTravel {
+  to { --featured-edge-angle:360deg; }
+}
+@keyframes featuredFrameBreath {
+  0%,100% {
+    box-shadow:inset 0 2px 2px #fff7,inset 0 -5px 9px #000e,
+      inset 2px 0 5px #e6bf681f,0 0 0 1px #f2d18a,
+      0 2px 0 #62471f,0 7px 17px #000c;
+  }
+  50% {
+    box-shadow:inset 0 2px 3px #fff9,inset 0 -5px 10px #000e,
+      inset 2px 0 6px #e6bf6833,0 0 0 2px #f6dda0,
+      0 2px 0 #765523,0 8px 21px #000d,0 0 9px #d6ad5b55;
+  }
+}
+@keyframes featuredEdgeBreath {
+  0%,100% { opacity:.58; transform:scale(1); }
+  50% { opacity:1; transform:scale(1.006); }
+}
+#marketPage .stock-list > article.featured-stock-card > .stock-top,
+#marketPage .stock-list > article.featured-stock-card > .stock-bottom,
+#marketPage .stock-list > article.featured-stock-card > .latest-tag {
+  position:relative;
+  z-index:2;
+}
+@media(prefers-reduced-motion:reduce) {
+  #marketPage .stock-list > article.featured-stock-card,
+  #marketPage .stock-list > article.featured-stock-card > .featured-frame-light {
+    animation:none!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -820,6 +887,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
     <section class="stock-list" aria-label="股票公布列表">
       <article class="stock-card featured-stock-card">
         <span class="latest-tag">最新</span>
+        <span class="featured-frame-light" aria-hidden="true"></span>
         <div class="stock-top"><span class="meta publish-info">公布时间：<b>2026-12-11 20:31</b></span><span class="meta stock-code">股票代码：<b>600001</b></span></div>
         <div class="stock-bottom"><span class="meta price">公布时价格：<b>35元</b></span><span class="meta target">次日冲高价：待统计</span><span class="meta change">涨跌幅：待统计</span></div>
       </article>
