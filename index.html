@@ -380,21 +380,63 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   .announcement-title strong{letter-spacing:1px;font-size:17px}
 }
 
+
+.topline{justify-content:space-between;gap:10px}
+.guest-status{display:flex;align-items:center;gap:5px;min-width:0;color:#c7b58f;font-size:12px;letter-spacing:.4px;text-shadow:0 1px 2px #000}
+.guest-status strong{color:#f1d69a;font-size:13px;font-weight:700}
+.status-light{width:7px;height:7px;flex:none;border-radius:50%;background:linear-gradient(145deg,#e8d39b,#a47a37);box-shadow:0 0 0 2px #d3ad6522,0 0 7px #d5ad5a88}
+.announcement-ornament{width:48px;height:48px;display:flex;align-items:center;justify-content:center;gap:3px;padding:7px;border-radius:8px;overflow:visible}
+.announcement-ornament:after{content:none}
+.announcement-ornament:before{inset:2px;border-radius:6px}
+.announcement-ornament i{
+ display:block!important;position:relative;z-index:2;flex:1;min-width:3px;height:17px;
+ border:1px solid #f3d996;border-radius:2px;
+ background:linear-gradient(90deg,#65451b 0%,#b88636 22%,#ffe6a1 48%,#c18e3d 72%,#593a16 100%);
+ box-shadow:inset 1px 0 1px #fff9,inset -1px 0 2px #4a2e0d,0 2px 2px #000b,0 0 4px #e5bf6b55;
+ transform-origin:center bottom;
+ animation:goldBarDance 2.8s ease-in-out infinite;
+}
+.announcement-ornament i:nth-child(1){height:14px;animation-delay:-.3s}
+.announcement-ornament i:nth-child(2){height:23px;animation-delay:-1.1s}
+.announcement-ornament i:nth-child(3){height:29px;animation-delay:-.7s}
+.announcement-ornament i:nth-child(4){height:22px;animation-delay:-1.6s}
+.announcement-ornament i:nth-child(5){height:15px;animation-delay:-.9s}
+.announcement-ornament.right i{animation-delay:calc(var(--bar-delay,0s) - .45s)}
+.announcement-ornament.right i:nth-child(1){animation-delay:-.75s}
+.announcement-ornament.right i:nth-child(2){animation-delay:-1.45s}
+.announcement-ornament.right i:nth-child(3){animation-delay:-.2s}
+.announcement-ornament.right i:nth-child(4){animation-delay:-1.9s}
+.announcement-ornament.right i:nth-child(5){animation-delay:-1.05s}
+@keyframes goldBarDance{
+  0%,100%{transform:translateY(0) scaleY(.92);filter:brightness(.92)}
+  50%{transform:translateY(-3px) scaleY(1.08);filter:brightness(1.14)}
+}
+.announcement[data-state="unpublished"] .announcement-ornament i{animation:none;transform:none;filter:none}
+.announcement[data-state="unpublished"] .announcement-status{color:#c8b58e;-webkit-text-fill-color:#c8b58e;background:none;filter:none}
+@media(max-width:380px){
+ .guest-status{font-size:11px;gap:4px}
+ .guest-status strong{font-size:12px}
+ .announcement-ornament{width:40px;height:42px;padding:6px;gap:2px}
+ .announcement-ornament i:nth-child(3){height:25px}
+}
+@media(prefers-reduced-motion:reduce){.announcement-ornament i{animation:none!important}}
+
 </style>
 </head>
 <body>
 <main class="app">
   <div class="topline">
-    <button class="account" id="accountEntry" type="button" aria-label="登录账户">
-      <span class="avatar"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="#777"/><path d="M4 21c.5-4.3 3.2-6.5 8-6.5s7.5 2.2 8 6.5" fill="#777"/></svg></span>
-      <span>未登录</span>
+    <div class="guest-status"><span class="status-light"></span><span>当前身份：</span><strong>游客</strong></div>
+    <button class="account" id="accountEntry" type="button" aria-label="登录或注册">
+      <span class="avatar"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.3 3.2-6.5 8-6.5s7.5 2.2 8 6.5"/></svg></span>
+      <span>登录/注册</span>
     </button>
   </div>
   <section id="marketPage">
     <header class="announcement">
-  <span class="announcement-ornament left" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span class="announcement-title"><small>HUOYAN X · MARKET SIGNAL</small><strong>今日代码已公布</strong></span>
-  <span class="announcement-ornament right" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="announcement-ornament left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="announcement-title"><small>HUOYAN X · MARKET SIGNAL</small><strong class="announcement-status">今日代码已公布</strong></span>
+  <span class="announcement-ornament right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 </header>
     <div class="winrate">截至 2026-12-11日，总胜率：<strong>66.7%</strong></div>
     <div class="rule"></div>
@@ -448,7 +490,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
 </main>
 <nav class="bottom-nav" aria-label="主导航">
   <button class="nav-item active" data-page="market" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="m24 4 19 16-19 24L5 20Z"/><path d="m24 14 9 7-9 13-9-13Z"/><path d="m24 14 9 7-9 13Z"/></svg></span><span>发现</span></button>
-  <button class="nav-item" data-page="service" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="M7 26v-5a17 17 0 0 1 34 0v5"/><path d="M7 24h8v15h-4a4 4 0 0 1-4-4Zm34 0h-8v15h4a4 4 0 0 0 4-4Z"/><path d="M34 40c-3 4-7 5-13 5"/></svg></span><span>客服</span></button>
+  <button class="nav-item" data-page="service" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="M7 10h34v25H23l-10 7v-7H7Z"/><path d="M15 19h18M15 26h12"/></svg></span><span>消息</span></button>
   <button class="nav-item" data-page="mine" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="9"/><path d="M7 43v-5a17 17 0 0 1 34 0v5Z"/></svg></span><span>我的</span></button>
 </nav>
 <script>
