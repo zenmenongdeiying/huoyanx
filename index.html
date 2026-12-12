@@ -2066,9 +2066,18 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   overscroll-behavior:contain;
 }
 
-/* Move the stock-code group closer to the publication date in the live card. */
-#marketPage .featured-stock-card .stock-top .stock-code{
-  transform:translateX(-14px)!important;
+/* Keep stock codes immediately beside publication times across current and history cards. */
+#marketPage .stock-top{
+  grid-template-columns:max-content minmax(0,1fr)!important;
+  justify-content:start!important;
+  column-gap:4px!important;
+}
+#marketPage .stock-top .stock-code{
+  padding-right:0!important;
+  text-align:left!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  transform:none!important;
 }
 </style>
 </head>
