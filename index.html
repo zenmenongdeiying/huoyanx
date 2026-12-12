@@ -1860,6 +1860,32 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   text-shadow:0 1px 2px #000b!important;
 }
 
+
+/* Two preserved announcement states: published = twin fire-eyes; unpublished = original gold bars. */
+#marketPage .announcement{grid-template-columns:54px minmax(0,1fr) 54px!important}
+#marketPage .announcement-eye{display:flex;align-items:center;justify-content:center;width:52px;height:42px;position:relative;z-index:3;filter:drop-shadow(0 1px 2px #000)}
+#marketPage .announcement-eye svg{width:50px;height:36px;overflow:visible}
+#marketPage .announcement-eye-right svg{transform:scaleX(-1)}
+#marketPage .announcement-eye .eye-outline{fill:#100e0b;stroke:#c49a50;stroke-width:2.3;stroke-linejoin:round;filter:drop-shadow(0 0 2px #b98a42)}
+#marketPage .announcement-eye .eye-inner{fill:#20170f;stroke:#f0d18a;stroke-width:1}
+#marketPage .announcement-eye .eye-iris{fill:#26152e;stroke:#b98bd2;stroke-width:1.4;filter:drop-shadow(0 0 4px #a34cff)}
+#marketPage .announcement-eye .eye-core{fill:#100b17;stroke:#f2d5a0;stroke-width:.8}
+#marketPage .announcement-eye .eye-flame{fill:#b34cff;filter:drop-shadow(0 0 3px #a43cff) drop-shadow(0 0 6px #e33c63);transform-origin:32px 20px;animation:fireEyeFlicker 1.25s ease-in-out infinite alternate}
+#marketPage .announcement-eye .flame-hot{fill:#ff5b66}
+@keyframes fireEyeFlicker{0%{opacity:.72;transform:scale(.88) translateY(1px)}45%{opacity:1;transform:scale(1.08) translateY(-1px)}100%{opacity:.82;transform:scale(.96) translateY(0)}}
+#marketPage .announcement[data-state="published"] .announcement-ornament{display:none!important}
+#marketPage .announcement[data-state="published"] .announcement-eye{display:flex!important}
+#marketPage .announcement[data-state="unpublished"] .announcement-eye{display:none!important}
+#marketPage .announcement[data-state="unpublished"] .announcement-ornament{display:flex!important}
+#marketPage .announcement[data-state="unpublished"] .announcement-ornament i{animation:none!important;translate:0 0!important}
+#marketPage .announcement[data-state="unpublished"] .announcement-status{background:none!important;-webkit-text-fill-color:#c8b58e!important;color:#c8b58e!important;filter:none!important}
+@media(max-width:380px){
+ #marketPage .announcement{grid-template-columns:45px minmax(0,1fr) 45px!important}
+ #marketPage .announcement-eye{width:44px}
+ #marketPage .announcement-eye svg{width:43px;height:33px}
+}
+@media(prefers-reduced-motion:reduce){#marketPage .announcement-eye .eye-flame{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1872,9 +1898,15 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </button>
   </div>
   <section id="marketPage">
-    <header class="announcement">
+    <header class="announcement" data-state="published">
   <span class="announcement-ornament left" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="announcement-eye announcement-eye-left" aria-hidden="true">
+    <svg viewBox="0 0 64 40"><path class="eye-outline" d="M3 20C11 7 21 3 32 3s21 4 29 17C53 33 43 37 32 37S11 33 3 20Z"/><path class="eye-inner" d="M14 20c5-8 11-11 18-11s13 3 18 11c-5 8-11 11-18 11S19 28 14 20Z"/><circle class="eye-iris" cx="32" cy="20" r="9"/><circle class="eye-core" cx="32" cy="20" r="4"/><g class="eye-flame"><path d="M32 17c-5-5 1-8 0-12 7 5 8 10 3 14 2-4 0-6-1-7 0 3-4 4-2 9Z"/><path class="flame-hot" d="M32 19c-2-3 1-4 1-6 3 3 3 5 0 7Z"/></g></svg>
+  </span>
   <span class="announcement-title"><small>火眼 · 狙击</small><strong class="announcement-status">目标代码已锁定</strong><span class="announcement-public-state">（已公开）</span></span>
+  <span class="announcement-eye announcement-eye-right" aria-hidden="true">
+    <svg viewBox="0 0 64 40"><path class="eye-outline" d="M3 20C11 7 21 3 32 3s21 4 29 17C53 33 43 37 32 37S11 33 3 20Z"/><path class="eye-inner" d="M14 20c5-8 11-11 18-11s13 3 18 11c-5 8-11 11-18 11S19 28 14 20Z"/><circle class="eye-iris" cx="32" cy="20" r="9"/><circle class="eye-core" cx="32" cy="20" r="4"/><g class="eye-flame"><path d="M32 17c-5-5 1-8 0-12 7 5 8 10 3 14 2-4 0-6-1-7 0 3-4 4-2 9Z"/><path class="flame-hot" d="M32 19c-2-3 1-4 1-6 3 3 3 5 0 7Z"/></g></svg>
+  </span>
   <span class="announcement-ornament right" aria-hidden="true"><i></i><i></i><i></i></span>
 </header>
     <div class="winrate">截至 2026-12-11日，总胜率：<strong>89.943%</strong></div>
@@ -2242,6 +2274,19 @@ document.addEventListener('touchend',()=>{
   pulling=false;pullDistance=0;
 },{passive:true});
 document.addEventListener('touchcancel',()=>{pulling=false;pullDistance=0;pullHint.classList.remove('visible','ready');},{passive:true});
+
+
+/* Public API for switching the announcement ornament with the publication state. */
+window.setAnnouncementState = function(state){
+  const banner=document.querySelector('#marketPage .announcement');
+  if(!banner)return;
+  const published=state==='published'||state===true;
+  banner.dataset.state=published?'published':'unpublished';
+  const title=banner.querySelector('.announcement-status');
+  const caption=banner.querySelector('.announcement-public-state');
+  if(title)title.textContent=published?'目标代码已锁定':'目标代码挖掘中';
+  if(caption)caption.textContent=published?'（已公开）':'（待公开）';
+};
 
 </script>
 </body>
