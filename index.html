@@ -2350,14 +2350,13 @@ function isValidPhone(phone){return /^(13|14|15|16|17|18|19)\d{9}$/.test(phone)&
 document.querySelectorAll('[data-auth-close]').forEach(el=>el.addEventListener('click',closeAuthModal));
 document.querySelectorAll('[data-auth-mode]').forEach(el=>el.addEventListener('click',()=>setAuthMode(el.dataset.authMode)));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!authOverlay.hidden)closeAuthModal()});
-document.getElementById('refreshCaptcha').addEventListener('click',makeCaptcha);
 otpButton.addEventListener('click',()=>{
   const phone=document.getElementById('registerPhone').value.trim();
   if(!isValidPhone(phone)){registerStatus.textContent='请填写正确的手机号码';return}
   const state=readOtpState(),remaining=otpCooldown(state)-Math.floor((Date.now()-state.lastIssuedAt)/1000);
   if(state.count>=3){registerStatus.textContent='今日验证码获取次数已用完，请明日再试';updateOtpButton();return}
   if(remaining>0){showAuthToast('请稍候 '+remaining+' 秒后再获取验证码');updateOtpButton();return}
-  state.count+=1;state.lastIssuedAt=Date.now();state.code=makeOtp();writeOtpState(state);
+  state.count+=1;state.lastIssuedAt=Date.now();state.phone=phone;state.code=makeOtp();writeOtpState(state);
   otpInput.value=state.code;registerStatus.textContent='验证码已生成并自动填写';showAuthToast('验证码已生成，已自动填写');startOtpCountdown();
 });
 document.getElementById('refreshCaptcha').addEventListener('click',makeCaptcha);
@@ -2378,7 +2377,7 @@ registerForm.addEventListener('submit',async event=>{
   if(password.length<6||password.length>20){registerStatus.textContent='密码长度需为6-20位';return}
   if(password!==confirm){registerStatus.textContent='两次输入的密码不一致';return}
   if(!/^\d+$/.test(answer)||Number(answer)!==captchaExpected){registerStatus.textContent='真人验证未通过，请重新计算';makeCaptcha();return}
-  if(!state.code||sms!==state.code){registerStatus.textContent='验证码不正确，请重新获取';return}
+  if(!state.code||state.phone!==phone||sms!==state.code){registerStatus.textContent='验证码不正确，请重新获取';return}
   const accounts=readAccounts();
   if(accounts[phone]){registerStatus.textContent='该手机号已注册，请直接登录';return}
   accounts[phone]={passwordHash:await passwordDigest(password),role:'普通用户',createdAt:Date.now()};
@@ -2398,7 +2397,7 @@ let activeTab='market';
 let tabAnimation=null;
 function showPage(page,animate=true){
   if(!Object.hasOwn(tabPages,page))return;
-  if(page!=='market'&&!isAuthenticated()){openAuthModal('login','请先登录，登录后即可进入该页面');return;}
+  if(page!=='market'&&!isAuthenticated()){pendingAuthPage=page;openAuthModal('login','请先登录，登录后即可进入该页面',page);return;}
   document.querySelectorAll('.account-sub').forEach(section=>{section.hidden=true;});
   const changed=activeTab!==page;
   if(tabAnimation){tabAnimation.cancel();tabAnimation=null;}
@@ -2430,7 +2429,7 @@ document.querySelectorAll('.nav-item').forEach(button=>{
 });
 try{sessionStorage.removeItem('huoyan-active-page');sessionStorage.removeItem('huoyan-active-sub')}catch(error){}
 showPage('market',false);
-document.getElementById('accountEntry').addEventListener('click',()=>isAuthenticated()?showPage('mine'):openAuthModal('login'));
+document.getElementById('accountEntry').addEventListener('click',()=>isAuthenticated()?showPage('mine'):openAuthModal('login','','mine'));
 const noticeGuideBackdrop=document.getElementById('noticeGuideBackdrop');
 document.querySelectorAll('.download-step[data-guide-title]').forEach(step=>{
   step.addEventListener('click',()=>{
@@ -2443,7 +2442,7 @@ noticeGuideBackdrop.addEventListener('click',event=>{if(event.target===noticeGui
 // Account prototype: no real payment, credential storage or account deletion.
 const accountRoutes={'会员中心':'member','我的推广（免费成会员）':'share','账号安全':'security','关于我们':'about','分享好友':'share','注销账户':'close'};
 function openAccountSub(key){
-  if(!isAuthenticated()){openAuthModal('login','请先登录，登录后即可使用此功能');return;}
+  if(!isAuthenticated()){openAuthModal('login','请先登录，登录后即可使用此功能','mine');return;}
   showPage('mine',false);
   document.querySelectorAll('.account-sub').forEach(section=>section.hidden=true);
   minePage.style.display='none';
