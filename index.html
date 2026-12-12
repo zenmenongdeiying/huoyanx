@@ -1644,6 +1644,39 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
 }
 
+
+/* Bottom navigation: reserve distinct vertical lanes for icon and caption. */
+.bottom-nav{
+  box-sizing:border-box!important;
+  height:calc(66px + env(safe-area-inset-bottom))!important;
+  padding:5px 8px calc(5px + env(safe-area-inset-bottom))!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:center!important;
+  overflow:visible!important;
+}
+.bottom-nav .nav-item{
+  box-sizing:border-box!important;
+  min-width:0!important;height:100%!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:2px!important;padding:0 2px!important;
+  line-height:1.1!important;font-size:10px!important;
+  white-space:nowrap!important;overflow:visible!important;
+}
+.bottom-nav .nav-glyph{
+  width:31px!important;height:29px!important;flex:0 0 29px!important;
+  transform:none!important;border-radius:8px!important;
+}
+.bottom-nav .nav-glyph svg{width:20px!important;height:20px!important;display:block!important}
+.bottom-nav .nav-item.active .nav-glyph{transform:translateY(0) scale(1.02)!important}
+.bottom-nav .nav-item:active .nav-glyph{transform:scale(.97)!important}
+.bottom-nav .nav-item>span:last-child{
+  display:block!important;position:static!important;
+  margin:0!important;padding:0!important;height:12px!important;
+  line-height:12px!important;font-size:10px!important;
+  overflow:visible!important;white-space:nowrap!important;
+}
+
 </style>
 </head>
 <body>
