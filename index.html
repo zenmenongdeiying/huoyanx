@@ -2065,26 +2065,30 @@ const otherPage=document.getElementById('otherPage');
 const minePage=document.getElementById('minePage');
 const notificationPage=document.getElementById('notificationPage');
 const otherTitle=document.getElementById('otherTitle');
-// Animate only the incoming content; the bottom navigation stays fixed.
+// Keep content geometry stable; a short gold light pulse confirms the selected tab.
 const tabPages={market:marketPage,service:otherPage,notifications:notificationPage,mine:minePage};
-const tabOrder=Object.keys(tabPages);
 let activeTab='market';
 let tabAnimation=null;
 function showPage(page,animate=true){
-  if(!tabPages[page])return;
-  const previous=activeTab;
+  if(!Object.hasOwn(tabPages,page))return;
+  const changed=activeTab!==page;
   if(tabAnimation){tabAnimation.cancel();tabAnimation=null;}
   Object.entries(tabPages).forEach(([key,section])=>{section.style.display=key===page?'block':'none';});
   activeTab=page;
   try{sessionStorage.setItem('huoyan-active-page',page)}catch(error){}
-  document.querySelectorAll('.nav-item').forEach(item=>item.classList.toggle('active',item.dataset.page===page));
-  if(previous!==page)window.scrollTo({top:0,behavior:'instant'});
-  if(!animate||previous===page||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!tabPages[page].animate)return;
-  const direction=tabOrder.indexOf(page)>tabOrder.indexOf(previous)?1:-1;
-  tabAnimation=tabPages[page].animate([
-    {opacity:.45,transform:'perspective(1000px) translateX('+direction*12+'px) rotateY('+direction*-3+'deg) scale(.99)'},
-    {opacity:1,transform:'none'}
-  ],{duration:280,easing:'cubic-bezier(.2,.75,.25,1)'});
+  let glyph=null;
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    const selected=item.dataset.page===page;
+    item.classList.toggle('active',selected);
+    if(selected)glyph=item.querySelector('.nav-glyph');
+  });
+  if(changed)window.scrollTo({top:0,behavior:'instant'});
+  if(!animate||!changed||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!glyph?.animate)return;
+  tabAnimation=glyph.animate([
+    {filter:'brightness(1) drop-shadow(0 0 0px rgba(231,184,88,0))'},
+    {filter:'brightness(1.65) drop-shadow(0 0 5px rgba(231,184,88,.85))',offset:.28},
+    {filter:'brightness(1) drop-shadow(0 0 0px rgba(231,184,88,0))'}
+  ],{duration:260,easing:'ease-out'});
 }
 document.querySelectorAll('.nav-item').forEach(button=>{
   button.addEventListener('click',()=>showPage(button.dataset.page));
