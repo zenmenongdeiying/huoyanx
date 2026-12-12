@@ -2246,6 +2246,80 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   line-height:.7;
   transform:translateY(-1px);
 }
+
+/* Align the back chevron and label on a shared optical centerline. */
+.account-sub .sub-back{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  line-height:1.2!important;
+}
+.account-sub .sub-back .back-arrow{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  height:18px!important;
+  font-size:24px!important;
+  line-height:18px!important;
+  transform:translateY(-1px)!important;
+}
+.account-sub .sub-back>span:last-child{line-height:1.2!important}
+
+/* Keep referral metrics compact while allowing realistic counts to fit. */
+#sub-share .ref-stats>span{
+  font-size:clamp(7px,2vw,9px)!important;
+  gap:2px!important;
+}
+#sub-share .ref-stats>span b{
+  font-size:clamp(10px,2.6vw,12px)!important;
+}
+#sub-share .ref-stats>i{margin:0 1px}
+
+/* Put the bulletin icon and heading on one clean horizontal line. */
+.notice-section-head>div{display:flex;flex-direction:column;align-items:flex-start}
+.notice-section-head h2{
+  display:flex!important;
+  align-items:center!important;
+  gap:7px!important;
+}
+.notice-heading-icon{
+  display:inline-grid;
+  place-items:center;
+  width:23px;height:23px;
+  flex:none;
+  border:1px solid #a9844c;
+  border-radius:6px;
+  color:#f0d69e;
+  background:linear-gradient(145deg,#44331d,#17120c);
+  font-size:14px;
+  line-height:1;
+  box-shadow:inset 0 1px #fff3,0 2px 4px #0008;
+}
+
+/* Widen the current-publication badge without letting its pulse escape the card. */
+#marketPage .stock-list>article.featured-stock-card{
+  overflow:hidden!important;
+}
+#marketPage .stock-list>article.featured-stock-card>.latest-tag{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:calc(100% - 16px)!important;
+  min-width:0!important;
+  margin:0 8px 7px!important;
+  padding:3px 8px!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  border-radius:4px!important;
+  animation:latestBadgeGlow 1.25s ease-in-out infinite!important;
+  transform:none!important;
+}
+@keyframes latestBadgeGlow{
+  0%,100%{filter:brightness(.96);opacity:.92}
+  50%{filter:brightness(1.16);opacity:1}
+}
 </style>
 </head>
 <body>
@@ -2270,7 +2344,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <p class="latest-note">重要提示：每个交易日只狙击1支股票，代码公布时会员用户实时可见，非会员用户15:00后公开可见，次日验证结果！</p>
     <section class="stock-list" aria-label="股票公布列表">
       <article class="stock-card featured-stock-card">
-        <span class="latest-tag">最新</span>
+        <span class="latest-tag">当前最新公布</span>
         <span class="featured-frame-light" aria-hidden="true"><i class="edge-top"></i><i class="edge-right"></i><i class="edge-bottom"></i><i class="edge-left"></i></span>
         <div class="stock-top"><span class="meta publish-info">公布时间：<b>2026-12-11 20:31</b></span><span class="meta stock-code">股票代码：<b>600001</b></span></div>
         <div class="stock-bottom"><span class="meta price">公布时价格：<b>35元</b></span><span class="meta target">次日冲高价：待统计</span><span class="meta change">涨跌幅：待统计</span></div>
@@ -2375,7 +2449,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <span class="ticker-label" aria-label="通知播报" title="通知播报"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3Z"/><path d="M7 14l2 6h3l-2-7M19 9a5 5 0 0 1 0 6M21 6a9 9 0 0 1 0 12"/></svg></span>
     <div class="ticker-window"><div class="ticker-track"><span>火眼平台公告与服务信息，请留意最新通知</span><b>✦</b><span>APP 下载指引已开放，查看下方图文步骤</span><b>✦</b><span>重要公告将优先展示，请以页面最新内容为准</span><b>✦</b><span>火眼平台公告与服务信息，请留意最新通知</span><b>✦</b></div></div>
   </div>
-  <div class="notice-section-head"><div><small>STAY INFORMED</small><h2>最新公告</h2></div></div>
+  <div class="notice-section-head"><div><small>STAY INFORMED</small><h2><span class="notice-heading-icon" aria-hidden="true">✦</span>最新公告</h2></div></div>
   <article class="notice-card notice-featured">
     <div class="notice-card-top"><span class="notice-tag notice-tag-hot">最新公告</span></div>
     <h3>火眼平台服务公告</h3>
@@ -2425,10 +2499,10 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="ref-hero">
 <div class="ref-kicker">INVITE · GROW · REWARD</div><h3>我的推广成果</h3><p>好友通过你的分享链接注册后，会自动计入推广名单。</p>
 <div class="ref-stats">
-  <span>累计邀请好友 <b id="ref-total">0</b>人</span><i>丨</i>
-  <span>成为会员好友 <b id="ref-members">0</b>人</span><i>丨</i>
-  <span>累计领取份额 <b id="ref-claims">0</b></span><i>丨</i>
-  <span>累计领取天数 <b id="ref-days">0</b>天</span>
+  <span>总人数 <b id="ref-total">0</b>人</span><i>丨</i>
+  <span>会员数 <b id="ref-members">0</b>人</span><i>丨</i>
+  <span>共领取 <b id="ref-claims">0</b>人</span><i>丨</i>
+  <span>奖励会员总天数 <b id="ref-days">0</b>天</span>
 </div>
 </div>
 <section class="ref-friends">
