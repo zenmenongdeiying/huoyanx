@@ -2117,10 +2117,10 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <body>
 <main class="app">
   <div class="topline">
-    <div class="guest-status"><span class="status-light"></span><span>当前身份：</span><strong>游客</strong></div>
+    <div class="guest-status"><span class="status-light"></span><span>当前身份：</span><strong id="currentIdentity">游客</strong></div>
     <button class="account" id="accountEntry" type="button" aria-label="登录或注册">
       <span class="avatar"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.3 3.2-6.5 8-6.5s7.5 2.2 8 6.5"/></svg></span>
-      <span>登录/注册</span>
+      <span id="accountEntryLabel">登录/注册</span>
     </button>
   </div>
   <section id="marketPage">
@@ -2319,24 +2319,74 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <button class="nav-item" data-page="mine" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="9"/><path d="M7 43v-5a17 17 0 0 1 34 0v5Z"/></svg></span><span>我的</span></button>
 </nav>
 <script>
-const authOverlay=document.getElementById('authOverlay'),authToast=document.getElementById('authToast'),loginForm=document.getElementById('loginForm'),registerForm=document.getElementById('registerForm'),loginStatus=document.getElementById('loginStatus'),registerStatus=document.getElementById('registerStatus'),authTitle=document.getElementById('authTitle'),authSubtitle=document.getElementById('authSubtitle');
-let captchaExpected=0,toastTimer=null;
+const authOverlay=document.getElementById('authOverlay'),authToast=document.getElementById('authToast'),loginForm=document.getElementById('loginForm'),registerForm=document.getElementById('registerForm'),loginStatus=document.getElementById('loginStatus'),registerStatus=document.getElementById('registerStatus'),authTitle=document.getElementById('authTitle'),authSubtitle=document.getElementById('authSubtitle'),otpButton=document.getElementById('sendSmsButton'),otpInput=document.getElementById('registerSmsCode');
+let captchaExpected=0,toastTimer=null,otpTimer=null,pendingAuthPage='market';
 const authState={authenticated:false,user:null};
+const DEMO_ACCOUNTS_KEY='huoyan-demo-accounts-v1',DEMO_SESSION_KEY='huoyan-demo-session-v1',OTP_LIMIT_KEY='huoyan-demo-otp-limit-v1';
 function isAuthenticated(){return authState.authenticated===true&&!!authState.user}
-function showAuthToast(message){authToast.textContent=message;authToast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>authToast.hidden=true,2600)}
+function showAuthToast(message){authToast.textContent=message;authToast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>authToast.hidden=true,2800)}
+function localDayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function readOtpState(){try{const saved=JSON.parse(localStorage.getItem(OTP_LIMIT_KEY)||'null');return saved?.day===localDayKey()?saved:{day:localDayKey(),count:0,lastIssuedAt:0,code:''}}catch(error){return {day:localDayKey(),count:0,lastIssuedAt:0,code:''}}}
+function writeOtpState(state){try{localStorage.setItem(OTP_LIMIT_KEY,JSON.stringify(state))}catch(error){}}
+function otpCooldown(state){return state.count===1?60:state.count===2?120:0}
+function updateOtpButton(){
+  const state=readOtpState(),remaining=Math.max(0,otpCooldown(state)-Math.floor((Date.now()-state.lastIssuedAt)/1000));
+  if(state.count>=3){otpButton.disabled=true;otpButton.textContent='今日次数已用完'}
+  else if(remaining>0){otpButton.disabled=true;otpButton.textContent='倒计时 '+remaining+'s'}
+  else{otpButton.disabled=false;otpButton.textContent=state.count?'重新获取验证码':'获取验证码'}
+}
+function startOtpCountdown(){clearInterval(otpTimer);updateOtpButton();otpTimer=setInterval(()=>{updateOtpButton();if(!otpButton.disabled||readOtpState().count>=3)clearInterval(otpTimer)},1000)}
+function makeOtp(){const value=new Uint32Array(1);crypto.getRandomValues(value);return String(value[0]%10000).padStart(4,'0')}
 function makeCaptcha(){const add=Math.random()>.5;let left,right;if(add){left=Math.floor(Math.random()*11);right=Math.floor(Math.random()*(11-left))}else{left=Math.floor(Math.random()*11);right=Math.floor(Math.random()*(left+1))}captchaExpected=add?left+right:left-right;document.getElementById('captchaQuestion').textContent=left+(add?' + ':' − ')+right+' = ?';document.getElementById('captchaAnswer').value=''}
-function setAuthMode(mode){const register=mode==='register';loginForm.hidden=register;registerForm.hidden=!register;loginStatus.textContent='';registerStatus.textContent='';authTitle.textContent=register?'创建火眼X账号':'欢迎回到火眼X';authSubtitle.textContent=register?'填写手机号，快速加入火眼X':'登录后即可使用完整服务';if(register)makeCaptcha();if(mode==='forgot')showAuthToast('密码找回功能将在后续需求中完善')}
-function openAuthModal(mode='login',message=''){setAuthMode(mode);authOverlay.hidden=false;document.body.classList.add('auth-open');if(message)showAuthToast(message);requestAnimationFrame(()=>document.getElementById(mode==='register'?'registerPhone':'loginAccount')?.focus({preventScroll:true}))}
+function setAuthMode(mode){const register=mode==='register';loginForm.hidden=register;registerForm.hidden=!register;loginStatus.textContent='';registerStatus.textContent='';authTitle.textContent=register?'创建火眼X账号':'欢迎回到火眼X';authSubtitle.textContent=register?'填写手机号，快速加入火眼X':'登录后即可使用完整服务';if(register){makeCaptcha();const state=readOtpState();if(state.code)otpInput.value=state.code;startOtpCountdown()}if(mode==='forgot')showAuthToast('密码找回功能将在后续需求中完善')}
+function openAuthModal(mode='login',message='',target='market'){pendingAuthPage=target;setAuthMode(mode);authOverlay.hidden=false;document.body.classList.add('auth-open');if(message)showAuthToast(message);requestAnimationFrame(()=>document.getElementById(mode==='register'?'registerPhone':'loginAccount')?.focus({preventScroll:true}))}
 function closeAuthModal(){authOverlay.hidden=true;document.body.classList.remove('auth-open')}
+function updateIdentity(){const identity=document.getElementById('currentIdentity'),entry=document.getElementById('accountEntryLabel');identity.textContent=isAuthenticated()?'普通用户':'游客';entry.textContent=isAuthenticated()?authState.user.phone:'登录/注册'}
+function readAccounts(){try{return JSON.parse(localStorage.getItem(DEMO_ACCOUNTS_KEY)||'{}')}catch(error){return {}}}
+async function passwordDigest(password){const bytes=new TextEncoder().encode(password),hash=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function setDemoSession(user){authState.authenticated=true;authState.user={phone:user.phone,role:'普通用户'};try{localStorage.setItem(DEMO_SESSION_KEY,JSON.stringify(authState.user))}catch(error){}updateIdentity()}
+function restoreDemoSession(){try{const session=JSON.parse(localStorage.getItem(DEMO_SESSION_KEY)||'null'),account=session&&readAccounts()[session.phone];if(account){authState.authenticated=true;authState.user={phone:session.phone,role:'普通用户'}}}catch(error){}updateIdentity()}
+function isValidPhone(phone){return /^(13|14|15|16|17|18|19)\d{9}$/.test(phone)&&! /(\d)\1{7,}/.test(phone)}
 document.querySelectorAll('[data-auth-close]').forEach(el=>el.addEventListener('click',closeAuthModal));
 document.querySelectorAll('[data-auth-mode]').forEach(el=>el.addEventListener('click',()=>setAuthMode(el.dataset.authMode)));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!authOverlay.hidden)closeAuthModal()});
 document.getElementById('refreshCaptcha').addEventListener('click',makeCaptcha);
-function isValidPhone(phone){return /^(13|14|15|16|17|18|19)\d{9}$/.test(phone)&&! /(\d)\1{7,}/.test(phone)}
-document.getElementById('sendSmsButton').addEventListener('click',()=>{if(!isValidPhone(document.getElementById('registerPhone').value.trim())){registerStatus.textContent='请填写正确的手机号码';return}showAuthToast('短信验证码服务尚未接入，暂不能发送')});
-loginForm.addEventListener('submit',event=>{event.preventDefault();if(!document.getElementById('loginAccount').value.trim()||!document.getElementById('loginPassword').value){loginStatus.textContent='请输入账号和密码';return}loginStatus.textContent='账号登录服务尚未接入，当前不会保存或验证密码。'});
-registerForm.addEventListener('submit',event=>{event.preventDefault();const phone=document.getElementById('registerPhone').value.trim(),password=document.getElementById('registerPassword').value,confirm=document.getElementById('registerConfirm').value,sms=document.getElementById('registerSmsCode').value.trim(),answer=document.getElementById('captchaAnswer').value.trim();if(!isValidPhone(phone)){registerStatus.textContent='手机号码不正确，请检查后重试';return}if(password.length<6||password.length>20){registerStatus.textContent='密码长度需为6-20位';return}if(password!==confirm){registerStatus.textContent='两次输入的密码不一致';return}if(!/^\d+$/.test(answer)||Number(answer)!==captchaExpected){registerStatus.textContent='真人验证未通过，请重新计算';makeCaptcha();return}if(!sms){registerStatus.textContent='请先获取并填写短信验证码';return}registerStatus.textContent='表单校验已通过；短信验证与账号注册服务尚未接入，暂未创建账号。'});
-
+otpButton.addEventListener('click',()=>{
+  const phone=document.getElementById('registerPhone').value.trim();
+  if(!isValidPhone(phone)){registerStatus.textContent='请填写正确的手机号码';return}
+  const state=readOtpState(),remaining=otpCooldown(state)-Math.floor((Date.now()-state.lastIssuedAt)/1000);
+  if(state.count>=3){registerStatus.textContent='今日验证码获取次数已用完，请明日再试';updateOtpButton();return}
+  if(remaining>0){showAuthToast('请稍候 '+remaining+' 秒后再获取验证码');updateOtpButton();return}
+  state.count+=1;state.lastIssuedAt=Date.now();state.code=makeOtp();writeOtpState(state);
+  otpInput.value=state.code;registerStatus.textContent='验证码已生成并自动填写';showAuthToast('验证码已生成，已自动填写');startOtpCountdown();
+});
+document.getElementById('refreshCaptcha').addEventListener('click',makeCaptcha);
+loginForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const phone=document.getElementById('loginAccount').value.trim(),password=document.getElementById('loginPassword').value;
+  if(!phone||!password){loginStatus.textContent='请输入账号和密码';return}
+  const account=readAccounts()[phone];
+  if(!account||account.passwordHash!==await passwordDigest(password)){loginStatus.textContent='账号或密码不正确';return}
+  setDemoSession({phone});const remember=document.getElementById('rememberAccount').checked;
+  try{if(remember)localStorage.setItem('huoyan-remembered-account',phone);else localStorage.removeItem('huoyan-remembered-account')}catch(error){}
+  closeAuthModal();showPage(pendingAuthPage,false);showAuthToast('登录成功，欢迎回来');
+});
+registerForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const phone=document.getElementById('registerPhone').value.trim(),password=document.getElementById('registerPassword').value,confirm=document.getElementById('registerConfirm').value,sms=otpInput.value.trim(),answer=document.getElementById('captchaAnswer').value.trim(),state=readOtpState();
+  if(!isValidPhone(phone)){registerStatus.textContent='手机号码不正确，请检查后重试';return}
+  if(password.length<6||password.length>20){registerStatus.textContent='密码长度需为6-20位';return}
+  if(password!==confirm){registerStatus.textContent='两次输入的密码不一致';return}
+  if(!/^\d+$/.test(answer)||Number(answer)!==captchaExpected){registerStatus.textContent='真人验证未通过，请重新计算';makeCaptcha();return}
+  if(!state.code||sms!==state.code){registerStatus.textContent='验证码不正确，请重新获取';return}
+  const accounts=readAccounts();
+  if(accounts[phone]){registerStatus.textContent='该手机号已注册，请直接登录';return}
+  accounts[phone]={passwordHash:await passwordDigest(password),role:'普通用户',createdAt:Date.now()};
+  try{localStorage.setItem(DEMO_ACCOUNTS_KEY,JSON.stringify(accounts));state.code='';writeOtpState(state)}catch(error){registerStatus.textContent='暂时无法保存注册信息，请稍后重试';return}
+  setDemoSession({phone});closeAuthModal();showPage('market',false);showAuthToast('注册成功！你的账号是手机号，当前身份：普通用户');
+});
+restoreDemoSession();
+try{const remembered=localStorage.getItem('huoyan-remembered-account');if(remembered)document.getElementById('loginAccount').value=remembered}catch(error){}
 const marketPage=document.getElementById('marketPage');
 const otherPage=document.getElementById('otherPage');
 const minePage=document.getElementById('minePage');
