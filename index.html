@@ -1972,6 +1972,21 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #marketPage .announcement-eye .eye-rim-bottom{stroke:#fff0bb;stroke-width:1;opacity:.95}
 #marketPage .announcement-eye .eye-lash{stroke:#f1c878;stroke-width:1.7;stroke-linecap:round}
 
+
+/* Finish the fire-eye: solid flame fills, cleaner lower lid and elegant extended outer corners. */
+#marketPage .announcement-eye .flame-tongue{fill:url(#flameGoldL)!important;stroke:#ffb13d!important;stroke-width:.75!important;stroke-linejoin:round!important;stroke-linecap:round!important;opacity:1!important}
+#marketPage .announcement-eye .flame-tongue-b{fill:url(#flameHotL)!important;stroke:#ff8a27!important;stroke-width:.55!important}
+#marketPage .announcement-eye .flame-tongue-c{fill:#ff9c27!important;stroke:#ffe08a!important;stroke-width:.45!important}
+#marketPage .announcement-eye .flame-inner-core{fill:#fff4c6!important;stroke:#ffd35b!important;stroke-width:.45!important;opacity:1!important}
+#marketPage .announcement-eye .eye-fire-halo{opacity:.95!important;filter:blur(1.5px) drop-shadow(0 0 3px #f23a16)!important}
+#marketPage .announcement-eye .eye-lower-armor{stroke:#9b682e!important;stroke-width:1.2!important;filter:drop-shadow(0 -1px 1px #fff0b0)!important}
+#marketPage .announcement-eye .eye-lower-bevel{display:none!important}
+#marketPage .announcement-eye .eye-rim-bottom{display:none!important}
+#marketPage .announcement-eye .eye-corner-facet{fill:url(#goldEyeL)!important;stroke:#fff0b1!important;stroke-width:.8!important}
+#marketPage .announcement-eye .eye-lash{stroke:#e8bd70!important;stroke-width:1.1!important;stroke-linecap:round!important;opacity:.9!important;filter:drop-shadow(0 0 1px #b57a31)!important}
+#marketPage .announcement-eye .eye-upper-armor{stroke:#ffe7a1!important;stroke-width:1.25!important}
+#marketPage .announcement-eye .eye-metal-glint{stroke:#fff9df!important;stroke-width:1.8!important}
+
 </style>
 </head>
 <body>
@@ -1990,7 +2005,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <svg viewBox="0 0 120 68" role="presentation"><defs>
 <linearGradient id="goldEyeL" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff9dc"/><stop offset=".13" stop-color="#f5d17d"/><stop offset=".3" stop-color="#a96b27"/><stop offset=".46" stop-color="#38200c"/><stop offset=".65" stop-color="#d69a42"/><stop offset=".82" stop-color="#fff0b2"/><stop offset="1" stop-color="#704019"/></linearGradient>
 <linearGradient id="silverEyeL" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#e2e6ea"/><stop offset=".56" stop-color="#a8b0b9"/><stop offset=".78" stop-color="#eef0f1"/><stop offset="1" stop-color="#515b67"/></linearGradient>
-<radialGradient id="fireEyeL"><stop stop-color="#fff8c5"/><stop offset=".22" stop-color="#ffc34b"/><stop offset=".48" stop-color="#ff5a1d"/><stop offset=".78" stop-color="#a60919"/><stop offset="1" stop-color="#220711"/></radialGradient>
+<radialGradient id="fireEyeL"><stop stop-color="#fff8c5"/><stop offset=".22" stop-color="#ffc34b"/><stop offset=".48" stop-color="#ff5a1d"/><stop offset=".78" stop-color="#a60919"/><stop offset="1" stop-color="#220711"/></radialGradient><linearGradient id="flameGoldL" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#850817"/><stop offset=".34" stop-color="#df2118"/><stop offset=".68" stop-color="#ff7b1e"/><stop offset="1" stop-color="#fff4a5"/></linearGradient><linearGradient id="flameHotL" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#d91519"/><stop offset=".52" stop-color="#ff7620"/><stop offset="1" stop-color="#fffbd5"/></linearGradient>
 <clipPath id="eyeClipL"><path d="M8 38L22 27Q39 18 60 19Q83 18 98 27L112 38Q96 52 79 56Q60 61 41 56Q23 52 8 38Z"/></clipPath>
 </defs>
 <path class="eye-cast-shadow" d="M3 40L18 20Q37 3 60 3Q85 3 103 20L117 40Q99 61 60 65Q21 61 3 40Z"/>
@@ -2023,8 +2038,8 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <path class="flame-inner-core" d="M60 54c-5-5-2-10 1-14 1 5 4 7 4 11 2-4 2-6 2-8 5 8 1 12-7 11Z"/>
 </g>
 <g class="eye-sparks"><circle cx="53" cy="17" r="1.2"/><circle cx="69" cy="13" r=".9"/><circle cx="76" cy="23" r=".7"/><circle cx="45" cy="23" r=".7"/></g>
-<path class="eye-lash" d="M8 38L1 31M112 38L119 31" fill="none"/>
-<path class="eye-rim-bottom" d="M17 47Q60 67 103 47" fill="none"/>
+<path class="eye-lash" d="M9 38L1 31M7 35L0 34M11 40L4 38M111 38L119 31M113 35L120 34M109 40L116 38" fill="none"/>
+
 </svg>
   </span>
   <span class="announcement-title"><small>火眼 · 狙击</small><strong class="announcement-status">目标代码已锁定</strong><span class="announcement-public-state">（已公开）</span></span>
@@ -2032,7 +2047,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <svg viewBox="0 0 120 68" role="presentation"><defs>
 <linearGradient id="goldEyeR" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff9dc"/><stop offset=".13" stop-color="#f5d17d"/><stop offset=".3" stop-color="#a96b27"/><stop offset=".46" stop-color="#38200c"/><stop offset=".65" stop-color="#d69a42"/><stop offset=".82" stop-color="#fff0b2"/><stop offset="1" stop-color="#704019"/></linearGradient>
 <linearGradient id="silverEyeR" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#e2e6ea"/><stop offset=".56" stop-color="#a8b0b9"/><stop offset=".78" stop-color="#eef0f1"/><stop offset="1" stop-color="#515b67"/></linearGradient>
-<radialGradient id="fireEyeR"><stop stop-color="#fff8c5"/><stop offset=".22" stop-color="#ffc34b"/><stop offset=".48" stop-color="#ff5a1d"/><stop offset=".78" stop-color="#a60919"/><stop offset="1" stop-color="#220711"/></radialGradient>
+<radialGradient id="fireEyeR"><stop stop-color="#fff8c5"/><stop offset=".22" stop-color="#ffc34b"/><stop offset=".48" stop-color="#ff5a1d"/><stop offset=".78" stop-color="#a60919"/><stop offset="1" stop-color="#220711"/></radialGradient><linearGradient id="flameGoldR" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#850817"/><stop offset=".34" stop-color="#df2118"/><stop offset=".68" stop-color="#ff7b1e"/><stop offset="1" stop-color="#fff4a5"/></linearGradient><linearGradient id="flameHotR" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#d91519"/><stop offset=".52" stop-color="#ff7620"/><stop offset="1" stop-color="#fffbd5"/></linearGradient>
 <clipPath id="eyeClipR"><path d="M8 38L22 27Q39 18 60 19Q83 18 98 27L112 38Q96 52 79 56Q60 61 41 56Q23 52 8 38Z"/></clipPath>
 </defs>
 <path class="eye-cast-shadow" d="M3 40L18 20Q37 3 60 3Q85 3 103 20L117 40Q99 61 60 65Q21 61 3 40Z"/>
