@@ -2302,20 +2302,43 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
+  align-self:center!important;
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  transform:none!important;
   box-sizing:border-box!important;
   width:calc(100% - 16px)!important;
   min-width:0!important;
-  margin:0 8px 7px!important;
+  margin:0 auto 7px!important;
   padding:3px 8px!important;
   overflow:hidden!important;
   white-space:nowrap!important;
   border-radius:4px!important;
   animation:latestBadgeGlow 1.25s ease-in-out infinite!important;
-  transform:none!important;
 }
 @keyframes latestBadgeGlow{
   0%,100%{filter:brightness(.96);opacity:.92}
   50%{filter:brightness(1.16);opacity:1}
+}
+
+/* Center the latest-publication badge symmetrically within the featured card. */
+#marketPage .stock-list>article.featured-stock-card>.latest-tag{
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+/* Announcement label: icon first, title immediately to its right. */
+.notice-card-top{justify-content:flex-start!important}
+.notice-tag-hot{display:inline-flex!important;align-items:center!important;gap:7px!important}
+.notice-tag-icon{
+  display:inline-grid;
+  place-items:center;
+  width:16px;height:16px;
+  flex:none;
+  color:#ffe0a0;
+  font-size:13px;
+  line-height:1;
 }
 </style>
 </head>
@@ -2446,9 +2469,9 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <span class="ticker-label" aria-label="通知播报" title="通知播报"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3Z"/><path d="M7 14l2 6h3l-2-7M19 9a5 5 0 0 1 0 6M21 6a9 9 0 0 1 0 12"/></svg></span>
     <div class="ticker-window"><div class="ticker-track"><span>火眼平台公告与服务信息，请留意最新通知</span><b>✦</b><span>APP 下载指引已开放，查看下方图文步骤</span><b>✦</b><span>重要公告将优先展示，请以页面最新内容为准</span><b>✦</b><span>火眼平台公告与服务信息，请留意最新通知</span><b>✦</b></div></div>
   </div>
-  <div class="notice-section-head"><div><small>STAY INFORMED</small><h2><span class="notice-heading-icon" aria-hidden="true">✦</span>最新公告</h2></div></div>
+  
   <article class="notice-card notice-featured">
-    <div class="notice-card-top"><span class="notice-tag notice-tag-hot">最新公告</span></div>
+    <div class="notice-card-top"><span class="notice-tag notice-tag-hot"><span class="notice-tag-icon" aria-hidden="true">✦</span><span>最新公告</span></span></div>
     <h3>火眼平台服务公告</h3>
     <p>欢迎使用火眼。平台重要服务信息、功能更新及运营安排，将通过通知中心及时发布，请留意本页面最新动态。</p>
     <div class="notice-card-foot"><span><i class="notice-dot"></i>平台公告</span><span>发布日期：2026.12.12</span></div>
