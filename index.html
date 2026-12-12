@@ -2009,49 +2009,20 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 
 
-/* Chat toolbar: force panels to render above the fixed composer when opened. */
-.chat-human-status{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap}
-.chat-human-status i{order:0!important;display:block!important;width:7px!important;height:7px!important;flex:none!important;border-radius:50%!important;background:#42d477!important;box-shadow:0 0 7px #42d477,0 0 13px #42d47777!important}
-.chat-human-status span{order:1!important}
-.chat-quick-tools{position:relative!important;z-index:60!important;display:flex!important;align-items:center!important;pointer-events:auto!important}
-.chat-quick-tools button{pointer-events:auto!important;position:relative!important;z-index:61!important;touch-action:manipulation!important}
-.chat-compose-wrap{position:fixed!important;z-index:55!important;overflow:visible!important}
-.chat-quick-panel,.chat-emoji-panel{position:relative!important;z-index:62!important;width:100%!important;max-height:42vh!important;overflow-y:auto!important;pointer-events:auto!important;box-sizing:border-box!important}
-.chat-quick-panel:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr!important}
-.chat-emoji-panel:not([hidden]){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
-.chat-quick-panel[hidden],.chat-emoji-panel[hidden],.chat-compose-wrap [hidden]{display:none!important}
 
-/* Final chat interaction layout: panels float above the toolbar; no clipped sticky stacking. */
-.chat-person{align-items:center!important}
-.chat-brand-meta{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important}
-.chat-human-status{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;margin:0!important;font-size:11px!important}
-.chat-human-status i{width:6px!important;height:6px!important;flex:none!important;background:#42d477!important;border-radius:50%!important;box-shadow:0 0 7px #42d477!important}
-.chat-compose-wrap{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:1000!important;overflow:visible!important}
-.chat-quick-panel,.chat-emoji-panel{position:absolute!important;left:10px!important;right:10px!important;bottom:calc(100% - 2px)!important;width:auto!important;margin:0 0 8px!important;z-index:1002!important;max-height:44vh!important;overflow:auto!important;box-shadow:0 9px 24px #000b,inset 0 1px #fff2!important;transform-origin:bottom center}
-.chat-quick-panel:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr!important;animation:hySoftSpring .34s cubic-bezier(.2,.85,.25,1.15) both}
-.chat-emoji-panel:not([hidden]){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;animation:hySoftSpring .34s cubic-bezier(.2,.85,.25,1.15) both}
-.chat-quick-panel[hidden],.chat-emoji-panel[hidden]{display:none!important}
-#chatFileInput{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;left:-9999px!important;display:block!important}
-.chat-quick-tools{position:relative!important;z-index:1001!important}
-.chat-quick-tools button{position:relative!important;z-index:1003!important;pointer-events:auto!important;touch-action:manipulation!important}
-@keyframes hySoftSpring{0%{opacity:0;transform:translateY(12px) scale(.97)}68%{opacity:1;transform:translateY(-2px) scale(1.008)}100%{opacity:1;transform:translateY(0) scale(1)}}
-/* Subtle spring entrance for dialogs, notices, and other surfaced UI. */
-.chat-confirm-dialog,.chat-notice-toast,.account-sub:not([hidden]),.modal-card,.popup-card{animation:hySoftSpring .32s cubic-bezier(.2,.85,.25,1.12) both}
-
-/* Stable chat layout: restore panels to normal flow inside the sticky composer. */
-.chat-header{min-height:62px!important;padding:8px 14px!important}
-.chat-person{display:flex!important;align-items:center!important;gap:9px!important}
-.chat-avatar-wrap{display:flex;align-items:center}
-.chat-human-status{display:flex!important;align-items:center!important;gap:6px!important;margin:0!important;font-size:12px!important;color:#ead7ad!important;white-space:nowrap}
-.chat-human-status i{display:block!important;width:7px!important;height:7px!important;flex:none!important;border-radius:50%!important;background:#45d17a!important;box-shadow:0 0 7px #45d17a!important}
-.chat-compose-wrap{position:sticky!important;left:auto!important;right:auto!important;bottom:0!important;z-index:20!important;overflow:visible!important;padding:9px 12px calc(8px + env(safe-area-inset-bottom))!important}
-.chat-quick-tools{position:relative!important;z-index:22!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:9px!important;pointer-events:auto!important}
-.chat-quick-tools button{position:relative!important;z-index:23!important;pointer-events:auto!important}
-.chat-quick-panel,.chat-emoji-panel{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;margin:0 0 9px!important;z-index:21!important;max-height:36vh!important;overflow-y:auto!important;transform:none!important;box-sizing:border-box!important}
-.chat-quick-panel:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr!important;animation:hyGentlePop .28s cubic-bezier(.2,.75,.25,1.08) both!important}
-.chat-emoji-panel:not([hidden]){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;animation:hyGentlePop .28s cubic-bezier(.2,.75,.25,1.08) both!important}
-.chat-quick-panel[hidden],.chat-emoji-panel[hidden]{display:none!important}
-#chatFileInput{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;left:-9999px!important;display:block!important}
+/* Canonical chat layout: one full-width composer, in normal page flow. */
+.chat-header{min-height:62px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between}
+.chat-person{display:flex;align-items:center;gap:5px;min-width:0}
+.chat-human-status{display:flex;align-items:center;gap:5px;margin:0;color:#ead7ad;font-size:12px;white-space:nowrap}
+.chat-human-status i{display:block;width:7px;height:7px;flex:none;border-radius:50%;background:#45d17a;box-shadow:0 0 7px #45d17a}
+.chat-compose-wrap{position:sticky;left:auto;right:auto;bottom:0;transform:none;width:100%;max-width:none;margin:0;box-sizing:border-box;z-index:20;overflow:visible;padding:9px 12px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#1b1914,#100f0d);border-top:1px solid #765a31;box-shadow:0 -4px 14px #0008}
+.chat-quick-tools{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:0 3px 7px;z-index:2}
+.chat-quick-tools button{position:relative;pointer-events:auto;touch-action:manipulation}
+.chat-quick-panel,.chat-emoji-panel{position:relative;left:auto;right:auto;bottom:auto;width:100%;max-width:100%;margin:0 0 9px;box-sizing:border-box;max-height:36vh;overflow-y:auto;z-index:1;transform:none}
+.chat-quick-panel:not([hidden]){display:grid;grid-template-columns:1fr 1fr;animation:hyGentlePop .28s cubic-bezier(.2,.75,.25,1.08) both}
+.chat-emoji-panel:not([hidden]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));animation:hyGentlePop .28s cubic-bezier(.2,.75,.25,1.08) both}
+.chat-quick-panel[hidden],.chat-emoji-panel[hidden]{display:none}
+#chatFileInput{position:absolute;width:1px;height:1px;opacity:0;left:-9999px}
 @keyframes hyGentlePop{0%{opacity:0;transform:translateY(5px) scale(.985)}70%{opacity:1;transform:translateY(-1px) scale(1.003)}100%{opacity:1;transform:translateY(0) scale(1)}}
 </style>
 </head>
