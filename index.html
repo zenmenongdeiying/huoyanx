@@ -2065,19 +2065,31 @@ const otherPage=document.getElementById('otherPage');
 const minePage=document.getElementById('minePage');
 const notificationPage=document.getElementById('notificationPage');
 const otherTitle=document.getElementById('otherTitle');
-function showPage(page){
-  marketPage.style.display=page==='market'?'block':'none';
-  otherPage.style.display=page==='service'?'block':'none';
-  minePage.style.display=page==='mine'?'block':'none';
-  notificationPage.style.display=page==='notifications'?'block':'none';
+// Animate only the incoming content; the bottom navigation stays fixed.
+const tabPages={market:marketPage,service:otherPage,notifications:notificationPage,mine:minePage};
+const tabOrder=Object.keys(tabPages);
+let activeTab='market';
+let tabAnimation=null;
+function showPage(page,animate=true){
+  if(!tabPages[page])return;
+  const previous=activeTab;
+  if(tabAnimation){tabAnimation.cancel();tabAnimation=null;}
+  Object.entries(tabPages).forEach(([key,section])=>{section.style.display=key===page?'block':'none';});
+  activeTab=page;
   try{sessionStorage.setItem('huoyan-active-page',page)}catch(error){}
   document.querySelectorAll('.nav-item').forEach(item=>item.classList.toggle('active',item.dataset.page===page));
-  window.scrollTo({top:0,behavior:'smooth'});
+  if(previous!==page)window.scrollTo({top:0,behavior:'instant'});
+  if(!animate||previous===page||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!tabPages[page].animate)return;
+  const direction=tabOrder.indexOf(page)>tabOrder.indexOf(previous)?1:-1;
+  tabAnimation=tabPages[page].animate([
+    {opacity:.45,transform:'perspective(1000px) translateX('+direction*12+'px) rotateY('+direction*-3+'deg) scale(.99)'},
+    {opacity:1,transform:'none'}
+  ],{duration:280,easing:'cubic-bezier(.2,.75,.25,1)'});
 }
 document.querySelectorAll('.nav-item').forEach(button=>{
   button.addEventListener('click',()=>showPage(button.dataset.page));
 });
-try{const savedPage=sessionStorage.getItem('huoyan-active-page');if(['market','service','notifications','mine'].includes(savedPage))showPage(savedPage)}catch(error){}
+try{const savedPage=sessionStorage.getItem('huoyan-active-page');if(['market','service','notifications','mine'].includes(savedPage))showPage(savedPage,false)}catch(error){}
 document.getElementById('accountEntry').addEventListener('click',()=>showPage('mine'));
 const noticeGuideBackdrop=document.getElementById('noticeGuideBackdrop');
 document.querySelectorAll('.download-step[data-guide-title]').forEach(step=>{
