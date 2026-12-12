@@ -2272,7 +2272,6 @@ const marketPage=document.getElementById('marketPage');
 const otherPage=document.getElementById('otherPage');
 const minePage=document.getElementById('minePage');
 const notificationPage=document.getElementById('notificationPage');
-const otherTitle=document.getElementById('otherTitle');
 // Keep content geometry stable; a short gold light pulse confirms the selected tab.
 const tabPages={market:marketPage,service:otherPage,notifications:notificationPage,mine:minePage};
 let activeTab='market';
@@ -2463,7 +2462,7 @@ document.getElementById('chatFileInput').addEventListener('change',event=>{
   const file=event.target.files&&event.target.files[0];if(!file)return;
   const allowed=['image/jpeg','image/png','image/webp','image/gif'];
   if(!allowed.includes(file.type)){alert('目前仅支持 JPG、PNG、WebP 或 GIF 图片。');event.target.value='';return;}
-  if(file.size>10*1024*1024){alert('图片大小不能超过 10MB。');event.target.value='';return;}
+  if(file.size>CHAT_IMAGE_SIZE_LIMIT){alert('图片大小不能超过 10MB。');event.target.value='';return;}
   addChatMessage('', 'file',file.name);event.target.value='';
 });
 document.getElementById('chatSearchToggle').addEventListener('click',()=>{
