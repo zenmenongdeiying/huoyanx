@@ -191,13 +191,11 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
 .vip-pill{border:1px solid #c39b4e;border-radius:6px;background:linear-gradient(180deg,#f3dda0 0%,#c69b4e 45%,#8b642b 100%);color:#24190a;padding:8px 15px;box-shadow:inset 0 1px #fff9,inset 0 -2px 3px #5b3e15,0 3px 7px #0008;text-shadow:0 1px #fff5;font-weight:800}
 .menu-card{border:1px solid #725a35;border-radius:9px;background:linear-gradient(145deg,#292827,#151618);box-shadow:inset 0 1px #fff2,0 6px 16px #0009;margin-bottom:17px}
 .menu-row{position:relative;min-height:62px;border:0;border-bottom:1px solid #4b3d29;background:linear-gradient(180deg,#292826 0%,#1b1b1b 100%);color:#e6d7b8;padding:10px 14px;font-size:15px;letter-spacing:.2px}
-.menu-row:last-child{border-bottom:0}
 .menu-row:active{background:linear-gradient(180deg,#403521,#282116)}
 .menu-icon{width:36px;height:36px;border:1px solid #8e703e;border-radius:7px!important;background:linear-gradient(145deg,#5a482a,#211b12)!important;color:#e4c27a!important;box-shadow:inset 0 1px #fff3,inset 0 -2px 3px #0009,0 2px 4px #0007;font-size:19px}
 .menu-row .arrow{color:#c5a25e;font-size:25px;text-shadow:0 1px #000}
 .logout{height:50px;border:1px solid #866b43;border-radius:7px;background:linear-gradient(180deg,#39302a 0%,#211a17 50%,#131213 100%);color:#e6c58b;font-size:15px;box-shadow:inset 0 1px #fff2,inset 0 -2px 4px #000b,0 4px 10px #0008}
 .logout:active{background:linear-gradient(#211a17,#39302a)}
-@media(min-width:600px){.topline{margin-left:-28px;margin-right:-28px;padding-left:20px;padding-right:20px}}
 @media(hover:hover){.stock-card:hover{transform:translateY(-3px);border-color:#c09a54;box-shadow:inset 0 1px 1px #ffffff2b,0 9px 22px #000b,0 0 0 1px #d2ad5b22}.menu-row:hover{background:linear-gradient(90deg,#3b3020,#211d17)}}
 @media(prefers-reduced-motion:reduce){.stock-card,.announcement,.latest-tag{animation:none!important}}
 
@@ -739,6 +737,10 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
 }
 @keyframes featuredEdgeTravel {
   to { --featured-edge-angle:360deg; }
+}
+@keyframes featuredEdgeBreath {
+  0%,100% { opacity:.58; transform:scale(1); }
+  50% { opacity:1; transform:scale(1.006); }
 }
 @keyframes featuredFrameBreath {
   0%,100% {
@@ -1644,7 +1646,6 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   border:0;border-bottom:1px solid #3d3020;background:transparent;
   color:inherit;cursor:pointer;font:inherit;
 }
-.download-step:last-child{border-bottom:0}
 .download-step>div{flex:1;min-width:0}
 .download-step>em{flex:none;color:#d4b16e;font-style:normal;font-size:21px;padding:0 3px}
 .download-step:active{background:linear-gradient(90deg,#8b693822,transparent);filter:brightness(1.12)}
