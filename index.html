@@ -1635,6 +1635,15 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .chat-emoji-head button{width:25px;height:25px;border:1px solid #806338;border-radius:7px;background:linear-gradient(145deg,#45351f,#17120c);color:#f0d69e;font-size:19px;line-height:1;display:grid;place-items:center}
 .chat-emoji-panel[hidden]{display:none!important}
 
+
+.chat-emoji-head button#chatEmojiClose{
+  width:auto!important;min-width:48px!important;height:26px!important;padding:0 9px!important;
+  border:1px solid #806338!important;border-radius:7px!important;
+  background:linear-gradient(145deg,#45351f,#17120c)!important;
+  color:#f0d69e!important;font-size:11px!important;line-height:1!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+
 </style>
 </head>
 <body>
@@ -1741,7 +1750,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <button type="button">感谢您的帮助！</button>
     </div>
     <div class="chat-emoji-panel" id="chatEmojiPanel" hidden aria-label="火眼专属表情">
-      <div class="chat-emoji-head"><span>火眼表情</span><button type="button" id="chatEmojiClose" aria-label="收起表情">×</button></div>
+      <div class="chat-emoji-head"><span>火眼表情</span><button type="button" id="chatEmojiClose" aria-label="收起表情">收起</button></div>
       <button type="button" title="赞"><span>👍</span></button><button type="button" title="握手"><span>🤝</span></button><button type="button" title="拜托"><span>🙏</span></button><button type="button" title="红心"><span>❤️</span></button><button type="button" title="火箭"><span>🚀</span></button><button type="button" title="靶心"><span>🎯</span></button>
       <button type="button" title="上涨"><span>📈</span></button><button type="button" title="牛头"><span>🐂</span></button><button type="button" title="尴尬"><span>😅</span></button><button type="button" title="捂脸"><span>🤦</span></button><button type="button" title="偷笑"><span>🤭</span></button><button type="button" title="生气"><span>😡</span></button>
     </div>
@@ -1889,7 +1898,7 @@ function showChatNotice(message){
   window.chatNoticeTimer=setTimeout(()=>toast.classList.remove('visible'),2200);
 }
 
-chatEmojiPanel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+chatEmojiPanel.querySelectorAll('button[title]').forEach(button=>button.addEventListener('click',()=>{
   const start=chatInput.selectionStart,end=chatInput.selectionEnd;
   chatInput.setRangeText(button.textContent,start,end,'end');chatInput.focus();chatEmojiPanel.hidden=true;
 }));
