@@ -2008,6 +2008,18 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  border-left:2px solid #281b0b;border-bottom:2px solid #281b0b;transform:rotate(-45deg);z-index:2;
 }
 
+
+/* Chat toolbar: force panels to render above the fixed composer when opened. */
+.chat-human-status{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap}
+.chat-human-status i{order:0!important;display:block!important;width:7px!important;height:7px!important;flex:none!important;border-radius:50%!important;background:#42d477!important;box-shadow:0 0 7px #42d477,0 0 13px #42d47777!important}
+.chat-human-status span{order:1!important}
+.chat-quick-tools{position:relative!important;z-index:60!important;display:flex!important;align-items:center!important;pointer-events:auto!important}
+.chat-quick-tools button{pointer-events:auto!important;position:relative!important;z-index:61!important;touch-action:manipulation!important}
+.chat-compose-wrap{position:fixed!important;z-index:55!important;overflow:visible!important}
+.chat-quick-panel,.chat-emoji-panel{position:relative!important;z-index:62!important;width:100%!important;max-height:42vh!important;overflow-y:auto!important;pointer-events:auto!important;box-sizing:border-box!important}
+.chat-quick-panel:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr!important}
+.chat-emoji-panel:not([hidden]){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.chat-quick-panel[hidden],.chat-emoji-panel[hidden],.chat-compose-wrap [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -2059,7 +2071,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <header class="chat-header">
     <div class="chat-person">
       <div class="chat-person-meta chat-brand-meta"><strong id="chatPersonTitle">火眼客服</strong><div class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 26v-4a16 16 0 0 1 32 0v4"/><path d="M8 23H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h5V23H8ZM40 23h2a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5V23h3Z"/><path d="M37 36c-1 5-5 7-11 7h-3"/></svg></div></div>
-      <div class="chat-human-status"><span>人工</span><i aria-label="在线"></i></div>
+      <div class="chat-human-status"><i aria-label="在线"></i><span>人工</span></div>
     </div>
     <div class="chat-header-right">
       <div class="chat-wechat-tip">客服回复较慢？添加微信：<strong>XXXXXX</strong></div>
