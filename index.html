@@ -1482,6 +1482,10 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
  .chat-tool-tip{font-size:9px}
 }
 
+
+#notificationPage{display:none;min-height:calc(100dvh - 140px);padding:46px 18px;text-align:center;color:#bba77d;background:linear-gradient(180deg,#1b1914,#0d0d0c)}
+#notificationPage h2{color:#e8d3a4}
+#notificationPage p{font-size:13px;color:#8e8064}
 </style>
 </head>
 <body>
@@ -1578,6 +1582,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
     <div class="chat-local-note">演示页面 · 消息暂存在当前页面，不会真实发送给客服</div>
   </div>
 </section>
+<section class="page-placeholder" id="notificationPage" aria-live="polite"><h2>通知</h2><p>暂无新的系统通知</p></section>
 <section class="mine-page" id="minePage" aria-label="我的">
   <div class="profile-card">
     <div class="profile-medallion" aria-hidden="true"><div class="medallion-ring"><svg viewBox="0 0 64 64"><path d="M32 8 38 23 54 18 44 32 55 45 38 42 32 57 26 42 9 45 20 32 10 18 26 23Z"/><circle cx="32" cy="32" r="10"/><path d="M27 32h10M32 27v10"/></svg></div><span>HX</span></div>
@@ -1606,17 +1611,13 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
 const marketPage=document.getElementById('marketPage');
 const otherPage=document.getElementById('otherPage');
 const minePage=document.getElementById('minePage');
+const notificationPage=document.getElementById('notificationPage');
 const otherTitle=document.getElementById('otherTitle');
 function showPage(page){
   marketPage.style.display=page==='market'?'block':'none';
   otherPage.style.display=page==='service'?'block':'none';
   minePage.style.display=page==='mine'?'block':'none';
-  if(page==='notifications'){
-    otherPage.style.display='block';
-    document.getElementById('chatPersonTitle').textContent='通知';
-  } else if(page==='service'){
-    document.getElementById('chatPersonTitle').textContent='火眼客服';
-  }
+  notificationPage.style.display=page==='notifications'?'block':'none';
   document.querySelectorAll('.nav-item').forEach(item=>item.classList.toggle('active',item.dataset.page===page));
   window.scrollTo({top:0,behavior:'smooth'});
 }
