@@ -1762,6 +1762,61 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .notice-guide-dialog h3{margin:14px 0 10px;color:#f3dfb5;font-size:16px}
 .notice-guide-content{min-height:90px;padding:13px;border:1px solid #594326;border-radius:7px;background:#100e0b;color:#bba982;font-size:12px;line-height:1.7}
 
+
+/* Compact black-gold account profile and refined unboxed menu icons. */
+#minePage{padding-top:12px!important;padding-bottom:calc(88px + env(safe-area-inset-bottom))!important;background:radial-gradient(ellipse at 50% 0%,#352817 0%,#191713 36%,#0c0d0e 78%)!important}
+#minePage .profile-card-compact{
+  position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-areas:"avatar identity" "vip vip";
+  align-items:center;column-gap:13px;row-gap:10px;
+  padding:13px 14px!important;margin:0 0 18px!important;
+  border:1px solid #8c6b38;border-radius:10px;
+  background:linear-gradient(145deg,#302719 0%,#1b1812 55%,#101112 100%)!important;
+  box-shadow:inset 0 1px 2px #fff3,inset 0 -3px 6px #000b,0 5px 13px #0009!important;
+}
+#minePage .profile-card-compact:before{display:none!important}
+#minePage .profile-card-compact:after{inset:0!important;border-radius:10px;opacity:.035!important}
+#minePage .profile-card-compact .profile-medallion{
+  grid-area:avatar;width:54px!important;height:54px!important;margin:0!important;
+  box-shadow:inset 0 2px 4px #fff8,inset 0 -4px 7px #000d,0 2px 5px #000b,0 0 0 1px #b18b49!important;
+}
+#minePage .profile-card-compact .medallion-ring{inset:4px!important}
+#minePage .profile-card-compact .medallion-ring svg{padding:8px!important}
+#minePage .profile-card-compact .profile-medallion>span{font-size:15px!important}
+#minePage .profile-identity{grid-area:identity;min-width:0;text-align:left;position:relative;z-index:1}
+#minePage .profile-card-compact .profile-kicker{margin:0 0 3px!important;font-size:7px!important;letter-spacing:1.8px!important}
+#minePage .profile-card-compact .username{margin:0 0 3px!important;font-size:16px!important;letter-spacing:.3px!important;line-height:1.25}
+#minePage .profile-card-compact .welcome{margin:0!important;font-size:9px!important;letter-spacing:.4px!important;color:#a99570!important}
+#minePage .profile-card-compact .vip-plaque{
+  grid-area:vip;min-width:0!important;width:100%;box-sizing:border-box;justify-content:flex-start!important;
+  padding:6px 13px!important;gap:9px!important;clip-path:none!important;border-radius:5px!important;
+  background:linear-gradient(100deg,#d9b66f,#98703a 46%,#d4b16b)!important;
+  box-shadow:inset 0 1px 2px #fff8,inset 0 -2px 3px #65451d,0 2px 5px #0008!important;
+}
+#minePage .profile-card-compact .vip-crown{font-size:17px!important}
+#minePage .profile-card-compact .vip-plaque small{font-size:6px!important;letter-spacing:1.5px}
+#minePage .profile-card-compact .vip-plaque b{font-size:10px!important}
+#minePage .profile-card-compact .vip-plaque em{font-size:8px!important}
+#minePage .menu-section-title{margin:15px 3px 8px!important;font-size:13px!important}
+#minePage .menu-card{border-radius:9px!important;background:linear-gradient(145deg,#262118,#111214)!important}
+#minePage .menu-row{min-height:55px!important;gap:12px!important;padding:7px 13px!important;background:linear-gradient(90deg,#282218 0%,#1a1813 44%,#141517 100%)!important}
+#minePage .menu-icon{
+  width:30px!important;height:30px!important;flex:0 0 30px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;
+}
+#minePage .menu-icon svg{width:23px!important;height:23px!important;fill:#c49a50!important;stroke:#f0d69e!important;stroke-width:1.55!important;filter:drop-shadow(0 1px 1px #000)!important}
+#minePage .menu-row>span:nth-child(2){font-size:13px!important;letter-spacing:.4px!important}
+#minePage .menu-row .arrow{width:21px!important;height:21px!important;font-size:18px!important}
+#minePage .logout{height:46px!important;margin-top:12px!important;font-size:12px!important}
+
+
+/* Keep navigation labels visually separated below their circular medallions. */
+.bottom-nav .nav-item{gap:6px!important}
+.bottom-nav .nav-item>span:last-child{transform:translateY(3px)!important}
+.bottom-nav .nav-glyph{transform:translateY(-1px)!important}
+.bottom-nav .nav-item.active .nav-glyph{transform:translateY(-1px) scale(1.02)!important}
+.bottom-nav .nav-item:active .nav-glyph{transform:translateY(-1px) scale(.97)!important}
+
 </style>
 </head>
 <body>
@@ -1915,10 +1970,13 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="notice-bottom-note">火眼 · 狙击 <span>洞察行情先机，一击命中标的</span></div>
 </section>
 <section class="mine-page" id="minePage" aria-label="我的">
-  <div class="profile-card">
+  <div class="profile-card profile-card-compact">
     <div class="profile-medallion" aria-hidden="true"><div class="medallion-ring"><svg viewBox="0 0 64 64"><path d="M32 8 38 23 54 18 44 32 55 45 38 42 32 57 26 42 9 45 20 32 10 18 26 23Z"/><circle cx="32" cy="32" r="10"/><path d="M27 32h10M32 27v10"/></svg></div><span>HX</span></div>
-    <div class="profile-kicker">PRIVATE MEMBER · HUOYAN X</div><div class="welcome">洞察行情先机，一击命中标的</div>
-    <div class="username">HuoYan_188****8888</div>
+    <div class="profile-identity">
+      <div class="profile-kicker">HUOYAN X · ACCOUNT</div>
+      <div class="username">HuoYan_188****8888</div>
+      <div class="welcome">洞察行情先机，一击命中标的</div>
+    </div>
     <div class="vip-plaque"><span class="vip-crown">♛</span><span><small>MEMBERSHIP</small><b>VIP 尊享会员</b><em>有效期至 2026-04-20</em></span><span class="plaque-star">✦</span></div>
   </div>
   <div class="menu-section-title"><span>账户与服务</span><small>ACCOUNT SERVICES</small></div><div class="menu-card">
