@@ -1677,6 +1677,63 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   overflow:visible!important;white-space:nowrap!important;
 }
 
+
+/* Notification center: premium black-gold bulletin layout. */
+#notificationPage.notice-page{display:none;box-sizing:border-box;min-height:calc(100dvh - 70px);padding:17px 15px calc(90px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#3a2b17 0%,#1a1711 34%,#0c0d0e 78%);color:#ead9b6;text-align:left;overflow-x:hidden}
+.notice-top{text-align:center;padding:5px 0 15px}
+.notice-top-kicker{font-size:8px;letter-spacing:3px;color:#9d8050}
+.notice-top-title{display:flex;align-items:center;justify-content:center;gap:12px;margin:5px 0}
+.notice-top-title h1{margin:0;color:#f2d99f;font-family:Georgia,serif;font-size:25px;letter-spacing:4px;text-shadow:0 2px 4px #000}
+.notice-title-mark{color:#c7a15c;font-size:13px;text-shadow:0 0 8px #d7b66c88}
+.notice-top>p{margin:0;color:#9f8b67;font-size:10px;letter-spacing:2px}
+.notice-ticker{height:37px;display:flex;align-items:center;gap:9px;padding:0 10px;margin:0 0 22px;border:1px solid #76572d;border-radius:7px;background:linear-gradient(180deg,#322617,#17130d);box-shadow:inset 0 1px #fff3,inset 0 -2px 4px #000b,0 3px 8px #0008;overflow:hidden}
+.ticker-label{flex:none;display:flex;align-items:center;gap:5px;color:#f0d69e;font-size:10px;font-weight:700}
+.ticker-label i{width:6px;height:6px;border-radius:50%;background:#d84b3f;box-shadow:0 0 7px #ed554c;animation:tickerPulse 1.8s infinite}
+.ticker-window{min-width:0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:flex;align-items:center;gap:16px;width:max-content;animation:noticeMarquee 27s linear infinite;color:#c8b58f;font-size:10px}
+.ticker-track b{color:#b18a4c;font-size:10px}
+.notice-ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes noticeMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tickerPulse{50%{opacity:.55;transform:scale(.8)}}
+.notice-section-head{display:flex;align-items:flex-end;justify-content:space-between;margin:0 2px 11px}
+.notice-section-head small,.download-heading small{font-size:8px;letter-spacing:2px;color:#997b4c}
+.notice-section-head h2,.download-heading h2{margin:2px 0 0;color:#f0d9a8;font-size:19px;letter-spacing:1px}
+.notice-count{font-size:9px;color:#927c58}
+.notice-count b{color:#e5c77f;font-size:12px;margin-left:4px}
+.notice-card{position:relative;margin:0 0 10px;padding:14px 14px 11px;border:1px solid #5e4828;border-radius:9px;background:linear-gradient(145deg,#282116 0%,#191611 52%,#101112 100%);box-shadow:inset 0 1px 1px #fff2,inset 0 -3px 6px #000b,0 4px 10px #0008}
+.notice-card-featured{border:1.5px solid #c39b53}
+.notice-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.notice-tag{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid #80633a;border-radius:3px;background:linear-gradient(180deg,#4a3921,#241a0e);color:#dfc18a;font-size:9px;letter-spacing:.5px}
+.notice-tag-hot{border-color:#b18a49;background:linear-gradient(180deg,#7d5526,#39230f);color:#ffe0a0;box-shadow:inset 0 1px #fff4,0 0 8px #bb8a3b33}
+.notice-tag-muted{color:#b7a17a}
+.notice-card time{font-size:9px;color:#8d8066;letter-spacing:.5px}
+.notice-card h3{margin:0 0 7px;color:#f0dfbd;font-size:15px;letter-spacing:.4px}
+.notice-card p{margin:0;color:#b5a587;font-size:11px;line-height:1.75}
+.notice-card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:11px;padding-top:8px;border-top:1px solid #4a3922;color:#9b865e;font-size:9px}
+.notice-card-foot b{color:#d4b16e;font-size:14px;margin-left:3px}
+.notice-dot{display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:#d7ad62;box-shadow:0 0 5px #d7ad62}
+.notice-download{margin-top:22px;padding:15px 13px 13px;border:1px solid #8b6938;border-radius:10px;background:radial-gradient(ellipse at 85% 0%,#4a361c 0%,#211a11 48%,#111112 100%);box-shadow:inset 0 1px 2px #fff3,inset 0 -4px 8px #000b,0 6px 14px #0009}
+.download-heading{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #5c4627}
+.download-heading h2{font-size:17px}
+.download-heading p{margin:4px 0 0;color:#a99570;font-size:10px}
+.download-emblem{width:43px;height:43px;display:grid;place-items:center;border:1px solid #b58b49;border-radius:50%;background:radial-gradient(circle at 30% 20%,#87683a,#21180e 75%);box-shadow:inset 0 1px 2px #fff7,0 3px 7px #000a}
+.download-emblem svg{width:25px;height:25px;fill:none;stroke:#f1d79b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.download-steps{padding:5px 0}
+.download-step{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid #3d3020}
+.download-step:last-child{border-bottom:0}
+.download-step>span{flex:none;width:27px;height:27px;display:grid;place-items:center;border:1px solid #97723d;border-radius:50%;background:linear-gradient(145deg,#5a4324,#1b150d);color:#f1d59a;font-family:Georgia,serif;font-size:10px;box-shadow:inset 0 1px #fff4,0 2px 4px #0008}
+.download-step b{color:#e8d3a8;font-size:11px}
+.download-step p{margin:3px 0 0;color:#a89572;font-size:10px;line-height:1.6}
+.download-note{display:flex;gap:8px;align-items:center;padding:8px 9px;border:1px solid #5b4627;border-radius:6px;background:#100e0b;color:#b7a17a}
+.download-note>span{width:16px;height:16px;flex:none;display:grid;place-items:center;border:1px solid #98723d;border-radius:50%;color:#e4c47e;font-size:10px}
+.download-note p{margin:0;font-size:9px;line-height:1.5}
+.download-action{width:100%;height:37px;margin-top:11px;border:1px solid #c09a55;border-radius:6px;background:linear-gradient(180deg,#a27b3d,#65451f 60%,#392612);box-shadow:inset 0 1px #fff6,inset 0 -2px 3px #39230d,0 3px 7px #0009;color:#fff0c8;font-size:11px;letter-spacing:1px;font-weight:700}
+.download-action span{margin-left:5px;font-size:14px}
+.notice-bottom-note{padding:18px 0 4px;text-align:center;color:#c5a66b;font-family:Georgia,serif;font-size:11px;letter-spacing:2px}
+.notice-bottom-note span{display:block;margin-top:5px;color:#796b52;font-family:inherit;font-size:8px;letter-spacing:1px}
+@media(max-width:380px){#notificationPage.notice-page{padding-left:11px;padding-right:11px}.notice-top-title h1{font-size:23px}.notice-card{padding:12px}.notice-card h3{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ticker-track,.ticker-label i{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1794,7 +1851,47 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     
   </div>
 </section>
-<section class="page-placeholder" id="notificationPage" aria-live="polite"><h2>通知</h2><p>暂无新的系统通知</p></section>
+<section class="notice-page" id="notificationPage" aria-label="通知中心">
+  <header class="notice-top">
+    <div class="notice-top-kicker">HUOYAN X · OFFICIAL BULLETIN</div>
+    <div class="notice-top-title"><span class="notice-title-mark">✦</span><h1>通知中心</h1><span class="notice-title-mark">✦</span></div>
+    <p>重要公告 · 服务动态 · 使用指南</p>
+  </header>
+  <div class="notice-ticker" aria-label="滚动通知">
+    <span class="ticker-label"><i></i>滚动通知</span>
+    <div class="ticker-window"><div class="ticker-track"><span>火眼平台公告与服务信息，请留意最新通知</span><b>✦</b><span>APP 下载指引已开放，查看下方图文步骤</span><b>✦</b><span>重要公告将优先展示，请以页面最新内容为准</span><b>✦</b><span>火眼平台公告与服务信息，请留意最新通知</span><b>✦</b></div></div>
+  </div>
+  <div class="notice-section-head"><div><small>STAY INFORMED</small><h2>最新公告</h2></div><span class="notice-count">公告动态 <b>03</b></span></div>
+  <article class="notice-card notice-featured">
+    <div class="notice-card-top"><span class="notice-tag notice-tag-hot">最新公告</span><time>2026.12.12</time></div>
+    <h3>火眼平台服务公告</h3>
+    <p>欢迎使用火眼。平台重要服务信息、功能更新及运营安排，将通过通知中心及时发布，请留意本页面最新动态。</p>
+    <div class="notice-card-foot"><span><i class="notice-dot"></i>平台公告</span><span>最新发布 <b>↗</b></span></div>
+  </article>
+  <article class="notice-card">
+    <div class="notice-card-top"><span class="notice-tag">服务通知</span><time>2026.12.10</time></div>
+    <h3>交易日服务时间提醒</h3>
+    <p>如遇交易日安排、信息发布时段或服务时间调整，火眼将提前通过本页面发布通知。请以当期正式公告为准。</p>
+    <div class="notice-card-foot"><span>服务安排</span><span>了解详情 <b>›</b></span></div>
+  </article>
+  <article class="notice-card">
+    <div class="notice-card-top"><span class="notice-tag notice-tag-muted">温馨提示</span><time>2026.12.08</time></div>
+    <h3>节假日及假期安排提示</h3>
+    <p>节假日期间的平台服务、市场休市及公告发布安排，请关注后续通知。具体日期以官方发布的安排为准。</p>
+    <div class="notice-card-foot"><span>假期安排</span><span>了解详情 <b>›</b></span></div>
+  </article>
+  <div class="notice-download" id="noticeDownload">
+    <div class="download-heading"><div><small>HUOYAN X MOBILE</small><h2>火眼 APP 下载指引</h2><p>跟随图文步骤，快速完成安装</p></div><div class="download-emblem"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M20 9h8M21 38h6M24 16v12m-5-5 5 5 5-5"/></svg></div></div>
+    <div class="download-steps">
+      <div class="download-step"><span>01</span><div><b>获取官方安装入口</b><p>请通过火眼官方提供的下载地址或客服发送的安装指引获取 APP。</p></div></div>
+      <div class="download-step"><span>02</span><div><b>根据手机系统安装</b><p>按照页面提示完成下载与安装；如出现系统安全提示，请先核对下载来源。</p></div></div>
+      <div class="download-step"><span>03</span><div><b>打开 APP 并登录</b><p>安装完成后打开火眼，使用已注册账号登录，即可开始使用。</p></div></div>
+    </div>
+    <div class="download-note"><span>!</span><p>请认准官方发布的下载入口，切勿安装来源不明的应用程序。</p></div>
+    <button type="button" class="download-action" id="noticeDownloadAction">查看下载方式 <span>↗</span></button>
+  </div>
+  <div class="notice-bottom-note">火眼 · 狙击 <span>洞察行情先机，一击命中标的</span></div>
+</section>
 <section class="mine-page" id="minePage" aria-label="我的">
   <div class="profile-card">
     <div class="profile-medallion" aria-hidden="true"><div class="medallion-ring"><svg viewBox="0 0 64 64"><path d="M32 8 38 23 54 18 44 32 55 45 38 42 32 57 26 42 9 45 20 32 10 18 26 23Z"/><circle cx="32" cy="32" r="10"/><path d="M27 32h10M32 27v10"/></svg></div><span>HX</span></div>
@@ -1839,6 +1936,11 @@ document.querySelectorAll('.nav-item').forEach(button=>{
 });
 try{const savedPage=sessionStorage.getItem('huoyan-active-page');if(['market','service','notifications','mine'].includes(savedPage))showPage(savedPage)}catch(error){}
 document.getElementById('accountEntry').addEventListener('click',()=>showPage('mine'));
+document.getElementById('noticeDownloadAction').addEventListener('click',()=>{
+  const target=document.getElementById('chatMemberToggle');
+  if(target){showPage('service');showChatNotice('请联系客服获取火眼 APP 官方下载方式。');}
+  else{showChatNotice('官方 APP 下载入口待配置，请留意后续公告。');}
+});
 document.querySelectorAll('.menu-row').forEach(button=>{
   button.addEventListener('click',()=>alert(button.dataset.feature+'：该功能将在后续阶段开发。'));
 });
