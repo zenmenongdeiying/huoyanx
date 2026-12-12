@@ -2034,6 +2034,21 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #otherPage .chat-quick-panel:not([hidden]),#otherPage .chat-emoji-panel:not([hidden]){display:grid!important}
 #chatFileInput{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important}
 @media(max-width:420px){#otherPage.chat-page{margin-left:-11px;margin-right:-11px}}
+
+/* Compact toolbar: member entry and chat actions share one non-wrapping row. */
+#otherPage .chat-quick-tools{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;min-width:0;overflow:hidden;padding:0 1px 4px!important}
+#otherPage #chatMemberToggle{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis!important}
+#otherPage .chat-head-actions{display:flex!important;flex:0 0 auto!important;align-items:center;gap:6px!important;margin:0!important}
+#otherPage .chat-head-actions .chat-icon-btn{width:32px!important;height:32px!important;flex:0 0 32px!important}
+#otherPage .chat-compose-wrap{padding:7px 10px 2px!important;margin-bottom:0!important}
+#otherPage .chat-compose{margin-bottom:0!important}
+#otherPage .chat-quick-tools button{flex-shrink:0}
+@media(max-width:360px){
+ #otherPage .chat-quick-tools{gap:5px!important}
+ #otherPage #chatMemberToggle{font-size:9px!important;padding:0 5px!important}
+ #otherPage .chat-head-actions{gap:4px!important}
+ #otherPage .chat-head-actions .chat-icon-btn{width:29px!important;height:29px!important;flex-basis:29px!important}
+}
 </style>
 </head>
 <body>
@@ -2088,10 +2103,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </div>
     <div class="chat-header-right">
       <div class="chat-wechat-tip">客服回复较慢？添加微信：<strong>XXXXXX</strong></div>
-      <div class="chat-head-actions">
-        <button type="button" class="chat-icon-btn" id="chatSearchToggle" aria-label="查找聊天记录" title="查找聊天记录"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
-        <button type="button" class="chat-icon-btn chat-clear-btn" id="chatClear" aria-label="清理聊天记录" title="清理聊天记录"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg></button>
-      </div>
+
     </div>
   </header>
   <div class="chat-searchbar" id="chatSearchbar" hidden>
@@ -2130,6 +2142,10 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <button type="button" id="chatFileTrigger" aria-label="发送图片" title="发送图片"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><circle cx="9" cy="12" r="1.4"/><path d="m7 18 4-4 2.5 2.5 1.5-1.5 2 3"/></svg></button>
       <button type="button" id="chatQuickToggle" aria-label="快速提问" title="快速提问"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>快速提问</span></button>
       <button type="button" id="chatMemberToggle" aria-label="去开通办理会员" title="去开通办理会员"><svg viewBox="0 0 24 24"><path d="m12 2 2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.7-5 2.7 1-5.6-4.1-4 5.6-.8L12 2Z"/><path d="M7 20h10"/></svg><span>去开通办理会员</span></button>
+            <div class="chat-head-actions">
+        <button type="button" class="chat-icon-btn" id="chatSearchToggle" aria-label="查找聊天记录" title="查找聊天记录"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+        <button type="button" class="chat-icon-btn chat-clear-btn" id="chatClear" aria-label="清理聊天记录" title="清理聊天记录"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg></button>
+      </div>
       <input type="file" id="chatFileInput" accept="image/jpeg,image/png,image/webp,image/gif">
     </div>
     <div class="chat-quick-panel" id="chatQuickPanel" hidden>
