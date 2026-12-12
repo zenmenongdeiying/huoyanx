@@ -1558,6 +1558,33 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .chat-confirm-actions button{height:38px;border:1px solid #80643a;border-radius:7px;background:linear-gradient(180deg,#30271b,#19140d);color:#e5d2aa;font-size:14px!important}
 .chat-confirm-actions button:last-child{border-color:#d0ad68;background:linear-gradient(180deg,#94713b,#5b411e 55%,#342411);color:#fff0c9;font-weight:700}
 
+
+/* Center button glyphs precisely and keep icon boxes optically balanced. */
+.chat-quick-tools button#chatEmojiToggle,
+.chat-quick-tools button#chatFileTrigger{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;padding:0!important;line-height:1!important;
+  vertical-align:middle!important;flex:0 0 30px!important;
+}
+.chat-quick-tools button#chatEmojiToggle{font-size:20px!important}
+.chat-quick-tools button#chatFileTrigger svg{
+  display:block!important;width:18px!important;height:18px!important;flex:none!important;
+  margin:0!important;transform:none!important
+}
+#chatHelpToggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:29px;min-width:55px;padding:0 7px;border:1px solid #8b6b39;border-radius:8px;
+  background:linear-gradient(145deg,#45351f,#17120c);color:#f0d69e;
+  box-shadow:inset 0 1px #fff4,0 2px 4px #0008;font-size:11px!important
+}
+#chatHelpToggle svg{width:16px;height:16px}
+.chat-help-panel{padding:10px 12px;margin:0 0 8px;border:1px solid #806338;border-radius:10px;background:linear-gradient(145deg,#302719,#15110c);box-shadow:inset 0 1px #fff2,0 5px 12px #0009;color:#ead9b6}
+.chat-help-panel[hidden]{display:none}
+.chat-help-panel>strong{display:block;margin:0 0 7px;color:#f0d69e;font-size:13px}
+.chat-help-panel details{padding:7px 0;border-top:1px solid #574225}
+.chat-help-panel summary{color:#e7d4ad;font-size:12px;cursor:pointer}
+.chat-help-panel p{margin:6px 0 1px;color:#bba982;font-size:11px;line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -1647,9 +1674,10 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="chat-compose-wrap">
     <div class="chat-quick-tools">
       <button type="button" id="chatEmojiToggle" aria-label="表情" title="火眼表情">☺</button>
-      <button type="button" id="chatFileTrigger" aria-label="发送文件" title="发送文件"><svg viewBox="0 0 24 24"><path d="M12 16V3m0 0L7 8m5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
+      <button type="button" id="chatFileTrigger" aria-label="发送图片" title="发送图片"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><circle cx="9" cy="12" r="1.4"/><path d="m7 18 4-4 2.5 2.5 1.5-1.5 2 3"/></svg></button>
       <button type="button" id="chatQuickToggle" aria-label="快捷消息" title="快捷消息"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>快捷消息</span></button>
-      <input type="file" id="chatFileInput" hidden>
+      <button type="button" id="chatHelpToggle" aria-label="常见问题" title="常见问题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1-1.9 1.3-1.9 3"/><path d="M12 17.5v.1"/></svg><span>帮助</span></button>
+      <input type="file" id="chatFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
     </div>
     <div class="chat-quick-panel" id="chatQuickPanel" hidden>
       <button type="button">您好，我想咨询一下会员服务。</button>
@@ -1658,6 +1686,13 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <button type="button">请帮我查询一下订单状态。</button>
       <button type="button">我已经完成付款，请帮我确认。</button>
       <button type="button">感谢您的帮助！</button>
+    </div>
+    <div class="chat-help-panel" id="chatHelpPanel" hidden>
+      <strong>常见问题</strong>
+      <details><summary>如何开通会员？</summary><p>进入「我的」页面，找到会员服务入口，按页面指引完成开通。</p></details>
+      <details><summary>登录或账号遇到问题怎么办？</summary><p>请通过客服消息说明注册方式和遇到的情况，请勿发送密码或验证码。</p></details>
+      <details><summary>付款后如何确认？</summary><p>请提供订单编号或支付凭证截图，客服核实后会协助处理。</p></details>
+      <details><summary>可以发送哪些图片？</summary><p>支持 JPG、PNG、WebP、GIF 图片，单张图片大小不超过 10MB。</p></details>
     </div>
     <div class="chat-emoji-panel" id="chatEmojiPanel" hidden aria-label="火眼专属表情">
       <button type="button" title="火眼"><span>👁️</span></button><button type="button" title="精准狙击"><span>🎯</span></button><button type="button" title="火力全开"><span>🔥</span></button><button type="button" title="金牌品质"><span>💎</span></button><button type="button" title="鹰眼"><span>🦅</span></button><button type="button" title="闪电行动"><span>⚡</span></button>
@@ -1727,7 +1762,28 @@ const chatForm=document.getElementById('chatForm');
 const chatEmojiPanel=document.getElementById('chatEmojiPanel');
 const chatSearchbar=document.getElementById('chatSearchbar');
 function scrollChatToBottom(){chatStream.scrollTop=chatStream.scrollHeight}
+const CHAT_DAILY_TEXT_LIMIT=30;
+const CHAT_DAILY_IMAGE_LIMIT=10;
+const CHAT_TEXT_LENGTH_LIMIT=500;
+const CHAT_IMAGE_SIZE_LIMIT=10*1024*1024;
+function chatDailyUsage(){
+  const today=new Date().toISOString().slice(0,10);
+  try{
+    const saved=JSON.parse(localStorage.getItem('hy_chat_usage')||'{}');
+    return saved.date===today?saved:{date:today,text:0,image:0};
+  }catch(error){return {date:today,text:0,image:0};}
+}
+function saveChatUsage(usage){try{localStorage.setItem('hy_chat_usage',JSON.stringify(usage));}catch(error){}}
 function addChatMessage(text,kind='text',fileName=''){
+  const usage=chatDailyUsage();
+  if(kind==='file'){
+    if(usage.image>=CHAT_DAILY_IMAGE_LIMIT){alert('暂时无法发送，请稍后再试。');return false;}
+    usage.image++;saveChatUsage(usage);
+  }else{
+    if(text.length>CHAT_TEXT_LENGTH_LIMIT){alert('消息暂时无法发送，请调整内容后重试。');return false;}
+    if(usage.text>=CHAT_DAILY_TEXT_LIMIT){alert('暂时无法发送，请稍后再试。');return false;}
+    usage.text++;saveChatUsage(usage);
+  }
   const row=document.createElement('article');
   row.className='chat-message outgoing';
   const body=document.createElement('div');body.className='chat-message-body';
@@ -1743,11 +1799,11 @@ function addChatMessage(text,kind='text',fileName=''){
   const time=document.createElement('time');time.textContent=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
   body.append(bubble,time);
   const avatar=document.createElement('div');avatar.className='chat-mini-avatar self';avatar.textContent='我';
-  row.append(body,avatar);chatStream.append(row);filterChatMessages();scrollChatToBottom();
+  row.append(body,avatar);chatStream.append(row);filterChatMessages();scrollChatToBottom();return true;
 }
 chatForm.addEventListener('submit',event=>{
   event.preventDefault();const value=chatInput.value.trim();if(!value)return;
-  addChatMessage(value);chatInput.value='';chatInput.style.height='auto';
+  if(addChatMessage(value)){chatInput.value='';chatInput.style.height='auto';}
 });
 chatInput.addEventListener('keydown',event=>{
   if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();chatForm.requestSubmit();}
@@ -1761,9 +1817,13 @@ document.getElementById('chatQuickToggle').addEventListener('click',()=>{
   chatEmojiPanel.hidden=true;
 });
 chatQuickPanel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
-  addChatMessage(button.textContent.trim());
-  chatQuickPanel.hidden=true;
+  if(addChatMessage(button.textContent.trim()))chatQuickPanel.hidden=true;
 }));
+const chatHelpPanel=document.getElementById('chatHelpPanel');
+document.getElementById('chatHelpToggle').addEventListener('click',()=>{
+  chatHelpPanel.hidden=!chatHelpPanel.hidden;
+  chatQuickPanel.hidden=true;chatEmojiPanel.hidden=true;
+});
 
 chatEmojiPanel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
   const start=chatInput.selectionStart,end=chatInput.selectionEnd;
@@ -1772,6 +1832,9 @@ chatEmojiPanel.querySelectorAll('button').forEach(button=>button.addEventListene
 document.getElementById('chatFileTrigger').addEventListener('click',()=>document.getElementById('chatFileInput').click());
 document.getElementById('chatFileInput').addEventListener('change',event=>{
   const file=event.target.files&&event.target.files[0];if(!file)return;
+  const allowed=['image/jpeg','image/png','image/webp','image/gif'];
+  if(!allowed.includes(file.type)){alert('目前仅支持 JPG、PNG、WebP 或 GIF 图片。');event.target.value='';return;}
+  if(file.size>10*1024*1024){alert('图片大小不能超过 10MB。');event.target.value='';return;}
   addChatMessage('', 'file',file.name);event.target.value='';
 });
 document.getElementById('chatSearchToggle').addEventListener('click',()=>{
