@@ -1615,6 +1615,26 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .bottom-nav .nav-item:focus,.bottom-nav .nav-item:focus-visible{outline:none!important;box-shadow:none!important}
 .bottom-nav .nav-item{-webkit-tap-highlight-color:transparent!important}
 
+
+/* Center the WeChat hint in the available header space without wrapping. */
+.chat-header-right{justify-content:center!important;gap:9px!important}
+.chat-wechat-tip{flex:1 1 auto!important;max-width:none!important;min-width:0;text-align:center!important;white-space:nowrap!important;overflow:hidden;text-overflow:clip;font-size:10px!important;line-height:1.2!important}
+.chat-wechat-tip strong{white-space:nowrap!important}
+.chat-head-actions{margin-left:auto!important}
+@media(max-width:420px){
+ .chat-header-right{gap:5px!important}
+ .chat-wechat-tip{font-size:9px!important;letter-spacing:-.15px}
+ .chat-wechat-tip strong{font-size:9px!important}
+}
+@media(max-width:360px){
+ .chat-wechat-tip{font-size:8px!important;letter-spacing:-.25px}
+ .chat-wechat-tip strong{font-size:8px!important}
+}
+.chat-emoji-panel{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.chat-emoji-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 1px 5px;color:#e7d4ad;font-size:12px;font-weight:700}
+.chat-emoji-head button{width:25px;height:25px;border:1px solid #806338;border-radius:7px;background:linear-gradient(145deg,#45351f,#17120c);color:#f0d69e;font-size:19px;line-height:1;display:grid;place-items:center}
+.chat-emoji-panel[hidden]{display:none!important}
+
 </style>
 </head>
 <body>
@@ -1721,8 +1741,9 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <button type="button">感谢您的帮助！</button>
     </div>
     <div class="chat-emoji-panel" id="chatEmojiPanel" hidden aria-label="火眼专属表情">
-      <button type="button" title="火眼"><span>👁️</span></button><button type="button" title="精准狙击"><span>🎯</span></button><button type="button" title="火力全开"><span>🔥</span></button><button type="button" title="金牌品质"><span>💎</span></button><button type="button" title="鹰眼"><span>🦅</span></button><button type="button" title="闪电行动"><span>⚡</span></button>
-      <button type="button" title="赞"><span>👍</span></button><button type="button" title="合作"><span>🤝</span></button><button type="button" title="感谢"><span>🙏</span></button><button type="button" title="灵感"><span>💡</span></button><button type="button" title="出发"><span>🚀</span></button><button type="button" title="热爱"><span>❤️</span></button>
+      <div class="chat-emoji-head"><span>火眼表情</span><button type="button" id="chatEmojiClose" aria-label="收起表情">×</button></div>
+      <button type="button" title="赞"><span>👍</span></button><button type="button" title="握手"><span>🤝</span></button><button type="button" title="拜托"><span>🙏</span></button><button type="button" title="红心"><span>❤️</span></button><button type="button" title="火箭"><span>🚀</span></button><button type="button" title="靶心"><span>🎯</span></button>
+      <button type="button" title="上涨"><span>📈</span></button><button type="button" title="牛头"><span>🐂</span></button><button type="button" title="尴尬"><span>😅</span></button><button type="button" title="捂脸"><span>🤦</span></button><button type="button" title="偷笑"><span>🤭</span></button><button type="button" title="生气"><span>😡</span></button>
     </div>
     <form class="chat-compose" id="chatForm">
       <textarea id="chatInput" rows="1" placeholder="输入消息，按 Enter 发送…" aria-label="输入消息"></textarea>
@@ -1835,7 +1856,17 @@ chatInput.addEventListener('keydown',event=>{
   if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();chatForm.requestSubmit();}
 });
 chatInput.addEventListener('input',()=>{chatInput.style.height='auto';chatInput.style.height=Math.min(chatInput.scrollHeight,92)+'px';});
-document.getElementById('chatEmojiToggle').addEventListener('click',()=>{chatEmojiPanel.hidden=!chatEmojiPanel.hidden;});
+document.getElementById('chatEmojiToggle').addEventListener('click',()=>{
+  chatEmojiPanel.hidden=!chatEmojiPanel.hidden;
+  chatQuickPanel.hidden=true;
+});
+document.getElementById('chatEmojiClose').addEventListener('click',()=>{chatEmojiPanel.hidden=true;});
+document.addEventListener('pointerdown',event=>{
+  if(chatEmojiPanel.hidden)return;
+  if(!chatEmojiPanel.contains(event.target)&&!document.getElementById('chatEmojiToggle').contains(event.target)){
+    chatEmojiPanel.hidden=true;
+  }
+});
 
 const chatQuickPanel=document.getElementById('chatQuickPanel');
 document.getElementById('chatQuickToggle').addEventListener('click',()=>{
