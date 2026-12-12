@@ -2079,6 +2079,17 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   overflow-wrap:anywhere;
   transform:none!important;
 }
+
+/* Compact the date caption while preserving the win-rate figure's existing size. */
+#marketPage > .winrate{
+  font-size:clamp(14px,3.6vw,17px)!important;
+}
+#marketPage > .winrate .winrate-weekday{
+  display:inline;
+  margin-left:2px;
+  font-size:.78em;
+  font-weight:500;
+}
 </style>
 </head>
 <body>
@@ -2098,7 +2109,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <span class="announcement-sight announcement-sight-right" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sight-shadow" cx="28" cy="29" r="23"/><circle class="sight-bezel" cx="28" cy="28" r="22"/><circle class="sight-ring-outer" cx="28" cy="28" r="17"/><circle class="sight-ring-inner" cx="28" cy="28" r="11"/><circle class="sight-core" cx="28" cy="28" r="5"/><path class="sight-cross" d="M28 3v9M28 44v9M3 28h9M44 28h9"/><path class="sight-glint" d="M15 13a18 18 0 0 1 20-3"/></svg></span>
   <span class="announcement-ornament right" aria-hidden="true"><i></i><i></i><i></i></span>
 </header>
-    <div class="winrate">截至 2026-12-11日，总胜率：<strong>89.943%</strong></div>
+    <div class="winrate"><span class="winrate-date">截至 <time datetime="2026-12-11">2026-12-11日</time></span><small class="winrate-weekday"></small> 总胜率：<strong>89.943%</strong></div>
     <div class="rule"></div>
     <p class="latest-note">重要提示：每个交易日只狙击1支股票，代码公布时会员用户实时可见，非会员用户15:00后公开可见，次日验证结果！</p>
     <section class="stock-list" aria-label="股票公布列表">
@@ -2570,6 +2581,19 @@ window.setAnnouncementState = function(state){
   if(caption)caption.textContent=published?'（已公开）':'（待公开）';
 };
 
+</script>
+
+<script>
+/* Derive the displayed weekday from the published date, independent of timezone. */
+(function(){
+  const dateNode=document.querySelector('#marketPage .winrate-date time');
+  const weekdayNode=document.querySelector('#marketPage .winrate-weekday');
+  if(!dateNode||!weekdayNode)return;
+  const parts=dateNode.dateTime.split('-').map(Number);
+  if(parts.length!==3||parts.some(Number.isNaN))return;
+  const date=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+  weekdayNode.textContent='（'+new Intl.DateTimeFormat('zh-CN',{weekday:'long',timeZone:'UTC'}).format(date)+'）';
+})();
 </script>
 </body>
 </html>
