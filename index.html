@@ -1975,6 +1975,24 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ref-hero{padding-top:19px!important}.ref-hero .ref-kicker{margin-top:2px!important}
 .ref-reward-main>div{flex:1;min-width:0}.ref-reward-main b{line-height:1.55}
 .ref-reward-rule{align-items:center}.ref-reward-state{white-space:nowrap;font-weight:700}
+
+/* Chat overlays close on outside tap; center the contact hint and keep controls compact. */
+.chat-wechat-tip{text-align:center!important;font-size:11px!important;max-width:260px!important}
+.chat-wechat-tip strong{font-size:12px!important}
+.chat-person-meta span{font-size:12px!important;color:#cbb98f!important}
+#chatMemberToggle{min-width:112px!important;font-size:10px!important;padding:0 6px!important}
+.chat-quick-panel[hidden],.chat-emoji-panel[hidden]{display:none!important}
+.account-sub .sub-back{font-size:17px!important;line-height:1!important;min-width:38px!important}
+#sub-member [data-plan][aria-pressed=true]:after{
+ content:"";position:absolute;right:9px;top:9px;width:16px;height:16px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff3c8,#d7ad61 52%,#765022);
+ box-shadow:0 0 0 1px #f3d99b,0 1px 4px #0009;
+}
+#sub-member [data-plan][aria-pressed=true]:before{
+ content:"";position:absolute;right:13px;top:13px;width:8px;height:5px;
+ border-left:2px solid #281b0b;border-bottom:2px solid #281b0b;transform:rotate(-45deg);z-index:2;
+}
+
 </style>
 </head>
 <body>
@@ -2026,7 +2044,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <header class="chat-header">
     <div class="chat-person">
       <div class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 26v-4a16 16 0 0 1 32 0v4"/><path d="M8 23H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h5V23H8ZM40 23h2a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5V23h3Z"/><path d="M37 36c-1 5-5 7-11 7h-3"/></svg></div>
-      <div class="chat-person-meta"><strong id="chatPersonTitle">火眼客服</strong><span><i></i> 在线为您服务</span></div>
+      <div class="chat-person-meta"><strong id="chatPersonTitle">火眼客服</strong><span>人工</span></div>
     </div>
     <div class="chat-header-right">
       <div class="chat-wechat-tip">客服回复较慢？添加微信：<strong>XXXXXX</strong></div>
@@ -2070,8 +2088,8 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="chat-quick-tools">
       <button type="button" id="chatEmojiToggle" aria-label="表情" title="火眼表情">☺</button>
       <button type="button" id="chatFileTrigger" aria-label="发送图片" title="发送图片"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><circle cx="9" cy="12" r="1.4"/><path d="m7 18 4-4 2.5 2.5 1.5-1.5 2 3"/></svg></button>
-      <button type="button" id="chatQuickToggle" aria-label="快捷消息" title="快捷消息"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>快捷消息</span></button>
-      <button type="button" id="chatMemberToggle" aria-label="成为会员" title="成为会员"><svg viewBox="0 0 24 24"><path d="m12 2 2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.7-5 2.7 1-5.6-4.1-4 5.6-.8L12 2Z"/><path d="M7 20h10"/></svg><span>成为会员</span></button>
+      <button type="button" id="chatQuickToggle" aria-label="快速提问" title="快速提问"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>快速提问</span></button>
+      <button type="button" id="chatMemberToggle" aria-label="去开通办理会员" title="去开通办理会员"><svg viewBox="0 0 24 24"><path d="m12 2 2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.7-5 2.7 1-5.6-4.1-4 5.6-.8L12 2Z"/><path d="M7 20h10"/></svg><span>去开通办理会员</span></button>
       <input type="file" id="chatFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
     </div>
     <div class="chat-quick-panel" id="chatQuickPanel" hidden>
@@ -2212,7 +2230,15 @@ function showPage(page,animate=true){
 document.querySelectorAll('.nav-item').forEach(button=>{
   button.addEventListener('click',()=>showPage(button.dataset.page));
 });
-try{const savedPage=sessionStorage.getItem('huoyan-active-page');if(['market','service','notifications','mine'].includes(savedPage))showPage(savedPage,false)}catch(error){}
+try{
+  const savedPage=sessionStorage.getItem('huoyan-active-page');
+  if(['market','service','notifications','mine'].includes(savedPage))showPage(savedPage,false);
+  const savedSub=sessionStorage.getItem('huoyan-active-sub');
+  if(savedPage==='mine'&&['member','security','about','share','close'].includes(savedSub)){
+    const sub=document.getElementById('sub-'+savedSub);
+    if(sub){minePage.style.display='none';sub.hidden=false;}
+  }
+}catch(error){}
 document.getElementById('accountEntry').addEventListener('click',()=>showPage('mine'));
 const noticeGuideBackdrop=document.getElementById('noticeGuideBackdrop');
 document.querySelectorAll('.download-step[data-guide-title]').forEach(step=>{
@@ -2227,8 +2253,11 @@ noticeGuideBackdrop.addEventListener('click',event=>{if(event.target===noticeGui
 const accountRoutes={'会员中心':'member','我的推广（免费成会员）':'share','账号安全':'security','关于我们':'about','分享好友':'share','注销账户':'close'};
 function openAccountSub(key){
   showPage('mine',false);
+  document.querySelectorAll('.account-sub').forEach(section=>section.hidden=true);
   minePage.style.display='none';
-  document.getElementById('sub-'+key).hidden=false;
+  const target=document.getElementById('sub-'+key);
+  target.hidden=false;
+  try{sessionStorage.setItem('huoyan-active-sub',key)}catch(error){}
   window.scrollTo(0,0);
 }
 document.querySelectorAll('.menu-row').forEach(button=>button.addEventListener('click',()=>{
@@ -2236,7 +2265,10 @@ document.querySelectorAll('.menu-row').forEach(button=>button.addEventListener('
   else if(accountRoutes[button.dataset.feature])openAccountSub(accountRoutes[button.dataset.feature]);
 }));
 document.querySelectorAll('[data-open-member]').forEach(b=>b.addEventListener('click',()=>openAccountSub('member')));
-document.querySelectorAll('[data-sub-back]').forEach(b=>b.addEventListener('click',()=>showPage('mine',false)));
+document.querySelectorAll('[data-sub-back]').forEach(b=>b.addEventListener('click',()=>{
+  try{sessionStorage.removeItem('huoyan-active-sub')}catch(error){}
+  showPage('mine',false);
+}));
 document.querySelectorAll('[data-sub-service]').forEach(b=>b.addEventListener('click',()=>showPage('service')));
 document.querySelectorAll('[data-plan],[data-pay]').forEach(b=>b.addEventListener('click',()=>{
   const attr=b.hasAttribute('data-plan')?'data-plan':'data-pay';
@@ -2317,10 +2349,14 @@ document.getElementById('chatEmojiToggle').addEventListener('click',()=>{
 });
 document.getElementById('chatEmojiClose').addEventListener('click',()=>{chatEmojiPanel.hidden=true;});
 document.addEventListener('pointerdown',event=>{
-  if(chatEmojiPanel.hidden)return;
-  if(!chatEmojiPanel.contains(event.target)&&!document.getElementById('chatEmojiToggle').contains(event.target)){
-    chatEmojiPanel.hidden=true;
-  }
+  const emojiToggle=document.getElementById('chatEmojiToggle');
+  const quickToggle=document.getElementById('chatQuickToggle');
+  const inputArea=document.getElementById('chatInput');
+  const insideEmoji=chatEmojiPanel.contains(event.target)||emojiToggle.contains(event.target);
+  const insideQuick=chatQuickPanel.contains(event.target)||quickToggle.contains(event.target);
+  if(!insideEmoji)chatEmojiPanel.hidden=true;
+  if(!insideQuick)chatQuickPanel.hidden=true;
+  if(event.target===inputArea){chatEmojiPanel.hidden=true;chatQuickPanel.hidden=true;}
 });
 
 const chatQuickPanel=document.getElementById('chatQuickPanel');
@@ -2420,7 +2456,13 @@ document.addEventListener('touchmove',event=>{
 document.addEventListener('touchend',()=>{
   if(!pulling)return;
   if(pullDistance>=pullThreshold){
-    try{const active=document.querySelector('.nav-item.active');if(active)sessionStorage.setItem('huoyan-active-page',active.dataset.page)}catch(error){}
+    try{
+      const active=document.querySelector('.nav-item.active');
+      if(active)sessionStorage.setItem('huoyan-active-page',active.dataset.page);
+      const openSub=document.querySelector('.account-sub:not([hidden])');
+      if(openSub&&openSub.id.startsWith('sub-'))sessionStorage.setItem('huoyan-active-sub',openSub.id.slice(4));
+      else sessionStorage.removeItem('huoyan-active-sub');
+    }catch(error){}
     pullHint.textContent='正在刷新…';pullHint.classList.add('visible');window.location.reload();
   }else pullHint.classList.remove('visible','ready');
   pulling=false;pullDistance=0;
