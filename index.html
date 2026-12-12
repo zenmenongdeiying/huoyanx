@@ -1947,6 +1947,31 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:380px){#marketPage .announcement-eye{width:47px!important}#marketPage .announcement-eye svg{width:50px!important;height:38px!important}}
 @media(prefers-reduced-motion:reduce){#marketPage .announcement-eye .flame-tongue-a,#marketPage .announcement-eye .flame-tongue-b,#marketPage .announcement-eye .flame-tongue-c,#marketPage .announcement-eye .eye-sparks{animation:none!important}}
 
+
+/* Angular reference eye contour: separate brow rail, faceted corners and layered lids. */
+#marketPage .announcement-eye svg{width:62px!important;height:44px!important;overflow:visible!important}
+#marketPage .announcement-eye .eye-cast-shadow{fill:#020304;stroke:#000;stroke-width:4;filter:drop-shadow(0 3px 2px #000)}
+#marketPage .announcement-eye .eye-socket{fill:#100c08;stroke:#3d2811;stroke-width:2.5}
+#marketPage .announcement-eye .eye-brow-outer{fill:url(#goldEyeL);stroke:#5b3514;stroke-width:1.1;filter:drop-shadow(0 2px 2px #050403)}
+#marketPage .announcement-eye .eye-brow-highlight{stroke:#fff0b4;stroke-width:2;filter:drop-shadow(0 0 2px #f8c45f)}
+#marketPage .announcement-eye .eye-brow-shadowline{stroke:#42260e;stroke-width:2;opacity:.95}
+#marketPage .announcement-eye .eye-white{stroke:#fff;stroke-width:.8;filter:drop-shadow(0 1px 2px #111)}
+#marketPage .announcement-eye .eye-sclera-shade{fill:#555f6b;opacity:.48}
+#marketPage .announcement-eye .eye-sclera-gloss{fill:#fff;opacity:.58}
+#marketPage .announcement-eye .eye-sclera-side{fill:#606a75;opacity:.38}
+#marketPage .announcement-eye .eye-upper-armor{fill:url(#goldEyeL);stroke:#ffe7a1;stroke-width:1.1;filter:drop-shadow(0 2px 1px #140b04)}
+#marketPage .announcement-eye .eye-upper-bevel{stroke:#fff5cb;stroke-width:2.2;filter:drop-shadow(0 1px 1px #8c571e)}
+#marketPage .announcement-eye .eye-upper-crease{stroke:#3a210d;stroke-width:2.4}
+#marketPage .announcement-eye .eye-lower-armor{fill:url(#goldEyeL);stroke:#6e4319;stroke-width:1.4;filter:drop-shadow(0 -1px 1px #fff0b0)}
+#marketPage .announcement-eye .eye-lower-bevel{stroke:#fff0bd;stroke-width:1.7;filter:drop-shadow(0 0 1px #d79a3b)}
+#marketPage .announcement-eye .eye-corner-facet{fill:#d39b4d;stroke:#fff0b1;stroke-width:.7}
+#marketPage .announcement-eye .eye-metal-glint{stroke:#fff9dc;stroke-width:1.6;filter:drop-shadow(0 0 2px #f8c45f)}
+#marketPage .announcement-eye .eye-iris-outer{fill:#19090d;stroke:#d18b3e;stroke-width:2.2;filter:drop-shadow(0 0 3px #e33b1b)}
+#marketPage .announcement-eye .eye-iris-rim{fill:none;stroke:#ffdc88;stroke-width:1.1;filter:drop-shadow(0 0 2px #ff8a28)}
+#marketPage .announcement-eye .eye-pupil{fill:#09070a;stroke:#571017;stroke-width:1.5}
+#marketPage .announcement-eye .eye-rim-bottom{stroke:#fff0bb;stroke-width:1;opacity:.95}
+#marketPage .announcement-eye .eye-lash{stroke:#f1c878;stroke-width:1.7;stroke-linecap:round}
+
 </style>
 </head>
 <body>
@@ -1962,73 +1987,87 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <header class="announcement" data-state="published">
   <span class="announcement-ornament left" aria-hidden="true"><i></i><i></i><i></i></span>
   <span class="announcement-eye announcement-eye-left" aria-hidden="true">
-    <svg viewBox="0 0 120 64" role="presentation"><defs>
- <linearGradient id="goldEyeL" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff9d9"/><stop offset=".12" stop-color="#f7d98c"/><stop offset=".28" stop-color="#a86d28"/><stop offset=".43" stop-color="#3b2411"/><stop offset=".62" stop-color="#d69b45"/><stop offset=".78" stop-color="#ffe9a8"/><stop offset="1" stop-color="#704019"/></linearGradient>
- <linearGradient id="silverEyeL" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset=".24" stop-color="#e5e8eb"/><stop offset=".58" stop-color="#aeb5bd"/><stop offset=".82" stop-color="#f1f2f3"/><stop offset="1" stop-color="#555e69"/></linearGradient>
- <radialGradient id="fireEyeL"><stop stop-color="#fff8c5"/><stop offset=".22" stop-color="#ffc34b"/><stop offset=".48" stop-color="#ff5a1d"/><stop offset=".78" stop-color="#a60919"/><stop offset="1" stop-color="#220711"/></radialGradient>
- <linearGradient id="flameGoldL" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#8d0714"/><stop offset=".38" stop-color="#ed2419"/><stop offset=".7" stop-color="#ff8a22"/><stop offset="1" stop-color="#fff3a0"/></linearGradient>
- <linearGradient id="flameHotL" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#e21c18"/><stop offset=".55" stop-color="#ff7920"/><stop offset="1" stop-color="#fffbd0"/></linearGradient>
- <clipPath id="eyeClipL"><path d="M9 33C24 17 42 12 60 12s36 5 51 21c-15 15-33 22-51 22S24 48 9 33Z"/></clipPath>
- </defs>
- <path class="eye-cast-shadow" d="M2 34C18 9 39 3 60 3s42 7 58 31c-15 21-36 28-58 28S17 55 2 34Z"/>
- <path class="eye-socket" d="M4 34C20 8 40 2 60 2s40 7 56 32c-16 20-36 28-56 28S20 54 4 34Z"/>
- <path class="eye-white" d="M9 33C24 17 42 12 60 12s36 5 51 21c-15 15-33 22-51 22S24 48 9 33Z" fill="url(#silverEyeL)"/>
- <g clip-path="url(#eyeClipL)"><path class="eye-sclera-shade" d="M5 38Q60 5 115 38v22H5Z"/><path class="eye-sclera-gloss" d="M17 29Q60 8 103 29Q60 18 17 29Z"/></g>
- <path class="eye-upper-armor" d="M2 34C18 8 39 2 60 2s42 7 58 32c-15-8-24-17-37-21C61 5 39 8 24 19 15 25 8 31 2 34Z"/>
- <path class="eye-upper-bevel" d="M5 31C22 10 42 5 60 5s37 6 54 26" fill="none"/>
- <path class="eye-upper-crease" d="M15 27C29 12 45 9 60 9s31 4 45 18" fill="none"/>
- <path class="eye-lower-armor" d="M4 34C20 52 40 61 60 61s40-9 56-27c-17 13-35 19-56 19S21 47 4 34Z"/>
- <path class="eye-lower-bevel" d="M12 40Q60 69 108 40" fill="none"/>
- <path class="eye-metal-glint" d="M7 31C24 10 43 5 60 5s37 6 53 25" fill="none"/>
- <ellipse class="eye-iris-outer" cx="60" cy="35" rx="19" ry="22"/>
- <ellipse class="eye-pupil" cx="60" cy="35" rx="15" ry="19"/>
- <ellipse class="eye-fire-halo" cx="60" cy="36" rx="13" ry="16" fill="url(#fireEyeL)"/>
- <g class="eye-iris-detail"><ellipse cx="60" cy="35" rx="16.5" ry="20" fill="none"/><path d="M47 22Q60 15 73 22M46 47Q60 55 74 47" fill="none"/><circle cx="60" cy="35" r="2"/></g>
- <g class="eye-flame">
-  <path class="flame-tongue flame-tongue-a" d="M57 51C45 45 48 35 54 26c0 8 4 9 5 13-1-13 5-23 8-31 8 13 4 20 3 26 5-5 7-9 7-13 7 15 1 27-20 30Z"/>
-  <path class="flame-tongue flame-tongue-b" d="M59 51C50 43 54 34 58 28c-1 8 3 9 4 13 1-10 7-16 7-23 7 13 4 25-10 33Z"/>
-  <path class="flame-tongue flame-tongue-c" d="M61 50C56 44 59 38 62 33c0 6 3 8 3 11 3-5 3-8 4-11 5 10 2 17-8 17Z"/>
-  <path class="flame-inner-core" d="M60 50c-5-5-2-10 1-14 1 5 4 7 4 11 2-4 2-6 2-8 5 8 1 12-7 11Z"/>
- </g>
- <g class="eye-sparks"><circle cx="53" cy="13" r="1.2"/><circle cx="69" cy="10" r=".9"/><circle cx="76" cy="20" r=".7"/><circle cx="45" cy="19" r=".7"/></g>
- <path class="eye-lash" d="M8 33C3 31 2 28 0 25M112 33c4-1 6-4 8-8" fill="none"/>
- <path class="eye-rim-bottom" d="M17 43Q60 63 103 43" fill="none"/>
- </svg>
+    <svg viewBox="0 0 120 68" role="presentation"><defs>
+<linearGradient id="goldEyeL" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff9dc"/><stop offset=".13" stop-color="#f5d17d"/><stop offset=".3" stop-color="#a96b27"/><stop offset=".46" stop-color="#38200c"/><stop offset=".65" stop-color="#d69a42"/><stop offset=".82" stop-color="#fff0b2"/><stop offset="1" stop-color="#704019"/></linearGradient>
+<linearGradient id="silverEyeL" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#e2e6ea"/><stop offset=".56" stop-color="#a8b0b9"/><stop offset=".78" stop-color="#eef0f1"/><stop offset="1" stop-color="#515b67"/></linearGradient>
+<radialGradient id="fireEyeL"><stop stop-color="#fff8c5"/><stop offset=".22" stop-color="#ffc34b"/><stop offset=".48" stop-color="#ff5a1d"/><stop offset=".78" stop-color="#a60919"/><stop offset="1" stop-color="#220711"/></radialGradient>
+<clipPath id="eyeClipL"><path d="M8 38L22 27Q39 18 60 19Q83 18 98 27L112 38Q96 52 79 56Q60 61 41 56Q23 52 8 38Z"/></clipPath>
+</defs>
+<path class="eye-cast-shadow" d="M3 40L18 20Q37 3 60 3Q85 3 103 20L117 40Q99 61 60 65Q21 61 3 40Z"/>
+<path class="eye-socket" d="M4 39L19 20Q38 6 60 6Q84 6 101 20L116 39Q99 60 60 64Q21 60 4 39Z"/>
+<!-- floating sculpted brow rail -->
+<path class="eye-brow-outer" d="M8 39Q20 18 42 10Q60 3 78 10Q100 18 113 39Q107 36 101 30Q84 15 60 14Q36 15 19 30Q13 36 8 39Z"/>
+<path class="eye-brow-highlight" d="M10 36Q28 8 60 7Q92 8 111 36" fill="none"/>
+<path class="eye-brow-shadowline" d="M15 37Q34 17 60 16Q87 17 105 37" fill="none"/>
+<!-- angular eye corners and sculpted upper lid -->
+<path class="eye-white" d="M8 38L22 27Q39 18 60 19Q83 18 98 27L112 38Q96 52 79 56Q60 61 41 56Q23 52 8 38Z" fill="url(#silverEyeL)"/>
+<g clip-path="url(#eyeClipL)"><path class="eye-sclera-shade" d="M5 44Q60 14 115 44V68H5Z"/><path class="eye-sclera-gloss" d="M17 32Q60 13 103 32Q60 22 17 32Z"/><path class="eye-sclera-side" d="M8 38L27 28L24 51Z M112 38L93 28L96 51Z"/></g>
+<path class="eye-upper-armor" d="M5 39L20 21Q39 7 60 7Q84 7 101 21L115 39L105 34Q88 20 60 19Q33 20 15 35Z"/>
+<path class="eye-upper-bevel" d="M8 36Q28 12 60 11Q92 12 112 36" fill="none"/>
+<path class="eye-upper-crease" d="M18 34Q37 20 60 20Q84 20 102 34" fill="none"/>
+<!-- sharply faceted lower lid -->
+<path class="eye-lower-armor" d="M5 39L20 49Q39 61 60 63Q83 61 101 49L115 39L106 51Q87 64 60 67Q33 64 14 51Z"/>
+<path class="eye-lower-bevel" d="M13 43Q35 61 60 62Q86 61 107 43" fill="none"/>
+<path class="eye-corner-facet" d="M5 39L20 42L13 49Z M115 39L100 42L107 49Z"/>
+<path class="eye-metal-glint" d="M7 36Q28 9 60 8Q92 9 113 36" fill="none"/>
+<!-- recessed spherical iris housing -->
+<ellipse class="eye-iris-outer" cx="60" cy="39" rx="21" ry="24"/>
+<ellipse class="eye-iris-rim" cx="60" cy="39" rx="18.5" ry="21.5"/>
+<ellipse class="eye-pupil" cx="60" cy="39" rx="16.5" ry="20"/>
+<ellipse class="eye-fire-halo" cx="60" cy="39" rx="14" ry="17" fill="url(#fireEyeL)"/>
+<g class="eye-iris-detail"><ellipse cx="60" cy="39" rx="19" ry="22" fill="none"/><path d="M44 27Q60 18 76 27M43 50Q60 61 77 50" fill="none"/><circle cx="60" cy="39" r="2"/></g>
+<g class="eye-flame">
+<path class="flame-tongue flame-tongue-a" d="M57 55C45 49 48 39 54 30c0 8 4 9 5 13-1-13 5-23 8-31 8 13 4 20 3 26 5-5 7-9 7-13 7 15 1 27-20 30Z"/>
+<path class="flame-tongue flame-tongue-b" d="M59 55C50 47 54 38 58 32c-1 8 3 9 4 13 1-10 7-16 7-23 7 13 4 25-10 33Z"/>
+<path class="flame-tongue flame-tongue-c" d="M61 54C56 48 59 42 62 37c0 6 3 8 3 11 3-5 3-8 4-11 5 10 2 17-8 17Z"/>
+<path class="flame-inner-core" d="M60 54c-5-5-2-10 1-14 1 5 4 7 4 11 2-4 2-6 2-8 5 8 1 12-7 11Z"/>
+</g>
+<g class="eye-sparks"><circle cx="53" cy="17" r="1.2"/><circle cx="69" cy="13" r=".9"/><circle cx="76" cy="23" r=".7"/><circle cx="45" cy="23" r=".7"/></g>
+<path class="eye-lash" d="M8 38L1 31M112 38L119 31" fill="none"/>
+<path class="eye-rim-bottom" d="M17 47Q60 67 103 47" fill="none"/>
+</svg>
   </span>
   <span class="announcement-title"><small>火眼 · 狙击</small><strong class="announcement-status">目标代码已锁定</strong><span class="announcement-public-state">（已公开）</span></span>
   <span class="announcement-eye announcement-eye-right" aria-hidden="true">
-    <svg viewBox="0 0 120 64" role="presentation"><defs>
- <linearGradient id="goldEyeR" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff9d9"/><stop offset=".12" stop-color="#f7d98c"/><stop offset=".28" stop-color="#a86d28"/><stop offset=".43" stop-color="#3b2411"/><stop offset=".62" stop-color="#d69b45"/><stop offset=".78" stop-color="#ffe9a8"/><stop offset="1" stop-color="#704019"/></linearGradient>
- <linearGradient id="silverEyeR" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset=".24" stop-color="#e5e8eb"/><stop offset=".58" stop-color="#aeb5bd"/><stop offset=".82" stop-color="#f1f2f3"/><stop offset="1" stop-color="#555e69"/></linearGradient>
- <radialGradient id="fireEyeR"><stop stop-color="#fff8c5"/><stop offset=".22" stop-color="#ffc34b"/><stop offset=".48" stop-color="#ff5a1d"/><stop offset=".78" stop-color="#a60919"/><stop offset="1" stop-color="#220711"/></radialGradient>
- <linearGradient id="flameGoldR" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#8d0714"/><stop offset=".38" stop-color="#ed2419"/><stop offset=".7" stop-color="#ff8a22"/><stop offset="1" stop-color="#fff3a0"/></linearGradient>
- <linearGradient id="flameHotR" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#e21c18"/><stop offset=".55" stop-color="#ff7920"/><stop offset="1" stop-color="#fffbd0"/></linearGradient>
- <clipPath id="eyeClipR"><path d="M9 33C24 17 42 12 60 12s36 5 51 21c-15 15-33 22-51 22S24 48 9 33Z"/></clipPath>
- </defs>
- <path class="eye-cast-shadow" d="M2 34C18 9 39 3 60 3s42 7 58 31c-15 21-36 28-58 28S17 55 2 34Z"/>
- <path class="eye-socket" d="M4 34C20 8 40 2 60 2s40 7 56 32c-16 20-36 28-56 28S20 54 4 34Z"/>
- <path class="eye-white" d="M9 33C24 17 42 12 60 12s36 5 51 21c-15 15-33 22-51 22S24 48 9 33Z" fill="url(#silverEyeR)"/>
- <g clip-path="url(#eyeClipR)"><path class="eye-sclera-shade" d="M5 38Q60 5 115 38v22H5Z"/><path class="eye-sclera-gloss" d="M17 29Q60 8 103 29Q60 18 17 29Z"/></g>
- <path class="eye-upper-armor" d="M2 34C18 8 39 2 60 2s42 7 58 32c-15-8-24-17-37-21C61 5 39 8 24 19 15 25 8 31 2 34Z"/>
- <path class="eye-upper-bevel" d="M5 31C22 10 42 5 60 5s37 6 54 26" fill="none"/>
- <path class="eye-upper-crease" d="M15 27C29 12 45 9 60 9s31 4 45 18" fill="none"/>
- <path class="eye-lower-armor" d="M4 34C20 52 40 61 60 61s40-9 56-27c-17 13-35 19-56 19S21 47 4 34Z"/>
- <path class="eye-lower-bevel" d="M12 40Q60 69 108 40" fill="none"/>
- <path class="eye-metal-glint" d="M7 31C24 10 43 5 60 5s37 6 53 25" fill="none"/>
- <ellipse class="eye-iris-outer" cx="60" cy="35" rx="19" ry="22"/>
- <ellipse class="eye-pupil" cx="60" cy="35" rx="15" ry="19"/>
- <ellipse class="eye-fire-halo" cx="60" cy="36" rx="13" ry="16" fill="url(#fireEyeR)"/>
- <g class="eye-iris-detail"><ellipse cx="60" cy="35" rx="16.5" ry="20" fill="none"/><path d="M47 22Q60 15 73 22M46 47Q60 55 74 47" fill="none"/><circle cx="60" cy="35" r="2"/></g>
- <g class="eye-flame">
-  <path class="flame-tongue flame-tongue-a" d="M57 51C45 45 48 35 54 26c0 8 4 9 5 13-1-13 5-23 8-31 8 13 4 20 3 26 5-5 7-9 7-13 7 15 1 27-20 30Z"/>
-  <path class="flame-tongue flame-tongue-b" d="M59 51C50 43 54 34 58 28c-1 8 3 9 4 13 1-10 7-16 7-23 7 13 4 25-10 33Z"/>
-  <path class="flame-tongue flame-tongue-c" d="M61 50C56 44 59 38 62 33c0 6 3 8 3 11 3-5 3-8 4-11 5 10 2 17-8 17Z"/>
-  <path class="flame-inner-core" d="M60 50c-5-5-2-10 1-14 1 5 4 7 4 11 2-4 2-6 2-8 5 8 1 12-7 11Z"/>
- </g>
- <g class="eye-sparks"><circle cx="53" cy="13" r="1.2"/><circle cx="69" cy="10" r=".9"/><circle cx="76" cy="20" r=".7"/><circle cx="45" cy="19" r=".7"/></g>
- <path class="eye-lash" d="M8 33C3 31 2 28 0 25M112 33c4-1 6-4 8-8" fill="none"/>
- <path class="eye-rim-bottom" d="M17 43Q60 63 103 43" fill="none"/>
- </svg>
+    <svg viewBox="0 0 120 68" role="presentation"><defs>
+<linearGradient id="goldEyeR" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff9dc"/><stop offset=".13" stop-color="#f5d17d"/><stop offset=".3" stop-color="#a96b27"/><stop offset=".46" stop-color="#38200c"/><stop offset=".65" stop-color="#d69a42"/><stop offset=".82" stop-color="#fff0b2"/><stop offset="1" stop-color="#704019"/></linearGradient>
+<linearGradient id="silverEyeR" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#e2e6ea"/><stop offset=".56" stop-color="#a8b0b9"/><stop offset=".78" stop-color="#eef0f1"/><stop offset="1" stop-color="#515b67"/></linearGradient>
+<radialGradient id="fireEyeR"><stop stop-color="#fff8c5"/><stop offset=".22" stop-color="#ffc34b"/><stop offset=".48" stop-color="#ff5a1d"/><stop offset=".78" stop-color="#a60919"/><stop offset="1" stop-color="#220711"/></radialGradient>
+<clipPath id="eyeClipR"><path d="M8 38L22 27Q39 18 60 19Q83 18 98 27L112 38Q96 52 79 56Q60 61 41 56Q23 52 8 38Z"/></clipPath>
+</defs>
+<path class="eye-cast-shadow" d="M3 40L18 20Q37 3 60 3Q85 3 103 20L117 40Q99 61 60 65Q21 61 3 40Z"/>
+<path class="eye-socket" d="M4 39L19 20Q38 6 60 6Q84 6 101 20L116 39Q99 60 60 64Q21 60 4 39Z"/>
+<!-- floating sculpted brow rail -->
+<path class="eye-brow-outer" d="M8 39Q20 18 42 10Q60 3 78 10Q100 18 113 39Q107 36 101 30Q84 15 60 14Q36 15 19 30Q13 36 8 39Z"/>
+<path class="eye-brow-highlight" d="M10 36Q28 8 60 7Q92 8 111 36" fill="none"/>
+<path class="eye-brow-shadowline" d="M15 37Q34 17 60 16Q87 17 105 37" fill="none"/>
+<!-- angular eye corners and sculpted upper lid -->
+<path class="eye-white" d="M8 38L22 27Q39 18 60 19Q83 18 98 27L112 38Q96 52 79 56Q60 61 41 56Q23 52 8 38Z" fill="url(#silverEyeR)"/>
+<g clip-path="url(#eyeClipR)"><path class="eye-sclera-shade" d="M5 44Q60 14 115 44V68H5Z"/><path class="eye-sclera-gloss" d="M17 32Q60 13 103 32Q60 22 17 32Z"/><path class="eye-sclera-side" d="M8 38L27 28L24 51Z M112 38L93 28L96 51Z"/></g>
+<path class="eye-upper-armor" d="M5 39L20 21Q39 7 60 7Q84 7 101 21L115 39L105 34Q88 20 60 19Q33 20 15 35Z"/>
+<path class="eye-upper-bevel" d="M8 36Q28 12 60 11Q92 12 112 36" fill="none"/>
+<path class="eye-upper-crease" d="M18 34Q37 20 60 20Q84 20 102 34" fill="none"/>
+<!-- sharply faceted lower lid -->
+<path class="eye-lower-armor" d="M5 39L20 49Q39 61 60 63Q83 61 101 49L115 39L106 51Q87 64 60 67Q33 64 14 51Z"/>
+<path class="eye-lower-bevel" d="M13 43Q35 61 60 62Q86 61 107 43" fill="none"/>
+<path class="eye-corner-facet" d="M5 39L20 42L13 49Z M115 39L100 42L107 49Z"/>
+<path class="eye-metal-glint" d="M7 36Q28 9 60 8Q92 9 113 36" fill="none"/>
+<!-- recessed spherical iris housing -->
+<ellipse class="eye-iris-outer" cx="60" cy="39" rx="21" ry="24"/>
+<ellipse class="eye-iris-rim" cx="60" cy="39" rx="18.5" ry="21.5"/>
+<ellipse class="eye-pupil" cx="60" cy="39" rx="16.5" ry="20"/>
+<ellipse class="eye-fire-halo" cx="60" cy="39" rx="14" ry="17" fill="url(#fireEyeR)"/>
+<g class="eye-iris-detail"><ellipse cx="60" cy="39" rx="19" ry="22" fill="none"/><path d="M44 27Q60 18 76 27M43 50Q60 61 77 50" fill="none"/><circle cx="60" cy="39" r="2"/></g>
+<g class="eye-flame">
+<path class="flame-tongue flame-tongue-a" d="M57 55C45 49 48 39 54 30c0 8 4 9 5 13-1-13 5-23 8-31 8 13 4 20 3 26 5-5 7-9 7-13 7 15 1 27-20 30Z"/>
+<path class="flame-tongue flame-tongue-b" d="M59 55C50 47 54 38 58 32c-1 8 3 9 4 13 1-10 7-16 7-23 7 13 4 25-10 33Z"/>
+<path class="flame-tongue flame-tongue-c" d="M61 54C56 48 59 42 62 37c0 6 3 8 3 11 3-5 3-8 4-11 5 10 2 17-8 17Z"/>
+<path class="flame-inner-core" d="M60 54c-5-5-2-10 1-14 1 5 4 7 4 11 2-4 2-6 2-8 5 8 1 12-7 11Z"/>
+</g>
+<g class="eye-sparks"><circle cx="53" cy="17" r="1.2"/><circle cx="69" cy="13" r=".9"/><circle cx="76" cy="23" r=".7"/><circle cx="45" cy="23" r=".7"/></g>
+<path class="eye-lash" d="M8 38L1 31M112 38L119 31" fill="none"/>
+<path class="eye-rim-bottom" d="M17 47Q60 67 103 47" fill="none"/>
+</svg>
   </span>
   <span class="announcement-ornament right" aria-hidden="true"><i></i><i></i><i></i></span>
 </header>
