@@ -2017,6 +2017,12 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .chat-quick-panel[hidden],.chat-emoji-panel[hidden]{display:none}
 #chatFileInput{position:absolute;width:1px;height:1px;opacity:0;left:-9999px}
 @keyframes hyGentlePop{0%{opacity:0;transform:translateY(5px) scale(.985)}70%{opacity:1;transform:translateY(-1px) scale(1.003)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Ensure chat panels render visibly when their hidden attribute is removed. */
+.chat-emoji-panel:not([hidden]){display:grid!important}
+.chat-quick-panel:not([hidden]){display:grid!important}
+.chat-emoji-panel[hidden],.chat-quick-panel[hidden]{display:none!important}
+.chat-quick-tools button{pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -2367,16 +2373,7 @@ chatInput.addEventListener('keydown',event=>{
   if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();chatForm.requestSubmit();}
 });
 chatInput.addEventListener('input',()=>{chatInput.style.height='auto';chatInput.style.height=Math.min(chatInput.scrollHeight,92)+'px';});
-/* Capture-level delegation keeps toolbar actions alive even if a nested handler stops bubbling. */
-document.addEventListener('click',event=>{
- const button=event.target.closest?.('#chatEmojiToggle,#chatQuickToggle,#chatFileTrigger');
- if(!button)return;
- event.preventDefault();event.stopImmediatePropagation();
- const emoji=document.getElementById('chatEmojiPanel'),quick=document.getElementById('chatQuickPanel');
- if(button.id==='chatEmojiToggle'){const open=emoji.hidden;emoji.hidden=!open;quick.hidden=true;}
- if(button.id==='chatQuickToggle'){const open=quick.hidden;quick.hidden=!open;emoji.hidden=true;}
- if(button.id==='chatFileTrigger'){emoji.hidden=true;quick.hidden=true;document.getElementById('chatFileInput').click();}
-},true);
+/* Toolbar uses direct button handlers below; no global capture interception. */
 document.getElementById('chatEmojiToggle').addEventListener('click',()=>{
   chatEmojiPanel.hidden=!chatEmojiPanel.hidden;
   chatQuickPanel.hidden=true;
