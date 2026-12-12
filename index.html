@@ -2098,15 +2098,29 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #marketPage .stock-list>article.featured-stock-card>.latest-tag{display:flex!important;position:relative!important;inset:auto!important;z-index:5!important;translate:none!important;transform:none!important;float:none!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0 0 7px!important;padding:3px 8px!important;align-self:stretch!important;align-items:center!important;justify-content:center!important;text-align:center!important;overflow:hidden!important;white-space:nowrap!important;animation:latestBadgeGlow 1.25s ease-in-out infinite!important}
 @keyframes latestBadgeGlow{0%,100%{filter:brightness(.96);opacity:.92}50%{filter:brightness(1.16);opacity:1}}
 
+
+/* Black-gold account access UI */
+.auth-overlay[hidden],.auth-toast[hidden]{display:none!important}.auth-form[hidden]{display:none!important}.auth-open{overflow:hidden}.auth-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px 14px calc(18px + env(safe-area-inset-bottom))}.auth-backdrop{position:absolute;inset:0;background:#000c;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.auth-dialog{position:relative;z-index:1;width:min(100%,410px);max-height:calc(100dvh - 34px);overflow:auto;padding:26px 22px 19px;border:1px solid #9b7844;border-radius:18px;background:radial-gradient(ellipse at 50% -12%,#594323,#211b12 40%,#111112 76%);box-shadow:0 22px 70px #000e,inset 0 1px #f7dfaa55}
+.auth-close{position:absolute;top:11px;right:13px;width:32px;height:32px;border:1px solid #6e5838;border-radius:50%;background:linear-gradient(145deg,#3c3020,#171513);color:#e8cf9b;font-size:23px;cursor:pointer}
+.auth-emblem{width:54px;height:54px;margin:0 auto 10px;display:grid;place-items:center;border:1px solid #d3ae68;border-radius:15px;background:linear-gradient(145deg,#66502e,#211a10 65%,#0d0d0e);box-shadow:inset 0 2px 4px #fff5,0 5px 12px #000b;color:#f2d69b;font:700 22px Georgia,serif}
+.auth-eyebrow{text-align:center;color:#b4945c;font-size:9px;letter-spacing:2.4px}.auth-dialog h2{margin:7px 0 3px;text-align:center;color:#f2dfb5;font:23px Georgia,"Microsoft YaHei",serif;letter-spacing:2px}.auth-subtitle{text-align:center;margin:0 0 21px;color:#9e9179;font-size:12px}
+.auth-form{display:flex;flex-direction:column;gap:12px}.auth-field{display:flex;flex-direction:column;gap:6px;min-width:0}.auth-field>span{color:#d6c29b;font-size:12px}.auth-field input{box-sizing:border-box;width:100%;height:43px;padding:0 13px;border:1px solid #59472d;border-radius:8px;outline:none;background:linear-gradient(#0c0c0d,#191713);color:#f5e8ce;font:inherit;font-size:14px;box-shadow:inset 0 2px 5px #000a}.auth-field input::placeholder{color:#756c5c}.auth-field input:focus{border-color:#c39b58;box-shadow:0 0 0 2px #c39b5828}
+.auth-login-options{display:flex;align-items:center;justify-content:space-between}.auth-remember{display:inline-flex;align-items:center;gap:7px;color:#b9aa8e;font-size:12px}.auth-remember input{position:absolute;opacity:0;width:1px}.auth-check{width:15px;height:15px;border:1px solid #927343;border-radius:4px;background:#15120e}.auth-remember input:checked+.auth-check{background:linear-gradient(145deg,#e3c47f,#98703b);box-shadow:inset 0 0 0 3px #21180d}
+.auth-text-button,.auth-switch,.auth-captcha-question button{padding:0;border:0;background:none;color:#c7a66a;font:inherit;cursor:pointer}.auth-text-button{font-size:12px}.auth-submit{height:46px;border:1px solid #e1bd79;border-radius:9px;background:linear-gradient(#f0d69e,#c69d59 48%,#936b35);color:#261a0d;font-size:15px;font-weight:800;letter-spacing:4px;box-shadow:0 4px 10px #0009,inset 0 1px #fff9;cursor:pointer}.auth-status{min-height:16px;margin:-5px 0 0;text-align:center;color:#e4a17e;font-size:11px}.auth-switch{align-self:center;color:#9e927c;font-size:12px}.auth-switch strong{color:#e1bf7c}
+.auth-footnote{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:19px;color:#796b53;font-size:9px;letter-spacing:1px}.auth-footnote span{width:24px;height:1px;background:linear-gradient(90deg,transparent,#8b6a37)}
+.auth-code-row,.auth-captcha-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:9px}.auth-code-button{height:43px;min-width:104px;padding:0 10px;border:1px solid #9b7946;border-radius:8px;background:linear-gradient(#4c3920,#241a10);color:#e7c987;font-size:12px;white-space:nowrap}.auth-captcha-question{height:43px;min-width:112px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 8px;border:1px solid #695333;border-radius:8px;background:linear-gradient(145deg,#342719,#15120e);color:#f1d79c}.auth-captcha-question span{font:700 17px Georgia,serif;white-space:nowrap}.auth-captcha-question button{font-size:10px;white-space:nowrap}
+.auth-toast{position:fixed;z-index:1100;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 36px);padding:11px 16px;border:1px solid #9a7744;border-radius:9px;background:linear-gradient(145deg,#302417,#111);color:#f0d9a5;font-size:12px;text-align:center;box-shadow:0 8px 25px #000b}
+@media(max-width:360px){.auth-dialog{padding:22px 16px 16px}.auth-dialog h2{font-size:21px}.auth-code-button{min-width:94px;padding:0 7px}.auth-captcha-question{min-width:102px;gap:5px;padding:0 6px}.auth-captcha-question span{font-size:15px}}
 </style>
 </head>
 <body>
 <main class="app">
   <div class="topline">
-    <div class="guest-status"><span class="status-light"></span><span>当前身份：</span><strong>游客</strong></div>
+    <div class="guest-status"><span class="status-light"></span><span>当前身份：</span><strong id="currentIdentity">游客</strong></div>
     <button class="account" id="accountEntry" type="button" aria-label="登录或注册">
       <span class="avatar"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.3 3.2-6.5 8-6.5s7.5 2.2 8 6.5"/></svg></span>
-      <span>登录/注册</span>
+      <span id="accountEntryLabel">登录/注册</span>
     </button>
   </div>
   <section id="marketPage">
@@ -2294,13 +2308,84 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 </section><section class="account-sub" id="sub-close" hidden aria-label="注销账户"><header class="sub-head"><button type="button" class="sub-back" data-sub-back><span class="back-arrow" aria-hidden="true">‹</span><span>返回</span></button><h2>注销账户</h2></header><div class="sub-emblem" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M24 3 44 12v18Q42 43 24 50 6 43 4 30V12Z"/><path d="M24 15v15m0 6v2" fill="none" stroke-width="3"/></svg></div><section class="sub-panel"><h3>注销前请确认</h3><p class="sub-warning">正式注销后，账户及会员权益将无法恢复。您可以重新注册，但原账户权益不会自动恢复。</p><p>请完成身份验证后提交注销申请。</p></section><section class="sub-panel"><h3>身份验证</h3><form data-demo-form><label>完整手机号<input type="tel" autocomplete="tel" pattern="[0-9+ ()-]{7,20}" required></label><label>登录密码<input type="password" autocomplete="current-password" required></label><label>密保答案<input type="password" autocomplete="off" required></label><label><input type="checkbox" required style="width:auto"> 我已了解注销后无法恢复</label><button class="sub-action sub-danger" type="submit">确认注销账户</button><p class="sub-status" role="status"></p></form></section></section>
 </main>
-<nav class="bottom-nav" aria-label="主导航">
+<section class="auth-overlay" id="authOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="authTitle"><div class="auth-backdrop" data-auth-close></div><div class="auth-dialog">
+<button class="auth-close" type="button" aria-label="关闭登录窗口" data-auth-close>×</button><div class="auth-emblem">HX</div><div class="auth-eyebrow">HUOYAN X · ACCOUNT ACCESS</div><h2 id="authTitle">欢迎回到火眼X</h2><p class="auth-subtitle" id="authSubtitle">登录后即可使用完整服务</p>
+<form id="loginForm" class="auth-form"><label class="auth-field"><span>账号</span><input id="loginAccount" type="text" autocomplete="username" placeholder="请输入账号或手机号" maxlength="64" required></label><label class="auth-field"><span>密码</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入登录密码" maxlength="64" required></label><div class="auth-login-options"><label class="auth-remember"><input id="rememberAccount" type="checkbox" checked><span class="auth-check"></span><span>记住账号</span></label><button class="auth-text-button" type="button" data-auth-mode="forgot">忘记密码？</button></div><button class="auth-submit" type="submit">登 录</button><p class="auth-status" id="loginStatus" role="status" aria-live="polite"></p><button class="auth-switch" type="button" data-auth-mode="register">没有账号？<strong>5秒快速注册！</strong></button></form>
+<form id="registerForm" class="auth-form" hidden><label class="auth-field"><span>手机号码</span><input id="registerPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="请输入11位手机号码" maxlength="11" required></label><label class="auth-field"><span>设置密码</span><input id="registerPassword" type="password" autocomplete="new-password" placeholder="设置6-20位密码" minlength="6" maxlength="20" required></label><label class="auth-field"><span>确认密码</span><input id="registerConfirm" type="password" autocomplete="new-password" placeholder="请再次输入密码" minlength="6" maxlength="20" required></label><div class="auth-code-row"><label class="auth-field"><span>短信验证码</span><input id="registerSmsCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="请输入验证码" maxlength="8" required></label><button class="auth-code-button" id="sendSmsButton" type="button">获取验证码</button></div><div class="auth-captcha-row"><label class="auth-field"><span>真人验证</span><input id="captchaAnswer" type="text" inputmode="numeric" placeholder="请输入计算结果" maxlength="2" required></label><div class="auth-captcha-question"><span id="captchaQuestion">3 + 4 = ?</span><button type="button" id="refreshCaptcha">换一题</button></div></div><button class="auth-submit" type="submit">提 交 注 册</button><p class="auth-status" id="registerStatus" role="status" aria-live="polite"></p><button class="auth-switch" type="button" data-auth-mode="login">已有账号？<strong>返回登录</strong></button></form>
+<div class="auth-footnote"><span></span> 安全连接 · 火眼X 账户中心 <span></span></div></div></section><div class="auth-toast" id="authToast" role="status" aria-live="polite" hidden></div><nav class="bottom-nav" aria-label="主导航">
   <button class="nav-item active" data-page="market" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3.5 24S11 10.5 24 10.5 44.5 24 44.5 24 37 37.5 24 37.5 3.5 24 3.5 24Z"/><circle cx="24" cy="24" r="8.5"/><circle cx="24" cy="24" r="3.2"/><path d="M24 5v3M24 40v3M5 24h3M40 24h3"/></svg></span><span>火眼</span></button>
   <button class="nav-item" data-page="service" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="M7 10h34v25H23l-10 7v-7H7Z"/><path d="M15 19h18M15 26h12"/></svg></span><span>消息</span></button>
   <button class="nav-item" data-page="notifications" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="M24 6a11 11 0 0 0-11 11v7c0 4-2 7-5 10h32c-3-3-5-6-5-10v-7A11 11 0 0 0 24 6Z"/><path d="M19 39a5 5 0 0 0 10 0"/></svg></span><span>通知</span></button>
   <button class="nav-item" data-page="mine" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="9"/><path d="M7 43v-5a17 17 0 0 1 34 0v5Z"/></svg></span><span>我的</span></button>
 </nav>
 <script>
+const authOverlay=document.getElementById('authOverlay'),authToast=document.getElementById('authToast'),loginForm=document.getElementById('loginForm'),registerForm=document.getElementById('registerForm'),loginStatus=document.getElementById('loginStatus'),registerStatus=document.getElementById('registerStatus'),authTitle=document.getElementById('authTitle'),authSubtitle=document.getElementById('authSubtitle'),otpButton=document.getElementById('sendSmsButton'),otpInput=document.getElementById('registerSmsCode');
+let captchaExpected=0,toastTimer=null,otpTimer=null,pendingAuthPage='market';
+const authState={authenticated:false,user:null};
+const DEMO_ACCOUNTS_KEY='huoyan-demo-accounts-v1',DEMO_SESSION_KEY='huoyan-demo-session-v1',OTP_LIMIT_KEY='huoyan-demo-otp-limit-v1';
+function isAuthenticated(){return authState.authenticated===true&&!!authState.user}
+function showAuthToast(message){authToast.textContent=message;authToast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>authToast.hidden=true,2800)}
+function localDayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function readOtpState(){try{const saved=JSON.parse(localStorage.getItem(OTP_LIMIT_KEY)||'null');return saved?.day===localDayKey()?saved:{day:localDayKey(),count:0,lastIssuedAt:0,code:''}}catch(error){return {day:localDayKey(),count:0,lastIssuedAt:0,code:''}}}
+function writeOtpState(state){try{localStorage.setItem(OTP_LIMIT_KEY,JSON.stringify(state))}catch(error){}}
+function otpCooldown(state){return state.count===1?60:state.count===2?120:0}
+function updateOtpButton(){
+  const state=readOtpState(),remaining=Math.max(0,otpCooldown(state)-Math.floor((Date.now()-state.lastIssuedAt)/1000));
+  if(state.count>=3){otpButton.disabled=true;otpButton.textContent='今日次数已用完'}
+  else if(remaining>0){otpButton.disabled=true;otpButton.textContent='倒计时 '+remaining+'s'}
+  else{otpButton.disabled=false;otpButton.textContent=state.count?'重新获取验证码':'获取验证码'}
+}
+function startOtpCountdown(){clearInterval(otpTimer);updateOtpButton();otpTimer=setInterval(()=>{updateOtpButton();if(!otpButton.disabled||readOtpState().count>=3)clearInterval(otpTimer)},1000)}
+function makeOtp(){const value=new Uint32Array(1);crypto.getRandomValues(value);return String(value[0]%10000).padStart(4,'0')}
+function makeCaptcha(){const add=Math.random()>.5;let left,right;if(add){left=Math.floor(Math.random()*11);right=Math.floor(Math.random()*(11-left))}else{left=Math.floor(Math.random()*11);right=Math.floor(Math.random()*(left+1))}captchaExpected=add?left+right:left-right;document.getElementById('captchaQuestion').textContent=left+(add?' + ':' − ')+right+' = ?';document.getElementById('captchaAnswer').value=''}
+function setAuthMode(mode){const register=mode==='register';loginForm.hidden=register;registerForm.hidden=!register;loginStatus.textContent='';registerStatus.textContent='';authTitle.textContent=register?'创建火眼X账号':'欢迎回到火眼X';authSubtitle.textContent=register?'填写手机号，快速加入火眼X':'登录后即可使用完整服务';if(register){makeCaptcha();const state=readOtpState();if(state.code)otpInput.value=state.code;startOtpCountdown()}if(mode==='forgot')showAuthToast('密码找回功能将在后续需求中完善')}
+function openAuthModal(mode='login',message='',target='market'){pendingAuthPage=target;setAuthMode(mode);authOverlay.hidden=false;document.body.classList.add('auth-open');if(message)showAuthToast(message);requestAnimationFrame(()=>document.getElementById(mode==='register'?'registerPhone':'loginAccount')?.focus({preventScroll:true}))}
+function closeAuthModal(){authOverlay.hidden=true;document.body.classList.remove('auth-open')}
+function updateIdentity(){const identity=document.getElementById('currentIdentity'),entry=document.getElementById('accountEntryLabel');identity.textContent=isAuthenticated()?'普通用户':'游客';entry.textContent=isAuthenticated()?authState.user.phone:'登录/注册'}
+function readAccounts(){try{return JSON.parse(localStorage.getItem(DEMO_ACCOUNTS_KEY)||'{}')}catch(error){return {}}}
+async function passwordDigest(password){const bytes=new TextEncoder().encode(password),hash=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function setDemoSession(user){authState.authenticated=true;authState.user={phone:user.phone,role:'普通用户'};try{localStorage.setItem(DEMO_SESSION_KEY,JSON.stringify(authState.user))}catch(error){}updateIdentity()}
+function restoreDemoSession(){try{const session=JSON.parse(localStorage.getItem(DEMO_SESSION_KEY)||'null'),account=session&&readAccounts()[session.phone];if(account){authState.authenticated=true;authState.user={phone:session.phone,role:'普通用户'}}}catch(error){}updateIdentity()}
+function isValidPhone(phone){return /^(13|14|15|16|17|18|19)\d{9}$/.test(phone)&&! /(\d)\1{7,}/.test(phone)}
+document.querySelectorAll('[data-auth-close]').forEach(el=>el.addEventListener('click',closeAuthModal));
+document.querySelectorAll('[data-auth-mode]').forEach(el=>el.addEventListener('click',()=>setAuthMode(el.dataset.authMode)));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!authOverlay.hidden)closeAuthModal()});
+otpButton.addEventListener('click',()=>{
+  const phone=document.getElementById('registerPhone').value.trim();
+  if(!isValidPhone(phone)){registerStatus.textContent='请填写正确的手机号码';return}
+  const state=readOtpState(),remaining=otpCooldown(state)-Math.floor((Date.now()-state.lastIssuedAt)/1000);
+  if(state.count>=3){registerStatus.textContent='今日验证码获取次数已用完，请明日再试';updateOtpButton();return}
+  if(remaining>0){showAuthToast('请稍候 '+remaining+' 秒后再获取验证码');updateOtpButton();return}
+  state.count+=1;state.lastIssuedAt=Date.now();state.phone=phone;state.code=makeOtp();writeOtpState(state);
+  otpInput.value=state.code;registerStatus.textContent='验证码已生成并自动填写';showAuthToast('验证码已生成，已自动填写');startOtpCountdown();
+});
+document.getElementById('refreshCaptcha').addEventListener('click',makeCaptcha);
+loginForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const phone=document.getElementById('loginAccount').value.trim(),password=document.getElementById('loginPassword').value;
+  if(!phone||!password){loginStatus.textContent='请输入账号和密码';return}
+  const account=readAccounts()[phone];
+  if(!account||account.passwordHash!==await passwordDigest(password)){loginStatus.textContent='账号或密码不正确';return}
+  setDemoSession({phone});const remember=document.getElementById('rememberAccount').checked;
+  try{if(remember)localStorage.setItem('huoyan-remembered-account',phone);else localStorage.removeItem('huoyan-remembered-account')}catch(error){}
+  closeAuthModal();showPage(pendingAuthPage,false);showAuthToast('登录成功，欢迎回来');
+});
+registerForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const phone=document.getElementById('registerPhone').value.trim(),password=document.getElementById('registerPassword').value,confirm=document.getElementById('registerConfirm').value,sms=otpInput.value.trim(),answer=document.getElementById('captchaAnswer').value.trim(),state=readOtpState();
+  if(!isValidPhone(phone)){registerStatus.textContent='手机号码不正确，请检查后重试';return}
+  if(password.length<6||password.length>20){registerStatus.textContent='密码长度需为6-20位';return}
+  if(password!==confirm){registerStatus.textContent='两次输入的密码不一致';return}
+  if(!/^\d+$/.test(answer)||Number(answer)!==captchaExpected){registerStatus.textContent='真人验证未通过，请重新计算';makeCaptcha();return}
+  if(!state.code||state.phone!==phone||sms!==state.code){registerStatus.textContent='验证码不正确，请重新获取';return}
+  const accounts=readAccounts();
+  if(accounts[phone]){registerStatus.textContent='该手机号已注册，请直接登录';return}
+  accounts[phone]={passwordHash:await passwordDigest(password),role:'普通用户',createdAt:Date.now()};
+  try{localStorage.setItem(DEMO_ACCOUNTS_KEY,JSON.stringify(accounts));state.code='';writeOtpState(state)}catch(error){registerStatus.textContent='暂时无法保存注册信息，请稍后重试';return}
+  setDemoSession({phone});closeAuthModal();showPage('market',false);showAuthToast('注册成功！你的账号是手机号，当前身份：普通用户');
+});
+restoreDemoSession();
+try{const remembered=localStorage.getItem('huoyan-remembered-account');if(remembered)document.getElementById('loginAccount').value=remembered}catch(error){}
 const marketPage=document.getElementById('marketPage');
 const otherPage=document.getElementById('otherPage');
 const minePage=document.getElementById('minePage');
@@ -2312,6 +2397,7 @@ let activeTab='market';
 let tabAnimation=null;
 function showPage(page,animate=true){
   if(!Object.hasOwn(tabPages,page))return;
+  if(page!=='market'&&!isAuthenticated()){pendingAuthPage=page;openAuthModal('login','请先登录，登录后即可进入该页面',page);return;}
   document.querySelectorAll('.account-sub').forEach(section=>{section.hidden=true;});
   const changed=activeTab!==page;
   if(tabAnimation){tabAnimation.cancel();tabAnimation=null;}
@@ -2341,16 +2427,9 @@ function showPage(page,animate=true){
 document.querySelectorAll('.nav-item').forEach(button=>{
   button.addEventListener('click',()=>showPage(button.dataset.page));
 });
-try{
-  const savedPage=sessionStorage.getItem('huoyan-active-page');
-  if(['market','service','notifications','mine'].includes(savedPage))showPage(savedPage,false);
-  const savedSub=sessionStorage.getItem('huoyan-active-sub');
-  if(savedPage==='mine'&&['member','security','about','share','close'].includes(savedSub)){
-    const sub=document.getElementById('sub-'+savedSub);
-    if(sub){minePage.style.display='none';sub.hidden=false;}
-  }
-}catch(error){}
-document.getElementById('accountEntry').addEventListener('click',()=>showPage('mine'));
+try{sessionStorage.removeItem('huoyan-active-page');sessionStorage.removeItem('huoyan-active-sub')}catch(error){}
+showPage('market',false);
+document.getElementById('accountEntry').addEventListener('click',()=>isAuthenticated()?showPage('mine'):openAuthModal('login','','mine'));
 const noticeGuideBackdrop=document.getElementById('noticeGuideBackdrop');
 document.querySelectorAll('.download-step[data-guide-title]').forEach(step=>{
   step.addEventListener('click',()=>{
@@ -2363,6 +2442,7 @@ noticeGuideBackdrop.addEventListener('click',event=>{if(event.target===noticeGui
 // Account prototype: no real payment, credential storage or account deletion.
 const accountRoutes={'会员中心':'member','我的推广（免费成会员）':'share','账号安全':'security','关于我们':'about','分享好友':'share','注销账户':'close'};
 function openAccountSub(key){
+  if(!isAuthenticated()){openAuthModal('login','请先登录，登录后即可使用此功能','mine');return;}
   showPage('mine',false);
   document.querySelectorAll('.account-sub').forEach(section=>section.hidden=true);
   minePage.style.display='none';
