@@ -2023,6 +2023,17 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .chat-quick-panel:not([hidden]){display:grid!important}
 .chat-emoji-panel[hidden],.chat-quick-panel[hidden]{display:none!important}
 .chat-quick-tools button{pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation}
+
+/* Single chat viewport layout: header + flexible history + composer above fixed nav. */
+#otherPage.chat-page{display:none;flex-direction:column;min-height:0;height:calc(100dvh - 220px - env(safe-area-inset-bottom));padding:0;margin:0 -16px 0;overflow:hidden;box-sizing:border-box}
+#otherPage .chat-header{flex:0 0 auto}
+#otherPage .chat-searchbar{flex:0 0 auto}
+#otherPage .chat-stream{flex:1 1 0;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto}
+#otherPage .chat-compose-wrap{position:relative!important;inset:auto!important;transform:none!important;flex:0 0 auto;width:100%!important;max-width:none!important;margin:0!important;z-index:2;box-sizing:border-box}
+#otherPage .chat-quick-panel[hidden],#otherPage .chat-emoji-panel[hidden]{display:none!important}
+#otherPage .chat-quick-panel:not([hidden]),#otherPage .chat-emoji-panel:not([hidden]){display:grid!important}
+#chatFileInput{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important}
+@media(max-width:420px){#otherPage.chat-page{margin-left:-11px;margin-right:-11px}}
 </style>
 </head>
 <body>
@@ -2119,7 +2130,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <button type="button" id="chatFileTrigger" aria-label="发送图片" title="发送图片"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><circle cx="9" cy="12" r="1.4"/><path d="m7 18 4-4 2.5 2.5 1.5-1.5 2 3"/></svg></button>
       <button type="button" id="chatQuickToggle" aria-label="快速提问" title="快速提问"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>快速提问</span></button>
       <button type="button" id="chatMemberToggle" aria-label="去开通办理会员" title="去开通办理会员"><svg viewBox="0 0 24 24"><path d="m12 2 2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.7-5 2.7 1-5.6-4.1-4 5.6-.8L12 2Z"/><path d="M7 20h10"/></svg><span>去开通办理会员</span></button>
-      <input type="file" id="chatFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+      <input type="file" id="chatFileInput" accept="image/jpeg,image/png,image/webp,image/gif">
     </div>
     <div class="chat-quick-panel" id="chatQuickPanel" hidden>
       <button type="button">您好，我想咨询一下会员服务。</button>
@@ -2239,7 +2250,7 @@ function showPage(page,animate=true){
   document.querySelectorAll('.account-sub').forEach(section=>{section.hidden=true;});
   const changed=activeTab!==page;
   if(tabAnimation){tabAnimation.cancel();tabAnimation=null;}
-  Object.entries(tabPages).forEach(([key,section])=>{section.style.display=key===page?'block':'none';});
+  Object.entries(tabPages).forEach(([key,section])=>{section.style.display=key===page?(key==='service'?'flex':'block'):'none';});
   activeTab=page;
   try{sessionStorage.setItem('huoyan-active-page',page)}catch(error){}
   let glyph=null;
@@ -2309,13 +2320,7 @@ document.querySelectorAll('[data-demo-form]').forEach(form=>form.addEventListene
   form.querySelector('.sub-status').textContent='当前为演示版本，未提交任何数据，请勿填写真实凭证。';
   form.reset();
 }));
-document.getElementById('sub-copy').addEventListener('click',async()=>{
-  const input=document.getElementById('sub-share-link'),status=document.getElementById('sub-share-status');
-  try{await navigator.clipboard.writeText(input.value);status.textContent='链接已复制';}
-  catch(e){input.select();status.textContent='请长按链接手动复制';}
-});
-document.getElementById('sub-save-qr').addEventListener('click',()=>{document.getElementById('sub-share-status').textContent='二维码功能尚未接入，请先使用复制链接。';});
-
+/* 分享链接已迁移至独立页面；不再绑定已移除的推广页控件。 */
 document.getElementById('logoutButton').addEventListener('click',()=>alert('退出登录功能将在账号系统接入后启用。'));
 
 /* Chat prototype interactions: local-only until a customer-service API is connected. */
