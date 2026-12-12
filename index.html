@@ -2340,6 +2340,71 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   font-size:13px;
   line-height:1;
 }
+
+/* Bulletin badge and announcement title share one compact heading row. */
+#notificationPage .notice-featured .notice-card-top{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:10px!important;
+  margin-bottom:8px!important;
+}
+#notificationPage .notice-featured .notice-tag-hot{
+  flex:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:6px!important;
+  white-space:nowrap!important;
+}
+#notificationPage .notice-featured .notice-card-top h3{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+  font-size:14px!important;
+  line-height:1.4!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+#notificationPage .notice-featured>p{
+  margin-top:0!important;
+}
+
+/* Reset legacy absolute positioning and translate offsets on the latest badge.
+   The badge now occupies the card's inner width and is centered by auto margins. */
+#marketPage .stock-list>article.featured-stock-card{
+  box-sizing:border-box!important;
+  max-width:100%!important;
+}
+#marketPage .stock-list>article.featured-stock-card>.latest-tag{
+  display:flex!important;
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  left:auto!important;
+  translate:none!important;
+  transform:none!important;
+  float:none!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0 auto 7px!important;
+  padding:3px 8px!important;
+  align-self:stretch!important;
+  justify-content:center!important;
+  text-align:center!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  animation:latestBadgeGlow 1.25s ease-in-out infinite!important;
+}
+@media(max-width:380px){
+  #notificationPage .notice-featured .notice-card-top{gap:7px!important}
+  #notificationPage .notice-featured .notice-card-top h3{font-size:13px!important}
+}
 </style>
 </head>
 <body>
@@ -2471,8 +2536,10 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
   
   <article class="notice-card notice-featured">
-    <div class="notice-card-top"><span class="notice-tag notice-tag-hot"><span class="notice-tag-icon" aria-hidden="true">✦</span><span>最新公告</span></span></div>
-    <h3>火眼平台服务公告</h3>
+    <div class="notice-card-top">
+      <span class="notice-tag notice-tag-hot"><span class="notice-tag-icon" aria-hidden="true">✦</span><span>最新公告</span></span>
+      <h3>火眼平台服务公告</h3>
+    </div>
     <p>欢迎使用火眼。平台重要服务信息、功能更新及运营安排，将通过通知中心及时发布，请留意本页面最新动态。</p>
     <div class="notice-card-foot"><span><i class="notice-dot"></i>平台公告</span><span>发布日期：2026.12.12</span></div>
   </article>
