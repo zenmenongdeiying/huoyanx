@@ -1878,6 +1878,34 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #marketPage .announcement[data-state="unpublished"] .announcement-sight{display:none!important;}
 #marketPage .announcement[data-state="unpublished"] .announcement-ornament{display:flex!important;}
 @media(max-width:380px){#marketPage .announcement{grid-template-columns:44px minmax(0,1fr) 44px!important;}#marketPage .announcement-sight{width:43px;height:43px;}#marketPage .announcement-sight svg{width:41px;height:41px;}}
+
+/* Shared account subpages: black enamel, beveled gold edges, compact mobile forms. */
+.account-sub[hidden],.account-sub [hidden]{display:none!important}
+.account-sub{padding:10px 12px 24px;color:#e8d6b0;min-width:0}
+.account-sub *{box-sizing:border-box}
+.account-sub .sub-head{display:flex;align-items:center;gap:12px;margin:0 0 14px;border-bottom:1px solid #74552d;padding:8px 0 12px}
+.account-sub h2{font-size:19px;margin:0;color:#f5e2b4;letter-spacing:2px}
+.account-sub h3{font-size:14px;color:#f2d69b;margin:0 0 12px}
+.account-sub p{font-size:13px;line-height:1.8;color:#c3b69f;margin:8px 0}
+.account-sub .sub-panel{background:linear-gradient(145deg,#24221e,#101012 60%);border:1px solid #876638;box-shadow:inset 0 1px #b18b4a55,0 3px 8px #0008;padding:14px;margin:0 0 12px}
+.account-sub button{cursor:pointer}
+.account-sub .sub-back,.account-sub .sub-action,.account-sub .sub-choice{border:1px solid #9b7742;background:linear-gradient(#373027,#151412);color:#f4dca6;box-shadow:inset 0 1px #d4ae6955,0 2px 4px #0008;padding:10px 12px;border-radius:3px}
+.account-sub .sub-action{width:100%;margin-top:10px;font-weight:bold}
+.account-sub .sub-primary{background:linear-gradient(#f0d69c,#b68a43 52%,#795322);color:#201408;border-color:#e6c17b}
+.account-sub .sub-danger{background:linear-gradient(#672d2c,#321719);color:#ffd9c9;border-color:#a65e4d}
+.account-sub .sub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.account-sub .sub-choice{text-align:left;min-width:0}
+.account-sub .sub-choice strong,.account-sub .sub-choice small{display:block}
+.account-sub .sub-choice small{margin-top:6px;color:#c8b48e;font-size:12px}
+.account-sub .sub-choice[aria-pressed=true]{border-color:#ffe0a0;box-shadow:inset 0 0 12px #c59b4233,0 0 6px #d7ae4655;background:linear-gradient(#49371f,#211a12)}
+.account-sub label{display:block;font-size:13px;margin:12px 0 5px;color:#d7c49e}
+.account-sub input,.account-sub select{width:100%;min-width:0;background:#090a0b;border:1px solid #705633;color:#f3e7ce;padding:11px;font-size:16px;border-radius:2px}
+.account-sub .sub-note{font-size:12px;color:#aa9c84}
+.account-sub .sub-warning{border-left:3px solid #ad6250;padding-left:10px;color:#e4b3a1}
+.account-sub .sub-status{min-height:20px;color:#e9c77e;font-size:13px}
+.account-sub .sub-brand{text-align:center;padding:18px 0;color:#f2d49a;font-size:30px;letter-spacing:5px;text-shadow:0 2px #62451d}
+.account-sub .sub-qr{display:block;width:160px;height:160px;margin:12px auto;background:#eee4cf;padding:10px;object-fit:contain}
+
 </style>
 </head>
 <body>
@@ -2052,6 +2080,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
   <button class="logout" id="logoutButton" type="button"><span>⇥</span>退出登录</button>
 </section>
+<section class="account-sub" id="sub-member" hidden aria-label="会员中心"><header class="sub-head"><button type="button" class="sub-back" data-sub-back>‹ 返回</button><h2>会员中心</h2></header><section class="sub-panel"><h3>会员服务</h3><div class="sub-brand">VIP</div><p>开通会员，查看会员专属研究内容。套餐价格待正式确认。</p><div class="sub-grid"><button type="button" class="sub-choice" data-plan="3天" aria-pressed="true"><strong>3天会员</strong><small>¥ 待定</small></button><button type="button" class="sub-choice" data-plan="1个月" aria-pressed="false"><strong>1个月会员</strong><small>¥ 待定</small></button><button type="button" class="sub-choice" data-plan="1季度" aria-pressed="false"><strong>1季度会员</strong><small>¥ 待定</small></button><button type="button" class="sub-choice" data-plan="半年" aria-pressed="false"><strong>半年会员</strong><small>¥ 待定</small></button><button type="button" class="sub-choice" data-plan="1年" aria-pressed="false"><strong>1年会员</strong><small>¥ 待定</small></button></div></section><section class="sub-panel"><h3>选择付款方式</h3><div class="sub-grid"><button type="button" class="sub-choice" data-pay="支付宝" aria-pressed="true">支付宝付款</button><button type="button" class="sub-choice" data-pay="银行卡" aria-pressed="false">银行卡付款</button></div><p id="sub-pay-info">支付宝收款信息尚未配置，请勿付款。</p><p>① 确认套餐及金额　② 付款并保存凭证　③ 联系客服获取充值密钥</p><button type="button" class="sub-action" data-sub-service>联系客服</button></section><section class="sub-panel"><h3>充值密钥</h3><form data-demo-form><label>请输入充值密钥<input type="text" autocomplete="off" placeholder="粘贴客服提供的密钥" required></label><button class="sub-action sub-primary" type="submit">提交密钥</button><p class="sub-status" role="status"></p></form></section></section><section class="account-sub" id="sub-security" hidden aria-label="账号安全"><header class="sub-head"><button type="button" class="sub-back" data-sub-back>‹ 返回</button><h2>账号安全</h2></header><section class="sub-panel"><h3>修改登录密码</h3><form data-demo-form><label>当前密码<input type="password" autocomplete="current-password" required></label><label>新密码<input type="password" autocomplete="new-password" minlength="8" required></label><label>确认新密码<input type="password" autocomplete="new-password" minlength="8" required></label><button class="sub-action sub-primary" type="submit">确认修改</button><p class="sub-status" role="status"></p></form></section><section class="sub-panel"><h3>设置 / 修改密保</h3><form data-demo-form><label>登录密码<input type="password" autocomplete="current-password" required></label><label>密保问题<select required><option value="">请选择</option><option>您童年好友的昵称是什么？</option><option>您最喜欢的书名是什么？</option><option>您第一次旅行的城市是什么？</option></select></label><label>密保答案<input type="password" autocomplete="off" required></label><button class="sub-action sub-primary" type="submit">保存密保</button><p class="sub-status" role="status"></p></form></section></section><section class="account-sub" id="sub-about" hidden aria-label="关于我们"><header class="sub-head"><button type="button" class="sub-back" data-sub-back>‹ 返回</button><h2>关于我们</h2></header><section class="sub-panel"><h3>火眼X · HUOYAN X</h3><div class="sub-brand">火眼 X</div><p>火眼X是一款以自主研发的AI量化筛选思路为基础的股票研究工具原型，致力于探索数据分析、市场特征识别与候选标的筛选方法。</p><h3>研究定位</h3><p>平台展示的股票代码、价格及分析内容仅供学习、研究与信息交流，不构成个性化投资建议、交易指令或收益承诺。模型输出存在局限，历史表现不代表未来结果。</p><h3>风险提示</h3><p>证券市场存在波动及本金损失风险。请独立判断，结合自身风险承受能力审慎决策。会员服务费用对应信息研究服务，不代表投资收益或交易结果。</p><p class="sub-note">当前版本为交互演示，相关数据及服务尚未正式接入。</p></section></section><section class="account-sub" id="sub-share" hidden aria-label="分享好友"><header class="sub-head"><button type="button" class="sub-back" data-sub-back>‹ 返回</button><h2>分享好友</h2></header><section class="sub-panel"><h3>邀请好友体验火眼X</h3><div class="sub-brand">火眼 X</div><p>复制体验链接，邀请好友访问火眼X。</p><label>分享链接<input id="sub-share-link" readonly value="https://zenmenongdeiying.github.io/huoyanx/"></label><button type="button" class="sub-action sub-primary" id="sub-copy">复制链接</button><div id="sub-qr-box" style="text-align:center;border:1px dashed #876638;margin-top:14px;padding:22px">二维码待生成</div><button type="button" class="sub-action" id="sub-save-qr">保存二维码</button><p class="sub-status" id="sub-share-status" role="status"></p><p class="sub-note">正式注册及邀请关系尚未接入。</p></section></section><section class="account-sub" id="sub-close" hidden aria-label="注销账户"><header class="sub-head"><button type="button" class="sub-back" data-sub-back>‹ 返回</button><h2>注销账户</h2></header><section class="sub-panel"><h3>注销前请确认</h3><p class="sub-warning">正式注销后，账户及会员权益将无法恢复。您可以重新注册，但原账户权益不会自动恢复。</p><p>请完成身份验证后提交注销申请。</p></section><section class="sub-panel"><h3>身份验证</h3><form data-demo-form><label>完整手机号<input type="tel" autocomplete="tel" pattern="[0-9+ ()-]{7,20}" required></label><label>登录密码<input type="password" autocomplete="current-password" required></label><label>密保答案<input type="password" autocomplete="off" required></label><label><input type="checkbox" required style="width:auto"> 我已了解注销后无法恢复</label><button class="sub-action sub-danger" type="submit">确认注销账户</button><p class="sub-status" role="status"></p></form></section></section>
 </main>
 <nav class="bottom-nav" aria-label="主导航">
   <button class="nav-item active" data-page="market" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3.5 24S11 10.5 24 10.5 44.5 24 44.5 24 37 37.5 24 37.5 3.5 24 3.5 24Z"/><circle cx="24" cy="24" r="8.5"/><circle cx="24" cy="24" r="3.2"/><path d="M24 5v3M24 40v3M5 24h3M40 24h3"/></svg></span><span>火眼</span></button>
@@ -2071,6 +2100,7 @@ let activeTab='market';
 let tabAnimation=null;
 function showPage(page,animate=true){
   if(!Object.hasOwn(tabPages,page))return;
+  document.querySelectorAll('.account-sub').forEach(section=>{section.hidden=true;});
   const changed=activeTab!==page;
   if(tabAnimation){tabAnimation.cancel();tabAnimation=null;}
   Object.entries(tabPages).forEach(([key,section])=>{section.style.display=key===page?'block':'none';});
@@ -2104,9 +2134,37 @@ document.querySelectorAll('.download-step[data-guide-title]').forEach(step=>{
 });
 document.getElementById('noticeGuideClose').addEventListener('click',()=>{noticeGuideBackdrop.hidden=true;});
 noticeGuideBackdrop.addEventListener('click',event=>{if(event.target===noticeGuideBackdrop)noticeGuideBackdrop.hidden=true;});
-document.querySelectorAll('.menu-row').forEach(button=>{
-  button.addEventListener('click',()=>alert(button.dataset.feature+'：该功能将在后续阶段开发。'));
+// Account prototype: no real payment, credential storage or account deletion.
+const accountRoutes={'会员中心':'member','账号安全':'security','关于我们':'about','分享好友':'share','注销账户':'close'};
+function openAccountSub(key){
+  showPage('mine',false);
+  minePage.style.display='none';
+  document.getElementById('sub-'+key).hidden=false;
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.menu-row').forEach(button=>button.addEventListener('click',()=>{
+  if(button.dataset.feature==='在线客服')showPage('service');
+  else if(accountRoutes[button.dataset.feature])openAccountSub(accountRoutes[button.dataset.feature]);
+}));
+document.querySelectorAll('[data-sub-back]').forEach(b=>b.addEventListener('click',()=>showPage('mine',false)));
+document.querySelectorAll('[data-sub-service]').forEach(b=>b.addEventListener('click',()=>showPage('service')));
+document.querySelectorAll('[data-plan],[data-pay]').forEach(b=>b.addEventListener('click',()=>{
+  const attr=b.hasAttribute('data-plan')?'data-plan':'data-pay';
+  document.querySelectorAll('['+attr+']').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  if(attr==='data-pay')document.getElementById('sub-pay-info').textContent=b.dataset.pay+'收款信息尚未配置，请勿付款。';
+}));
+document.querySelectorAll('[data-demo-form]').forEach(form=>form.addEventListener('submit',e=>{
+  e.preventDefault();
+  form.querySelector('.sub-status').textContent='当前为演示版本，未提交任何数据，请勿填写真实凭证。';
+  form.reset();
+}));
+document.getElementById('sub-copy').addEventListener('click',async()=>{
+  const input=document.getElementById('sub-share-link'),status=document.getElementById('sub-share-status');
+  try{await navigator.clipboard.writeText(input.value);status.textContent='链接已复制';}
+  catch(e){input.select();status.textContent='请长按链接手动复制';}
 });
+document.getElementById('sub-save-qr').addEventListener('click',()=>{document.getElementById('sub-share-status').textContent='二维码功能尚未接入，请先使用复制链接。';});
+
 document.getElementById('logoutButton').addEventListener('click',()=>alert('退出登录功能将在账号系统接入后启用。'));
 
 /* Chat prototype interactions: local-only until a customer-service API is connected. */
