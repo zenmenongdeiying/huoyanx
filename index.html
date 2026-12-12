@@ -1109,6 +1109,75 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   .bottom-nav .nav-glyph svg{width:17px !important;height:17px !important}
 }
 
+
+/* Refined eye emblem and tactile, fluid active/press feedback. */
+.bottom-nav .nav-item{
+  position:relative;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transition:color .32s cubic-bezier(.2,.8,.2,1),transform .32s cubic-bezier(.2,.8,.2,1),filter .32s ease !important;
+}
+.bottom-nav .nav-glyph{
+  position:relative;
+  overflow:visible;
+  border:1.2px solid #92713d !important;
+  transition:
+    transform .36s cubic-bezier(.2,.85,.25,1.25),
+    border-color .3s ease,
+    box-shadow .36s ease,
+    background .3s ease,
+    filter .3s ease !important;
+}
+.bottom-nav .nav-glyph:after{
+  content:"";
+  position:absolute;
+  inset:-4px;
+  border:1px solid #f4d99b;
+  border-radius:50%;
+  opacity:0;
+  transform:scale(.78);
+  pointer-events:none;
+}
+.bottom-nav .nav-glyph svg{
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),filter .3s ease,fill .3s ease,stroke .3s ease !important;
+}
+.bottom-nav .nav-item.active .nav-glyph{
+  border:2px solid #ffe2a0 !important;
+  box-shadow:
+    inset 0 2px 3px #fff9,
+    inset 0 -3px 5px #2a1908,
+    0 0 0 1px #f3d89a88,
+    0 0 9px #e8bf6b88,
+    0 3px 8px #000d !important;
+  transform:translateY(-2px) scale(1.035) !important;
+  filter:brightness(1.08);
+}
+.bottom-nav .nav-item.active .nav-glyph:after{
+  animation:navHalo .58s cubic-bezier(.16,.75,.25,1) both;
+}
+.bottom-nav .nav-item:active{
+  transform:scale(.94) !important;
+  filter:brightness(1.15);
+}
+.bottom-nav .nav-item:active .nav-glyph{
+  transform:translateY(0) scale(.91) !important;
+  box-shadow:inset 0 3px 6px #000a,0 0 0 2px #f4d99b66 !important;
+}
+.bottom-nav .nav-item:active .nav-glyph svg{
+  transform:scale(.9);
+}
+.bottom-nav .nav-item.active .nav-glyph svg{
+  transform:scale(1.04);
+}
+@keyframes navHalo{
+  0%{opacity:.8;transform:scale(.78)}
+  100%{opacity:0;transform:scale(1.34)}
+}
+@media(prefers-reduced-motion:reduce){
+  .bottom-nav .nav-item,.bottom-nav .nav-glyph,.bottom-nav .nav-glyph svg{transition:none!important}
+  .bottom-nav .nav-glyph:after{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1183,7 +1252,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
 </section>
 </main>
 <nav class="bottom-nav" aria-label="主导航">
-  <button class="nav-item active" data-page="market" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="m24 4 19 16-19 24L5 20Z"/><path d="m24 14 9 7-9 13-9-13Z"/><path d="m24 14 9 7-9 13Z"/></svg></span><span>火眼</span></button>
+  <button class="nav-item active" data-page="market" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3.5 24S11 10.5 24 10.5 44.5 24 44.5 24 37 37.5 24 37.5 3.5 24 3.5 24Z"/><circle cx="24" cy="24" r="8.5"/><circle cx="24" cy="24" r="3.2"/><path d="M24 5v3M24 40v3M5 24h3M40 24h3"/></svg></span><span>火眼</span></button>
   <button class="nav-item" data-page="service" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="M7 10h34v25H23l-10 7v-7H7Z"/><path d="M15 19h18M15 26h12"/></svg></span><span>消息</span></button>
   <button class="nav-item" data-page="notifications" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="M24 6a11 11 0 0 0-11 11v7c0 4-2 7-5 10h32c-3-3-5-6-5-10v-7A11 11 0 0 0 24 6Z"/><path d="M19 39a5 5 0 0 0 10 0"/></svg></span><span>通知</span></button>
   <button class="nav-item" data-page="mine" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="9"/><path d="M7 43v-5a17 17 0 0 1 34 0v5Z"/></svg></span><span>我的</span></button>
