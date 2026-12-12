@@ -2049,6 +2049,22 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  #otherPage .chat-head-actions{gap:4px!important}
  #otherPage .chat-head-actions .chat-icon-btn{width:29px!important;height:29px!important;flex-basis:29px!important}
 }
+
+/* Chat page fills the available viewport down to the fixed navigation divider. */
+#otherPage.chat-page{
+  height:calc(100dvh - 190px - env(safe-area-inset-bottom))!important;
+  min-height:0!important;
+  margin-bottom:-24px!important;
+  padding-bottom:0!important;
+}
+#otherPage .chat-compose-wrap{
+  padding-bottom:0!important;
+  margin-bottom:0!important;
+}
+#otherPage .chat-stream{
+  scroll-behavior:auto;
+  overscroll-behavior:contain;
+}
 </style>
 </head>
 <body>
@@ -2276,6 +2292,12 @@ function showPage(page,animate=true){
     if(selected)glyph=item.querySelector('.nav-glyph');
   });
   if(changed)window.scrollTo({top:0,behavior:'instant'});
+  if(page==='service'){
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const stream=document.getElementById('chatStream');
+      if(stream)stream.scrollTop=stream.scrollHeight;
+    }));
+  }
   if(!animate||!changed||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!glyph?.animate)return;
   tabAnimation=glyph.animate([
     {filter:'brightness(1) drop-shadow(0 0 0px rgba(231,184,88,0))'},
