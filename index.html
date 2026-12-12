@@ -1057,6 +1057,58 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
   font-size:14px !important;
 }
 
+
+/* Compact four-item sculpted circular black-gold bottom navigation. */
+.bottom-nav{
+  height:calc(56px + env(safe-area-inset-bottom)) !important;
+  padding:3px 8px calc(3px + env(safe-area-inset-bottom)) !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  align-items:center !important;
+  background:linear-gradient(180deg,#28231b 0%,#171615 44%,#090a0c 100%) !important;
+  border-top:1px solid #a9874c !important;
+  box-shadow:0 -4px 15px #000b,inset 0 1px 2px #fff2 !important;
+}
+.bottom-nav .nav-item{
+  min-width:0;
+  gap:1px !important;
+  justify-content:center !important;
+  font-size:10px !important;
+  line-height:1.15;
+  letter-spacing:.7px !important;
+}
+.bottom-nav .nav-glyph{
+  width:32px !important;
+  height:32px !important;
+  border-radius:50% !important;
+  border:1px solid #92713d !important;
+  background:radial-gradient(circle at 30% 22%,#75603b 0%,#40311d 38%,#211b13 72%,#111214 100%) !important;
+  box-shadow:inset 0 2px 3px #fff5,inset 0 -3px 5px #000d,0 2px 5px #000b,0 0 0 1px #080706 !important;
+}
+.bottom-nav .nav-glyph svg{
+  width:19px !important;
+  height:19px !important;
+  fill:#b18a4c !important;
+  stroke:#f3d99d !important;
+  stroke-width:1.8 !important;
+  filter:drop-shadow(0 1px 1px #000) !important;
+}
+.bottom-nav .nav-item.active{color:#f4d99b !important}
+.bottom-nav .nav-item.active .nav-glyph{
+  border-color:#f0d18b !important;
+  background:radial-gradient(circle at 30% 20%,#c39b55 0%,#765329 42%,#352311 78%,#17110b 100%) !important;
+  box-shadow:inset 0 2px 3px #fff9,inset 0 -3px 5px #2a1908,0 0 0 1px #f3d89a66,0 3px 7px #000c !important;
+  transform:translateY(-1px) !important;
+}
+.bottom-nav .nav-item.active .nav-glyph svg{
+  fill:#f0d18d !important;
+  stroke:#fff4d0 !important;
+}
+@media(max-width:380px){
+  .bottom-nav{height:calc(53px + env(safe-area-inset-bottom)) !important;padding-top:2px !important}
+  .bottom-nav .nav-glyph{width:29px !important;height:29px !important}
+  .bottom-nav .nav-glyph svg{width:17px !important;height:17px !important}
+}
+
 </style>
 </head>
 <body>
@@ -1131,8 +1183,9 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
 </section>
 </main>
 <nav class="bottom-nav" aria-label="主导航">
-  <button class="nav-item active" data-page="market" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="m24 4 19 16-19 24L5 20Z"/><path d="m24 14 9 7-9 13-9-13Z"/><path d="m24 14 9 7-9 13Z"/></svg></span><span>发现</span></button>
+  <button class="nav-item active" data-page="market" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="m24 4 19 16-19 24L5 20Z"/><path d="m24 14 9 7-9 13-9-13Z"/><path d="m24 14 9 7-9 13Z"/></svg></span><span>火眼</span></button>
   <button class="nav-item" data-page="service" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="M7 10h34v25H23l-10 7v-7H7Z"/><path d="M15 19h18M15 26h12"/></svg></span><span>消息</span></button>
+  <button class="nav-item" data-page="notifications" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="M24 6a11 11 0 0 0-11 11v7c0 4-2 7-5 10h32c-3-3-5-6-5-10v-7A11 11 0 0 0 24 6Z"/><path d="M19 39a5 5 0 0 0 10 0"/></svg></span><span>通知</span></button>
   <button class="nav-item" data-page="mine" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="9"/><path d="M7 43v-5a17 17 0 0 1 34 0v5Z"/></svg></span><span>我的</span></button>
 </nav>
 <script>
@@ -1142,8 +1195,10 @@ const minePage=document.getElementById('minePage');
 const otherTitle=document.getElementById('otherTitle');
 function showPage(page){
   marketPage.style.display=page==='market'?'block':'none';
-  otherPage.style.display=page==='service'?'block':'none';
+  otherPage.style.display=(page==='service'||page==='notifications')?'block':'none';
   minePage.style.display=page==='mine'?'block':'none';
+  if(page==='service') otherTitle.textContent='消息';
+  if(page==='notifications') otherTitle.textContent='通知';
   document.querySelectorAll('.nav-item').forEach(item=>item.classList.toggle('active',item.dataset.page===page));
   window.scrollTo({top:0,behavior:'smooth'});
 }
