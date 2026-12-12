@@ -1734,6 +1734,34 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:380px){#notificationPage.notice-page{padding-left:11px;padding-right:11px}.notice-top-title h1{font-size:23px}.notice-card{padding:12px}.notice-card h3{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.ticker-track,.ticker-label i{animation:none!important}}
 
+
+/* Notice page refinements requested for the bulletin and setup guide. */
+.notice-ticker{margin-bottom:10px!important}
+.ticker-label{width:22px;height:22px;justify-content:center}
+.ticker-label svg{display:block;width:17px;height:17px;fill:none;stroke:#f0d69e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ticker-label i{display:none!important}
+.notice-section-head{margin-top:0!important;margin-bottom:9px!important}
+.notice-card-top time{display:none!important}
+.notice-card-foot{justify-content:space-between!important}
+.notice-divider{height:1px;margin:17px 2px 17px;background:linear-gradient(90deg,transparent,#806338 12%,#c5a365 50%,#806338 88%,transparent);box-shadow:0 1px 3px #000}
+.download-heading h2{font-size:16px!important;letter-spacing:.2px!important}
+.download-step{
+  width:100%;box-sizing:border-box;align-items:center;text-align:left;
+  border:0;border-bottom:1px solid #3d3020;background:transparent;
+  color:inherit;cursor:pointer;font:inherit;
+}
+.download-step:last-child{border-bottom:0}
+.download-step>div{flex:1;min-width:0}
+.download-step>em{flex:none;color:#d4b16e;font-style:normal;font-size:21px;padding:0 3px}
+.download-step:active{background:linear-gradient(90deg,#8b693822,transparent);filter:brightness(1.12)}
+.notice-guide-backdrop[hidden]{display:none!important}
+.notice-guide-backdrop{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:22px;background:#000b;backdrop-filter:blur(3px)}
+.notice-guide-dialog{width:min(100%,340px);padding:17px;border:1px solid #b58c4c;border-radius:11px;background:linear-gradient(145deg,#332719,#1b1711 55%,#0d0d0c);box-shadow:inset 0 1px 2px #fff3,0 12px 36px #000e;color:#ead9b6}
+.notice-guide-dialog-head{display:flex;align-items:center;justify-content:space-between;color:#a88a56;font-size:8px;letter-spacing:1.5px}
+.notice-guide-dialog-head button{padding:5px 10px;border:1px solid #806338;border-radius:6px;background:linear-gradient(145deg,#45351f,#17120c);color:#f0d69e;font-size:11px}
+.notice-guide-dialog h3{margin:14px 0 10px;color:#f3dfb5;font-size:16px}
+.notice-guide-content{min-height:90px;padding:13px;border:1px solid #594326;border-radius:7px;background:#100e0b;color:#bba982;font-size:12px;line-height:1.7}
+
 </style>
 </head>
 <body>
@@ -1858,37 +1886,31 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <p>重要公告 · 服务动态 · 使用指南</p>
   </header>
   <div class="notice-ticker" aria-label="滚动通知">
-    <span class="ticker-label"><i></i>滚动通知</span>
+    <span class="ticker-label" aria-label="通知播报" title="通知播报"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3Z"/><path d="M7 14l2 6h3l-2-7M19 9a5 5 0 0 1 0 6M21 6a9 9 0 0 1 0 12"/></svg></span>
     <div class="ticker-window"><div class="ticker-track"><span>火眼平台公告与服务信息，请留意最新通知</span><b>✦</b><span>APP 下载指引已开放，查看下方图文步骤</span><b>✦</b><span>重要公告将优先展示，请以页面最新内容为准</span><b>✦</b><span>火眼平台公告与服务信息，请留意最新通知</span><b>✦</b></div></div>
   </div>
-  <div class="notice-section-head"><div><small>STAY INFORMED</small><h2>最新公告</h2></div><span class="notice-count">公告动态 <b>03</b></span></div>
+  <div class="notice-section-head"><div><small>STAY INFORMED</small><h2>最新公告</h2></div><span class="notice-count">公告动态 <b>01</b></span></div>
   <article class="notice-card notice-featured">
-    <div class="notice-card-top"><span class="notice-tag notice-tag-hot">最新公告</span><time>2026.12.12</time></div>
+    <div class="notice-card-top"><span class="notice-tag notice-tag-hot">最新公告</span></div>
     <h3>火眼平台服务公告</h3>
     <p>欢迎使用火眼。平台重要服务信息、功能更新及运营安排，将通过通知中心及时发布，请留意本页面最新动态。</p>
-    <div class="notice-card-foot"><span><i class="notice-dot"></i>平台公告</span><span>最新发布 <b>↗</b></span></div>
+    <div class="notice-card-foot"><span><i class="notice-dot"></i>平台公告</span><span>发布日期：2026.12.12</span></div>
   </article>
-  <article class="notice-card">
-    <div class="notice-card-top"><span class="notice-tag">服务通知</span><time>2026.12.10</time></div>
-    <h3>交易日服务时间提醒</h3>
-    <p>如遇交易日安排、信息发布时段或服务时间调整，火眼将提前通过本页面发布通知。请以当期正式公告为准。</p>
-    <div class="notice-card-foot"><span>服务安排</span><span>了解详情 <b>›</b></span></div>
-  </article>
-  <article class="notice-card">
-    <div class="notice-card-top"><span class="notice-tag notice-tag-muted">温馨提示</span><time>2026.12.08</time></div>
-    <h3>节假日及假期安排提示</h3>
-    <p>节假日期间的平台服务、市场休市及公告发布安排，请关注后续通知。具体日期以官方发布的安排为准。</p>
-    <div class="notice-card-foot"><span>假期安排</span><span>了解详情 <b>›</b></span></div>
-  </article>
+  <div class="notice-divider" aria-hidden="true"></div>
   <div class="notice-download" id="noticeDownload">
-    <div class="download-heading"><div><small>HUOYAN X MOBILE</small><h2>火眼 APP 下载指引</h2><p>跟随图文步骤，快速完成安装</p></div><div class="download-emblem"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M20 9h8M21 38h6M24 16v12m-5-5 5 5 5-5"/></svg></div></div>
+    <div class="download-heading"><div><small>HUOYAN X MOBILE</small><h2>火眼APP安装及消息提醒设置</h2><p>跟随图文步骤，完善消息提醒设置</p></div><div class="download-emblem"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M20 9h8M21 38h6M24 16v12m-5-5 5 5 5-5"/></svg></div></div>
     <div class="download-steps">
-      <div class="download-step"><span>01</span><div><b>获取官方安装入口</b><p>请通过火眼官方提供的下载地址或客服发送的安装指引获取 APP。</p></div></div>
-      <div class="download-step"><span>02</span><div><b>根据手机系统安装</b><p>按照页面提示完成下载与安装；如出现系统安全提示，请先核对下载来源。</p></div></div>
-      <div class="download-step"><span>03</span><div><b>打开 APP 并登录</b><p>安装完成后打开火眼，使用已注册账号登录，即可开始使用。</p></div></div>
+      <button type="button" class="download-step" data-guide-title="获取并安装 APP"><span>01</span><div><b>获取并安装 APP</b><p>点击查看官方安装入口及详细安装步骤</p></div><em>›</em></button>
+      <button type="button" class="download-step" data-guide-title="开启消息通知"><span>02</span><div><b>开启消息通知</b><p>点击查看手机系统通知权限设置指引</p></div><em>›</em></button>
+      <button type="button" class="download-step" data-guide-title="完成消息提醒设置"><span>03</span><div><b>完成消息提醒设置</b><p>点击查看 APP 内消息提醒设置方法</p></div><em>›</em></button>
     </div>
-    <div class="download-note"><span>!</span><p>请认准官方发布的下载入口，切勿安装来源不明的应用程序。</p></div>
-    <button type="button" class="download-action" id="noticeDownloadAction">查看下载方式 <span>↗</span></button>
+  </div>
+  <div class="notice-guide-backdrop" id="noticeGuideBackdrop" hidden>
+    <section class="notice-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="noticeGuideTitle">
+      <div class="notice-guide-dialog-head"><span>HUOYAN X · GUIDE</span><button type="button" id="noticeGuideClose">收起</button></div>
+      <h3 id="noticeGuideTitle">安装及消息提醒设置</h3>
+      <div class="notice-guide-content">详细图文指引内容待配置</div>
+    </section>
   </div>
   <div class="notice-bottom-note">火眼 · 狙击 <span>洞察行情先机，一击命中标的</span></div>
 </section>
@@ -1936,11 +1958,15 @@ document.querySelectorAll('.nav-item').forEach(button=>{
 });
 try{const savedPage=sessionStorage.getItem('huoyan-active-page');if(['market','service','notifications','mine'].includes(savedPage))showPage(savedPage)}catch(error){}
 document.getElementById('accountEntry').addEventListener('click',()=>showPage('mine'));
-document.getElementById('noticeDownloadAction').addEventListener('click',()=>{
-  const target=document.getElementById('chatMemberToggle');
-  if(target){showPage('service');showChatNotice('请联系客服获取火眼 APP 官方下载方式。');}
-  else{showChatNotice('官方 APP 下载入口待配置，请留意后续公告。');}
+const noticeGuideBackdrop=document.getElementById('noticeGuideBackdrop');
+document.querySelectorAll('.download-step[data-guide-title]').forEach(step=>{
+  step.addEventListener('click',()=>{
+    document.getElementById('noticeGuideTitle').textContent=step.dataset.guideTitle;
+    noticeGuideBackdrop.hidden=false;
+  });
 });
+document.getElementById('noticeGuideClose').addEventListener('click',()=>{noticeGuideBackdrop.hidden=true;});
+noticeGuideBackdrop.addEventListener('click',event=>{if(event.target===noticeGuideBackdrop)noticeGuideBackdrop.hidden=true;});
 document.querySelectorAll('.menu-row').forEach(button=>{
   button.addEventListener('click',()=>alert(button.dataset.feature+'：该功能将在后续阶段开发。'));
 });
