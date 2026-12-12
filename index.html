@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f5">
 <title>火眼X｜行情</title>
 <style>
@@ -1534,6 +1534,30 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
  .chat-emoji-panel button span{font-size:21px}
 }
 
+
+/* Fixed viewport behavior across mobile browsers. */
+html,body{width:100%;max-width:100%;overflow-x:hidden;touch-action:pan-x pan-y;overscroll-behavior-y:contain}
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.chat-compose textarea,.chat-searchbar input{font-size:16px!important;touch-action:pan-y}
+.chat-page,.chat-stream,.chat-compose-wrap,.chat-emoji-panel,.chat-quick-panel{touch-action:pan-y}
+.chat-quick-tools{gap:9px;padding-bottom:5px}
+.chat-tool-tip{display:none!important}
+#chatQuickToggle{display:flex;align-items:center;justify-content:center;gap:4px;width:auto!important;min-width:76px;padding:0 8px;border:1px solid #8b6b39;border-radius:8px;background:linear-gradient(145deg,#45351f,#17120c);color:#f0d69e;box-shadow:inset 0 1px #fff4,0 2px 4px #0008;font-size:11px!important}
+#chatQuickToggle svg{width:16px;height:16px}
+.chat-quick-panel{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:9px;margin:0 0 8px;border:1px solid #806338;border-radius:10px;background:linear-gradient(145deg,#302719,#15110c);box-shadow:inset 0 1px #fff2,0 5px 12px #0009}
+.chat-quick-panel[hidden]{display:none}
+.chat-quick-panel button{min-height:38px;padding:7px 9px;text-align:left;border:1px solid #624a28;border-radius:7px;background:linear-gradient(180deg,#292116,#17130e);color:#e7d4ad;font-size:12px!important;line-height:1.45}
+.chat-quick-panel button:active{border-color:#e0bd78;background:#49371e}
+.chat-confirm-backdrop[hidden]{display:none}
+.chat-confirm-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:#000b;backdrop-filter:blur(3px)}
+.chat-confirm-dialog{width:min(100%,320px);padding:22px 18px 16px;text-align:center;border:1px solid #b58c4c;border-radius:12px;background:linear-gradient(145deg,#332719 0%,#1b1711 48%,#0d0d0c 100%);box-shadow:inset 0 1px 2px #fff3,inset 0 -3px 7px #000c,0 12px 36px #000e;color:#ead9b6}
+.chat-confirm-mark{width:34px;height:34px;margin:0 auto 9px;border:1px solid #bd9859;border-radius:50%;display:grid;place-items:center;color:#f1d69b;font-weight:700;box-shadow:inset 0 1px #fff4,0 0 12px #bd985944}
+.chat-confirm-dialog h3{margin:0 0 8px;font-size:17px;color:#f3dfb5}
+.chat-confirm-dialog p{margin:0;color:#c1b18f;font-size:13px;line-height:1.6}
+.chat-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:19px}
+.chat-confirm-actions button{height:38px;border:1px solid #80643a;border-radius:7px;background:linear-gradient(180deg,#30271b,#19140d);color:#e5d2aa;font-size:14px!important}
+.chat-confirm-actions button:last-child{border-color:#d0ad68;background:linear-gradient(180deg,#94713b,#5b411e 55%,#342411);color:#fff0c9;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -1587,7 +1611,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
     </div>
     <div class="chat-head-actions">
       <button type="button" class="chat-icon-btn" id="chatSearchToggle" aria-label="查找聊天记录" title="查找聊天记录"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
-      <button type="button" class="chat-icon-btn chat-clear-btn" id="chatClear" aria-label="清理聊天记录" title="清理聊天记录">清</button>
+      <button type="button" class="chat-icon-btn chat-clear-btn" id="chatClear" aria-label="清理聊天记录" title="清理聊天记录"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg></button>
     </div>
   </header>
   <div class="chat-searchbar" id="chatSearchbar" hidden>
@@ -1613,12 +1637,27 @@ body{background:radial-gradient(ellipse at 50% -12%,#302517 0%,#111216 42%,#0708
     </article>
     <div class="chat-empty-hint" id="chatEmptyHint" hidden>没有找到匹配的聊天记录</div>
   </div>
+  <div class="chat-confirm-backdrop" id="chatConfirmBackdrop" hidden>
+  <section class="chat-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="chatConfirmTitle">
+    <div class="chat-confirm-mark">!</div><h3 id="chatConfirmTitle">清理聊天</h3>
+    <p>确定要清理当前聊天记录吗？此操作无法撤销。</p>
+    <div class="chat-confirm-actions"><button type="button" id="chatConfirmCancel">取消</button><button type="button" id="chatConfirmOK">确定</button></div>
+  </section>
+</div>
   <div class="chat-compose-wrap">
     <div class="chat-quick-tools">
       <button type="button" id="chatEmojiToggle" aria-label="表情" title="火眼表情">☺</button>
       <button type="button" id="chatFileTrigger" aria-label="发送文件" title="发送文件"><svg viewBox="0 0 24 24"><path d="M12 16V3m0 0L7 8m5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
-      <span class="chat-tool-tip">火眼专属表情 · 支持发送文件</span>
+      <button type="button" id="chatQuickToggle" aria-label="快捷消息" title="快捷消息"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>快捷消息</span></button>
       <input type="file" id="chatFileInput" hidden>
+    </div>
+    <div class="chat-quick-panel" id="chatQuickPanel" hidden>
+      <button type="button">您好，我想咨询一下会员服务。</button>
+      <button type="button">请问如何开通会员？</button>
+      <button type="button">我需要帮助处理账号问题。</button>
+      <button type="button">请帮我查询一下订单状态。</button>
+      <button type="button">我已经完成付款，请帮我确认。</button>
+      <button type="button">感谢您的帮助！</button>
     </div>
     <div class="chat-emoji-panel" id="chatEmojiPanel" hidden aria-label="火眼专属表情">
       <button type="button" title="火眼"><span>👁️</span></button><button type="button" title="精准狙击"><span>🎯</span></button><button type="button" title="火力全开"><span>🔥</span></button><button type="button" title="金牌品质"><span>💎</span></button><button type="button" title="鹰眼"><span>🦅</span></button><button type="button" title="闪电行动"><span>⚡</span></button>
@@ -1667,12 +1706,14 @@ function showPage(page){
   otherPage.style.display=page==='service'?'block':'none';
   minePage.style.display=page==='mine'?'block':'none';
   notificationPage.style.display=page==='notifications'?'block':'none';
+  try{sessionStorage.setItem('huoyan-active-page',page)}catch(error){}
   document.querySelectorAll('.nav-item').forEach(item=>item.classList.toggle('active',item.dataset.page===page));
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('.nav-item').forEach(button=>{
   button.addEventListener('click',()=>showPage(button.dataset.page));
 });
+try{const savedPage=sessionStorage.getItem('huoyan-active-page');if(['market','service','notifications','mine'].includes(savedPage))showPage(savedPage)}catch(error){}
 document.getElementById('accountEntry').addEventListener('click',()=>showPage('mine'));
 document.querySelectorAll('.menu-row').forEach(button=>{
   button.addEventListener('click',()=>alert(button.dataset.feature+'：该功能将在后续阶段开发。'));
@@ -1713,6 +1754,17 @@ chatInput.addEventListener('keydown',event=>{
 });
 chatInput.addEventListener('input',()=>{chatInput.style.height='auto';chatInput.style.height=Math.min(chatInput.scrollHeight,92)+'px';});
 document.getElementById('chatEmojiToggle').addEventListener('click',()=>{chatEmojiPanel.hidden=!chatEmojiPanel.hidden;});
+
+const chatQuickPanel=document.getElementById('chatQuickPanel');
+document.getElementById('chatQuickToggle').addEventListener('click',()=>{
+  chatQuickPanel.hidden=!chatQuickPanel.hidden;
+  chatEmojiPanel.hidden=true;
+});
+chatQuickPanel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+  addChatMessage(button.textContent.trim());
+  chatQuickPanel.hidden=true;
+}));
+
 chatEmojiPanel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
   const start=chatInput.selectionStart,end=chatInput.selectionEnd;
   chatInput.setRangeText(button.textContent,start,end,'end');chatInput.focus();chatEmojiPanel.hidden=true;
@@ -1743,54 +1795,55 @@ function filterChatMessages(){
   document.getElementById('chatEmptyHint').hidden=!query||matches>0;
 }
 document.getElementById('chatSearchInput').addEventListener('input',filterChatMessages);
-document.getElementById('chatClear').addEventListener('click',()=>{
-  if(!confirm('清理聊天？\n\n确认清理当前聊天记录，还是取消操作？'))return;
+let chatConfirmResolve=null;
+window.chatConfirmOpen=()=>new Promise(resolve=>{
+  const layer=document.getElementById('chatConfirmBackdrop');
+  layer.hidden=false;chatConfirmResolve=resolve;
+});
+function closeChatConfirm(result){
+  document.getElementById('chatConfirmBackdrop').hidden=true;
+  if(chatConfirmResolve){chatConfirmResolve(result);chatConfirmResolve=null;}
+}
+document.getElementById('chatConfirmCancel').addEventListener('click',()=>closeChatConfirm(false));
+document.getElementById('chatConfirmOK').addEventListener('click',()=>closeChatConfirm(true));
+document.getElementById('chatConfirmBackdrop').addEventListener('click',event=>{if(event.target.id==='chatConfirmBackdrop')closeChatConfirm(false);});
+document.getElementById('chatClear').addEventListener('click',async()=>{
+  if(!(await window.chatConfirmOpen()))return;
   chatStream.querySelectorAll('.chat-message,.chat-system-note,.chat-date').forEach(node=>node.remove());
   const note=document.createElement('div');note.className='chat-system-note';note.textContent='聊天记录已清空';
   chatStream.append(note);document.getElementById('chatEmptyHint').hidden=true;filterChatMessages();
 });
 
 
-/* Mobile pull-to-refresh: release after a deliberate downward pull to reload. */
+/* Mobile zoom guard: disable browser pinch gestures where supported. */
+document.addEventListener('gesturestart',event=>event.preventDefault(),{passive:false});
+document.addEventListener('gesturechange',event=>event.preventDefault(),{passive:false});
+document.addEventListener('touchmove',event=>{if(event.touches.length>1)event.preventDefault();},{passive:false});
+/* Restore the active tab after a pull-to-refresh reload. */
 const pullHint=document.createElement('div');
-pullHint.id='pullRefreshHint';
-pullHint.textContent='下拉刷新';
-document.body.appendChild(pullHint);
-let pullStartY=0;
-let pullDistance=0;
-let pulling=false;
+pullHint.id='pullRefreshHint';pullHint.textContent='下拉刷新';document.body.appendChild(pullHint);
+let pullStartY=0,pullDistance=0,pulling=false;
 const pullThreshold=76;
 document.addEventListener('touchstart',event=>{
   if(event.touches.length!==1||window.scrollY>0)return;
-  pullStartY=event.touches[0].clientY;
-  pullDistance=0;
-  pulling=true;
+  const stream=event.target.closest&&event.target.closest('.chat-stream');
+  if(stream&&stream.scrollTop>0)return;
+  pullStartY=event.touches[0].clientY;pullDistance=0;pulling=true;
 },{passive:true});
 document.addEventListener('touchmove',event=>{
   if(!pulling||event.touches.length!==1||window.scrollY>0)return;
   pullDistance=Math.max(0,event.touches[0].clientY-pullStartY);
-  if(pullDistance>8){
-    pullHint.classList.add('visible');
-    pullHint.classList.toggle('ready',pullDistance>=pullThreshold);
-    pullHint.textContent=pullDistance>=pullThreshold?'松开立即刷新':'下拉刷新';
-  }
+  if(pullDistance>8){pullHint.classList.add('visible');pullHint.classList.toggle('ready',pullDistance>=pullThreshold);pullHint.textContent=pullDistance>=pullThreshold?'松开立即刷新':'下拉刷新';}
 },{passive:true});
 document.addEventListener('touchend',()=>{
   if(!pulling)return;
   if(pullDistance>=pullThreshold){
-    pullHint.textContent='正在刷新…';
-    pullHint.classList.add('visible');
-    window.location.reload();
-  }else{
-    pullHint.classList.remove('visible','ready');
-  }
-  pulling=false;
-  pullDistance=0;
-},{passive:true});
-document.addEventListener('touchcancel',()=>{
+    try{const active=document.querySelector('.nav-item.active');if(active)sessionStorage.setItem('huoyan-active-page',active.dataset.page)}catch(error){}
+    pullHint.textContent='正在刷新…';pullHint.classList.add('visible');window.location.reload();
+  }else pullHint.classList.remove('visible','ready');
   pulling=false;pullDistance=0;
-  pullHint.classList.remove('visible','ready');
 },{passive:true});
+document.addEventListener('touchcancel',()=>{pulling=false;pullDistance=0;pullHint.classList.remove('visible','ready');},{passive:true});
 
 </script>
 </body>
