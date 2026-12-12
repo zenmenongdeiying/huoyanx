@@ -1928,8 +1928,36 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #minePage .profile-card-compact .vip-manage{flex:none;display:inline-flex;align-items:center;gap:4px;padding:7px 9px;border:1px solid #765326;border-radius:4px;background:linear-gradient(180deg,#3b2d18,#1c1710);color:#ffdf9e;font-size:10px;white-space:nowrap;box-shadow:inset 0 1px #fff4b755,0 2px 3px #0008}
 #minePage .profile-card-compact .vip-manage span{font-size:16px;line-height:10px}
 #minePage .profile-card-compact .plaque-star{flex:none}
-#minePage .menu-row[data-feature="我的推广（免费成会员）"]{background:linear-gradient(90deg,#332718,#1a1712 55%,#141517)!important}
-#minePage .menu-row[data-feature="我的推广（免费成会员）"] .menu-icon svg{stroke:#e7c27d;filter:drop-shadow(0 0 3px #b8863b66)}
+/* Featured referral entry: brighter typography with a restrained travelling gold sheen. */
+#minePage .menu-row[data-feature="我的推广（免费成会员）"]{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(100deg,#3a2b18 0%,#211a12 42%,#171512 72%,#302315 100%)!important;
+  border-top:1px solid #b58b4d66;
+}
+#minePage .menu-row[data-feature="我的推广（免费成会员）"]::after{
+  content:"";position:absolute;inset:-30% auto -30% -42%;width:34%;
+  background:linear-gradient(105deg,transparent 0%,#f8dfaa08 25%,#ffe7ad55 48%,#fff4d688 52%,#e9bd6c22 68%,transparent 100%);
+  transform:skewX(-18deg);pointer-events:none;z-index:1;
+  animation:referralGoldSweep 3.8s ease-in-out infinite;
+}
+#minePage .menu-row[data-feature="我的推广（免费成会员）"]>span{position:relative;z-index:2}
+#minePage .menu-row[data-feature="我的推广（免费成会员）"]>span:nth-child(2){
+  color:#f5d99e;font-weight:700;letter-spacing:.35px;
+  text-shadow:0 1px 0 #68451d,0 0 7px #d4a95655;
+}
+#minePage .menu-row[data-feature="我的推广（免费成会员）"] .menu-icon svg{
+  stroke:#f0cf8b;filter:drop-shadow(0 0 4px #d5a34b99);
+}
+#minePage .menu-row[data-feature="我的推广（免费成会员）"] .arrow{color:#e9c27c}
+@keyframes referralGoldSweep{
+  0%,12%{left:-42%;opacity:0}
+  20%{opacity:.9}
+  62%{opacity:.85}
+  82%,100%{left:115%;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #minePage .menu-row[data-feature="我的推广（免费成会员）"]::after{animation:none;display:none}
+}
 @media(max-width:360px){#minePage .profile-card-compact .vip-manage{padding:6px 7px;font-size:9px}}
 
 </style>
