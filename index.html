@@ -1979,6 +1979,21 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Chat overlays close on outside tap; center the contact hint and keep controls compact. */
 .chat-wechat-tip{text-align:center!important;font-size:11px!important;max-width:260px!important}
 .chat-wechat-tip strong{font-size:12px!important}
+.chat-header{align-items:center!important}
+.chat-person{display:flex!important;align-items:center!important;gap:11px!important;flex:none!important}
+.chat-brand-meta{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important}
+.chat-brand-meta strong{font-size:12px!important;line-height:1.1!important;white-space:nowrap}
+.chat-brand-meta .chat-avatar{width:37px!important;height:37px!important;display:grid!important;place-items:center!important}
+.chat-human-status{display:flex;align-items:center;justify-content:center;gap:6px;margin-left:0;color:#e4d0a6;font-size:12px;white-space:nowrap}
+.chat-human-status i{display:block;width:7px;height:7px;border-radius:50%;background:#48c779;box-shadow:0 0 6px #39db78,0 0 11px #2da85d88}
+.chat-header-right{justify-content:center!important;gap:8px!important}
+.chat-wechat-tip{flex:1;max-width:none!important;text-align:center!important;margin-left:0!important}
+.chat-quick-tools button,.chat-quick-tools button#chatEmojiToggle,.chat-quick-tools button#chatFileTrigger{position:relative;z-index:9;pointer-events:auto!important;cursor:pointer;touch-action:manipulation}
+.chat-quick-panel,.chat-emoji-panel{position:relative;z-index:8;pointer-events:auto}
+.chat-quick-panel button,.chat-emoji-panel button{pointer-events:auto!important;touch-action:manipulation}
+.chat-compose-wrap{z-index:30!important;pointer-events:auto!important}
+.chat-compose-wrap [hidden]{display:none!important}
+@media(max-width:420px){.chat-brand-meta strong{font-size:11px!important}.chat-human-status{gap:4px;font-size:11px}.chat-person{gap:7px!important}.chat-header-right{gap:5px!important}}
 .chat-person-meta span{font-size:12px!important;color:#cbb98f!important}
 #chatMemberToggle{min-width:112px!important;font-size:10px!important;padding:0 6px!important}
 .chat-quick-panel[hidden],.chat-emoji-panel[hidden]{display:none!important}
@@ -2043,8 +2058,8 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <section class="chat-page" id="otherPage" aria-label="客服聊天">
   <header class="chat-header">
     <div class="chat-person">
-      <div class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 26v-4a16 16 0 0 1 32 0v4"/><path d="M8 23H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h5V23H8ZM40 23h2a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5V23h3Z"/><path d="M37 36c-1 5-5 7-11 7h-3"/></svg></div>
-      <div class="chat-person-meta"><strong id="chatPersonTitle">火眼客服</strong><span>人工</span></div>
+      <div class="chat-person-meta chat-brand-meta"><strong id="chatPersonTitle">火眼客服</strong><div class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 26v-4a16 16 0 0 1 32 0v4"/><path d="M8 23H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h5V23H8ZM40 23h2a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5V23h3Z"/><path d="M37 36c-1 5-5 7-11 7h-3"/></svg></div></div>
+      <div class="chat-human-status"><span>人工</span><i aria-label="在线"></i></div>
     </div>
     <div class="chat-header-right">
       <div class="chat-wechat-tip">客服回复较慢？添加微信：<strong>XXXXXX</strong></div>
@@ -2294,6 +2309,7 @@ const chatStream=document.getElementById('chatStream');
 const chatInput=document.getElementById('chatInput');
 const chatForm=document.getElementById('chatForm');
 const chatEmojiPanel=document.getElementById('chatEmojiPanel');
+const chatQuickPanel=document.getElementById('chatQuickPanel');
 const chatSearchbar=document.getElementById('chatSearchbar');
 function scrollChatToBottom(){chatStream.scrollTop=chatStream.scrollHeight}
 const CHAT_DAILY_TEXT_LIMIT=30;
@@ -2349,17 +2365,17 @@ document.getElementById('chatEmojiToggle').addEventListener('click',()=>{
 });
 document.getElementById('chatEmojiClose').addEventListener('click',()=>{chatEmojiPanel.hidden=true;});
 document.addEventListener('pointerdown',event=>{
-  const emojiToggle=document.getElementById('chatEmojiToggle');
-  const quickToggle=document.getElementById('chatQuickToggle');
-  const inputArea=document.getElementById('chatInput');
-  const insideEmoji=chatEmojiPanel.contains(event.target)||emojiToggle.contains(event.target);
-  const insideQuick=chatQuickPanel.contains(event.target)||quickToggle.contains(event.target);
-  if(!insideEmoji)chatEmojiPanel.hidden=true;
-  if(!insideQuick)chatQuickPanel.hidden=true;
-  if(event.target===inputArea){chatEmojiPanel.hidden=true;chatQuickPanel.hidden=true;}
+  const target=event.target;
+  const inEmoji=chatEmojiPanel.contains(target)||target.closest?.('#chatEmojiToggle');
+  const inQuick=chatQuickPanel.contains(target)||target.closest?.('#chatQuickToggle');
+  const inComposer=target.closest?.('.chat-compose-wrap');
+  if(!inEmoji)chatEmojiPanel.hidden=true;
+  if(!inQuick)chatQuickPanel.hidden=true;
+  if(target.closest?.('#chatInput')){chatEmojiPanel.hidden=true;chatQuickPanel.hidden=true;}
+  /* Keep clicks inside the composer responsive; outside taps only dismiss panels. */
+  if(!inComposer){chatEmojiPanel.hidden=true;chatQuickPanel.hidden=true;}
 });
 
-const chatQuickPanel=document.getElementById('chatQuickPanel');
 document.getElementById('chatQuickToggle').addEventListener('click',()=>{
   chatQuickPanel.hidden=!chatQuickPanel.hidden;
   chatEmojiPanel.hidden=true;
