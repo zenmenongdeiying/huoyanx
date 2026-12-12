@@ -2090,6 +2090,38 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   font-size:.78em;
   font-weight:500;
 }
+
+/* Referral overview: four compact metrics with clear zero values. */
+#sub-share .ref-stats{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px 10px!important;
+  align-items:stretch!important;
+}
+#sub-share .ref-stats>div{
+  min-width:0;
+  display:grid;
+  grid-template-columns:auto auto;
+  justify-content:center;
+  align-content:center;
+  column-gap:5px;
+  padding:9px 4px;
+  border:1px solid #72562f66;
+  border-radius:7px;
+  background:linear-gradient(145deg,#ffffff08,#00000012);
+}
+#sub-share .ref-stats>div small{
+  grid-column:1/-1;
+  min-height:25px;
+  text-align:center;
+  line-height:1.45;
+  font-size:9px;
+}
+#sub-share .ref-stats>div strong{font-size:22px}
+#sub-share .ref-stats>div em{align-self:baseline}
+#sub-share .ref-stats>i{display:none!important}
+#sub-share .ref-filter{flex-wrap:wrap;gap:6px}
+#sub-share .ref-filter span{padding:6px 9px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2219,7 +2251,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <span class="ticker-label" aria-label="通知播报" title="通知播报"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3Z"/><path d="M7 14l2 6h3l-2-7M19 9a5 5 0 0 1 0 6M21 6a9 9 0 0 1 0 12"/></svg></span>
     <div class="ticker-window"><div class="ticker-track"><span>火眼平台公告与服务信息，请留意最新通知</span><b>✦</b><span>APP 下载指引已开放，查看下方图文步骤</span><b>✦</b><span>重要公告将优先展示，请以页面最新内容为准</span><b>✦</b><span>火眼平台公告与服务信息，请留意最新通知</span><b>✦</b></div></div>
   </div>
-  <div class="notice-section-head"><div><small>STAY INFORMED</small><h2>最新公告</h2></div><span class="notice-count">公告动态 <b>01</b></span></div>
+  <div class="notice-section-head"><div><small>STAY INFORMED</small><h2>最新公告</h2></div></div>
   <article class="notice-card notice-featured">
     <div class="notice-card-top"><span class="notice-tag notice-tag-hot">最新公告</span></div>
     <h3>火眼平台服务公告</h3>
@@ -2268,22 +2300,20 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <header class="sub-head"><button type="button" class="sub-back" data-sub-back>‹ 返回</button><h2>我的推广</h2></header>
 <div class="ref-hero">
 <div class="ref-kicker">INVITE · GROW · REWARD</div><h3>我的推广成果</h3><p>好友通过你的分享链接注册后，会自动计入推广名单。</p>
-<div class="ref-stats"><div><small>累计邀请好友</small><strong id="ref-total">—</strong><em>人</em></div><i></i><div><small>首次成为会员</small><strong id="ref-members">—</strong><em>位好友</em></div></div>
+<div class="ref-stats">
+  <div><small>累计邀请好友</small><strong id="ref-total">0</strong><em>人</em></div>
+  <div><small>成为会员好友</small><strong id="ref-members">0</strong><em>人</em></div>
+  <div><small>累计领取份额</small><strong id="ref-claims">0</strong><em>份</em></div>
+  <div><small>累计领取天数</small><strong id="ref-days">0</strong><em>天</em></div>
 </div>
-<section class="ref-reward">
-<div class="ref-reward-top"><span class="ref-medal">✦</span><div><small>FIRST MEMBERSHIP REWARD</small><h3>首次会员奖励</h3></div><badge class="ref-3d">3 DAYS VIP</badge></div>
-<div class="ref-reward-main"><strong>3<span>天</span></strong><div><b>免费会员体验礼遇</b><p>好友首次成功开通会员，你就获得一份3天会员奖励。</p></div></div>
-<div class="ref-reward-rule"><span>每位首次开通会员的好友，奖励一次</span><span class="ref-reward-state">等待资格校验</span></div>
-<button class="ref-claim" type="button" disabled>奖励领取功能待开放</button>
-<p>每位好友仅产生一份奖励。领取后，该好友状态显示「已领取」；好友后续到期或续费，不会产生额外奖励。</p>
-</section>
+</div>
 <section class="ref-friends">
-<div class="ref-friends-head"><div><h3>我的推广好友</h3><small>MY INVITED FRIENDS</small></div><span class="ref-count">共 <b id="ref-list-count">—</b> 人</span></div>
-<div class="ref-filter"><span class="active">全部好友</span><span>会员</span><span>非会员</span></div>
+<div class="ref-friends-head"><div><h3>我的推广好友</h3><small>MY INVITED FRIENDS</small></div><span class="ref-count">共 <b id="ref-list-count">0</b> 人</span></div>
+<div class="ref-filter"><span class="active">全部好友</span><span>会员</span><span>非会员</span><span>已领取</span><span>可领取</span></div>
 <div class="ref-empty"><div class="ref-empty-icon">♧</div><b>等待好友加入</b><p>分享你的专属邀请链接，好友注册后会显示在这里。</p></div>
 <div class="ref-field-guide"><div class="ref-field-head"><span>好友身份信息将显示</span><small>后台数据接入后启用</small></div><div class="ref-field-row"><span>好友账号</span><span>身份状态</span><span>奖励状态</span></div></div>
 </section>
-<p class="ref-disclaimer">每位好友首次成功开通会员后，对应产生一份3天奖励。好友后续会员到期、续费或再次购买，均不产生额外奖励。奖励资格及领取记录以平台后台核验结果为准。</p>
+
 </section><section class="account-sub" id="sub-close" hidden aria-label="注销账户"><header class="sub-head"><button type="button" class="sub-back" data-sub-back>‹ 返回</button><h2>注销账户</h2></header><div class="sub-emblem" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M24 3 44 12v18Q42 43 24 50 6 43 4 30V12Z"/><path d="M24 15v15m0 6v2" fill="none" stroke-width="3"/></svg></div><section class="sub-panel"><h3>注销前请确认</h3><p class="sub-warning">正式注销后，账户及会员权益将无法恢复。您可以重新注册，但原账户权益不会自动恢复。</p><p>请完成身份验证后提交注销申请。</p></section><section class="sub-panel"><h3>身份验证</h3><form data-demo-form><label>完整手机号<input type="tel" autocomplete="tel" pattern="[0-9+ ()-]{7,20}" required></label><label>登录密码<input type="password" autocomplete="current-password" required></label><label>密保答案<input type="password" autocomplete="off" required></label><label><input type="checkbox" required style="width:auto"> 我已了解注销后无法恢复</label><button class="sub-action sub-danger" type="submit">确认注销账户</button><p class="sub-status" role="status"></p></form></section></section>
 </main>
 <nav class="bottom-nav" aria-label="主导航">
