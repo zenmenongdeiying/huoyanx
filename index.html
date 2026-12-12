@@ -1571,19 +1571,49 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   display:block!important;width:18px!important;height:18px!important;flex:none!important;
   margin:0!important;transform:none!important
 }
-#chatHelpToggle{
-  display:inline-flex;align-items:center;justify-content:center;gap:4px;
-  height:29px;min-width:55px;padding:0 7px;border:1px solid #8b6b39;border-radius:8px;
-  background:linear-gradient(145deg,#45351f,#17120c);color:#f0d69e;
-  box-shadow:inset 0 1px #fff4,0 2px 4px #0008;font-size:11px!important
+
+
+/* Header: compact brand title and discreet WeChat contact hint. */
+.chat-person-meta strong{font-size:14px!important;letter-spacing:.35px}
+.chat-header-right{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0;flex:1}
+.chat-wechat-tip{max-width:230px;color:#a99670;font-size:10px;line-height:1.45;text-align:right}
+.chat-wechat-tip strong{display:inline-block;color:#e5c987;font-size:11px;letter-spacing:.3px}
+.chat-head-actions{flex:none}
+#chatMemberToggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;height:29px;min-width:86px;
+  padding:0 8px;border:1px solid #b99555;border-radius:8px;
+  background:linear-gradient(145deg,#5a4527 0%,#302314 58%,#17120c 100%);
+  color:#f4dfa9;box-shadow:inset 0 1px #fff5,0 2px 5px #0009;
+  font-size:11px!important;white-space:nowrap;cursor:pointer
 }
-#chatHelpToggle svg{width:16px;height:16px}
-.chat-help-panel{padding:10px 12px;margin:0 0 8px;border:1px solid #806338;border-radius:10px;background:linear-gradient(145deg,#302719,#15110c);box-shadow:inset 0 1px #fff2,0 5px 12px #0009;color:#ead9b6}
-.chat-help-panel[hidden]{display:none}
-.chat-help-panel>strong{display:block;margin:0 0 7px;color:#f0d69e;font-size:13px}
-.chat-help-panel details{padding:7px 0;border-top:1px solid #574225}
-.chat-help-panel summary{color:#e7d4ad;font-size:12px;cursor:pointer}
-.chat-help-panel p{margin:6px 0 1px;color:#bba982;font-size:11px;line-height:1.6}
+#chatMemberToggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chat-notice-toast{position:fixed;z-index:1200;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,10px);opacity:0;pointer-events:none;max-width:85vw;padding:9px 14px;border:1px solid #98743d;border-radius:8px;background:linear-gradient(145deg,#342817,#15110c);color:#f0d9a8;font-size:12px;box-shadow:0 5px 18px #000b;transition:opacity .2s,transform .2s}
+.chat-notice-toast.visible{opacity:1;transform:translate(-50%,0)}
+@media(max-width:420px){
+ .chat-header{padding-left:10px;padding-right:10px;gap:7px}
+ .chat-person{gap:7px}
+ .chat-wechat-tip{max-width:130px;font-size:9px}
+ .chat-wechat-tip strong{font-size:10px}
+ .chat-head-actions{gap:5px}
+ .chat-icon-btn{width:32px;height:32px}
+}
+@media(max-width:350px){.chat-wechat-tip{max-width:104px}.chat-person-meta strong{font-size:13px!important}}
+/* Lower the navigation medallions slightly and remove the pressed rectangular flash. */
+.bottom-nav{padding-top:8px!important;padding-bottom:2px!important}
+.bottom-nav .nav-glyph{transform:translateY(3px)!important}
+.bottom-nav .nav-item.active .nav-glyph{transform:translateY(1px) scale(1.035)!important}
+.bottom-nav .nav-item:active{
+  transform:none!important;filter:brightness(1.06)!important;background:transparent!important;
+  outline:none!important;box-shadow:none!important
+}
+.bottom-nav .nav-item:active .nav-glyph{
+  transform:translateY(3px) scale(.97)!important;
+  background:transparent!important;border-color:transparent!important;
+  box-shadow:none!important;filter:brightness(1.18)!important
+}
+.bottom-nav .nav-item:active .nav-glyph svg{transform:scale(.96)!important}
+.bottom-nav .nav-item:focus,.bottom-nav .nav-item:focus-visible{outline:none!important;box-shadow:none!important}
+.bottom-nav .nav-item{-webkit-tap-highlight-color:transparent!important}
 
 </style>
 </head>
@@ -1636,9 +1666,12 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 26v-4a16 16 0 0 1 32 0v4"/><path d="M8 23H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h5V23H8ZM40 23h2a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5V23h3Z"/><path d="M37 36c-1 5-5 7-11 7h-3"/></svg></div>
       <div class="chat-person-meta"><strong id="chatPersonTitle">火眼客服</strong><span><i></i> 在线为您服务</span></div>
     </div>
-    <div class="chat-head-actions">
-      <button type="button" class="chat-icon-btn" id="chatSearchToggle" aria-label="查找聊天记录" title="查找聊天记录"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
-      <button type="button" class="chat-icon-btn chat-clear-btn" id="chatClear" aria-label="清理聊天记录" title="清理聊天记录"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg></button>
+    <div class="chat-header-right">
+      <div class="chat-wechat-tip">客服回复较慢？添加微信：<strong>XXXXXX</strong></div>
+      <div class="chat-head-actions">
+        <button type="button" class="chat-icon-btn" id="chatSearchToggle" aria-label="查找聊天记录" title="查找聊天记录"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+        <button type="button" class="chat-icon-btn chat-clear-btn" id="chatClear" aria-label="清理聊天记录" title="清理聊天记录"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg></button>
+      </div>
     </div>
   </header>
   <div class="chat-searchbar" id="chatSearchbar" hidden>
@@ -1676,7 +1709,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <button type="button" id="chatEmojiToggle" aria-label="表情" title="火眼表情">☺</button>
       <button type="button" id="chatFileTrigger" aria-label="发送图片" title="发送图片"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><circle cx="9" cy="12" r="1.4"/><path d="m7 18 4-4 2.5 2.5 1.5-1.5 2 3"/></svg></button>
       <button type="button" id="chatQuickToggle" aria-label="快捷消息" title="快捷消息"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>快捷消息</span></button>
-      <button type="button" id="chatHelpToggle" aria-label="常见问题" title="常见问题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1-1.9 1.3-1.9 3"/><path d="M12 17.5v.1"/></svg><span>帮助</span></button>
+      <button type="button" id="chatMemberToggle" aria-label="成为会员" title="成为会员"><svg viewBox="0 0 24 24"><path d="m12 2 2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.7-5 2.7 1-5.6-4.1-4 5.6-.8L12 2Z"/><path d="M7 20h10"/></svg><span>成为会员</span></button>
       <input type="file" id="chatFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
     </div>
     <div class="chat-quick-panel" id="chatQuickPanel" hidden>
@@ -1686,13 +1719,6 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <button type="button">请帮我查询一下订单状态。</button>
       <button type="button">我已经完成付款，请帮我确认。</button>
       <button type="button">感谢您的帮助！</button>
-    </div>
-    <div class="chat-help-panel" id="chatHelpPanel" hidden>
-      <strong>常见问题</strong>
-      <details><summary>如何开通会员？</summary><p>进入「我的」页面，找到会员服务入口，按页面指引完成开通。</p></details>
-      <details><summary>登录或账号遇到问题怎么办？</summary><p>请通过客服消息说明注册方式和遇到的情况，请勿发送密码或验证码。</p></details>
-      <details><summary>付款后如何确认？</summary><p>请提供订单编号或支付凭证截图，客服核实后会协助处理。</p></details>
-      <details><summary>可以发送哪些图片？</summary><p>目前支持发送常见图片格式，请选择清晰、与咨询内容相关的图片。</p></details>
     </div>
     <div class="chat-emoji-panel" id="chatEmojiPanel" hidden aria-label="火眼专属表情">
       <button type="button" title="火眼"><span>👁️</span></button><button type="button" title="精准狙击"><span>🎯</span></button><button type="button" title="火力全开"><span>🔥</span></button><button type="button" title="金牌品质"><span>💎</span></button><button type="button" title="鹰眼"><span>🦅</span></button><button type="button" title="闪电行动"><span>⚡</span></button>
@@ -1819,11 +1845,18 @@ document.getElementById('chatQuickToggle').addEventListener('click',()=>{
 chatQuickPanel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
   if(addChatMessage(button.textContent.trim()))chatQuickPanel.hidden=true;
 }));
-const chatHelpPanel=document.getElementById('chatHelpPanel');
-document.getElementById('chatHelpToggle').addEventListener('click',()=>{
-  chatHelpPanel.hidden=!chatHelpPanel.hidden;
-  chatQuickPanel.hidden=true;chatEmojiPanel.hidden=true;
+const MEMBER_PAGE_URL='';
+document.getElementById('chatMemberToggle').addEventListener('click',()=>{
+  if(MEMBER_PAGE_URL){window.location.href=MEMBER_PAGE_URL;return;}
+  showChatNotice('会员页面入口已预留，等待配置目标地址。');
 });
+function showChatNotice(message){
+  let toast=document.getElementById('chatNoticeToast');
+  if(!toast){toast=document.createElement('div');toast.id='chatNoticeToast';toast.className='chat-notice-toast';document.body.appendChild(toast);}
+  toast.textContent=message;toast.classList.add('visible');
+  clearTimeout(window.chatNoticeTimer);
+  window.chatNoticeTimer=setTimeout(()=>toast.classList.remove('visible'),2200);
+}
 
 chatEmojiPanel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
   const start=chatInput.selectionStart,end=chatInput.selectionEnd;
