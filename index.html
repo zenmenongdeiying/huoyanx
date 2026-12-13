@@ -2345,6 +2345,28 @@ body.admin-open{overflow:hidden}
  .admin-device{font-size:13px}
  .admin-user-compact .admin-action{font-size:10px;padding:5px 6px}
 }
+
+/* Dynamic records follow the supplied two-line sketch: publish time/code, then prices/actions. */
+.admin-dynamic-list{padding:11px}
+.admin-dynamic-record{padding:9px 0 2px;border-top:1px solid #493b29}
+.admin-dynamic-line{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
+.admin-dynamic-line span{display:inline-flex;align-items:center;gap:2px;min-width:0}
+.admin-dynamic-line small{color:#bba77f;font-size:11px}
+.admin-dynamic-line b{color:#e8d4ae;font-size:11px;font-weight:500}
+.admin-dynamic-line-one{justify-content:space-between;margin-bottom:5px}
+.admin-dynamic-line-one span{overflow:hidden}
+.admin-dynamic-line-one span:last-child{margin-left:auto}
+.admin-dynamic-line-one b{overflow:hidden;text-overflow:ellipsis}
+.admin-dynamic-line-two{gap:5px}
+.admin-dynamic-line-two i{font-style:normal;color:#806b48;font-size:10px}
+.admin-dynamic-line-two .admin-action{flex:0 0 auto;padding:4px 7px;font-size:10px;line-height:1.2}
+.admin-dynamic-line-two .dynamic-edit{margin-left:auto;color:#e8cc91;border-color:#8b6c3c;background:linear-gradient(145deg,#49371e,#1b160f)}
+.admin-dynamic-line-two .dynamic-delete{color:#f08d82;border-color:#854039;background:linear-gradient(145deg,#54211e,#1d1110)}
+@media(max-width:430px){
+ .admin-dynamic-line{gap:3px}
+ .admin-dynamic-line small,.admin-dynamic-line b{font-size:9px}
+ .admin-dynamic-line-two .admin-action{padding:4px 5px;font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -2570,7 +2592,7 @@ body.admin-open{overflow:hidden}
 <div class="admin-stat-grid"><div class="admin-stat"><span>总发布次数</span><b>—</b></div><div class="admin-stat"><span>上涨次数</span><b>—</b></div><div class="admin-stat"><span>下跌次数</span><b>—</b></div><div class="admin-stat"><span>总胜率</span><b>—</b></div></div>
 <div class="admin-toolbar"><button class="admin-btn primary" id="adminPublishNow">立即发布</button><button class="admin-btn" id="adminSchedulePublish">定时发布</button></div>
 <div class="admin-panel"><h3>搜索历史动态</h3><div class="admin-search-row"><input class="admin-input" placeholder="搜索日期或代码"><button class="admin-btn">搜索</button></div></div>
-<div class="admin-panel admin-dynamic-list"><h3>动态发布列表 <small style="color:#99886a;font-size:10px;font-weight:400">示例布局 · 非真实数据</small></h3><article class="admin-dynamic-record"><div class="admin-dynamic-fields"><span><small>日期</small><b>2026-12-13</b></span><span><small>代码</small><b>示例代码</b></span><span><small>当时价格</small><b>示例</b></span><span><small>次日冲高价</small><b>待统计</b></span><span><small>涨跌幅</small><b>—</b></span></div><div class="admin-dynamic-actions"><button class="admin-action dynamic-edit" type="button">✎ 编辑</button><button class="admin-action dynamic-delete danger" type="button">⌫ 删除</button></div></article></div>
+<div class="admin-panel admin-dynamic-list"><h3>动态发布列表 <small style="color:#99886a;font-size:10px;font-weight:400">示例布局 · 非真实数据</small></h3><article class="admin-dynamic-record"><div class="admin-dynamic-line dynamic-line-one"><span><small>发布时间：</small><b>2026-12-12 12:56</b></span><span><small>代码：</small><b>你好啊啊000001</b></span></div><div class="admin-dynamic-line dynamic-line-two"><span><small>当时价格：</small><b>100.56元</b></span><i>丨</i><span><small>冲高价：</small><b>124.85元</b></span><i>丨</i><span><small>涨跌幅：</small><b>待统计</b></span><button class="admin-action dynamic-edit" type="button">编辑</button><button class="admin-action dynamic-delete danger" type="button">删除</button></div></article></div>
 </section>
 <section class="admin-page" id="adminSettingsPage" hidden><h2 class="admin-page-title">系统设置</h2><p class="admin-page-desc">控制注册开放、系统维护及全局展示规则</p>
 <div class="admin-panel"><h3>基础开关</h3><label class="admin-toggle-row">系统维护 <input class="admin-toggle" type="checkbox"></label><label class="admin-toggle-row">开放注册 <input class="admin-toggle" type="checkbox" checked></label><label class="admin-toggle-row">开启推荐码 <input class="admin-toggle" type="checkbox" checked></label></div>
