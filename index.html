@@ -2235,10 +2235,13 @@ body.admin-open{overflow:hidden}
 .admin-user-stats .admin-stat span{font-size:9px;white-space:nowrap}
 .admin-user-stats .admin-stat b{font-size:15px;margin-top:3px}
 .admin-user-tools{padding:10px;margin:8px 0}
-.admin-user-tools .admin-search-row{display:flex;gap:7px}
-.admin-user-tools .admin-input{padding:9px 10px}
-.admin-sort-row{display:flex;gap:6px;overflow-x:auto;padding:9px 1px 2px;scrollbar-width:thin}
-.admin-sort-btn{flex:0 0 auto;padding:6px 9px;border:1px solid #57462f;border-radius:7px;background:linear-gradient(145deg,#282116,#141312);color:#bda77e;font-size:10px;white-space:nowrap}
+.admin-user-tools .admin-search-row{display:flex;align-items:stretch;gap:7px;max-width:520px}
+.admin-user-tools .admin-input{flex:1 1 auto;width:0;min-width:0;height:36px;padding:8px 10px}
+.admin-user-tools #adminUserSearchBtn{flex:0 0 76px;height:36px;padding:0 10px}
+.admin-sort-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:9px;padding:0}
+.admin-sort-btn{width:100%;min-width:0;min-height:30px;padding:5px 2px;border:1px solid #57462f;border-radius:6px;background:linear-gradient(145deg,#282116,#141312);color:#bda77e;font-size:9px;line-height:1.2;white-space:nowrap}
+.admin-sort-btn.active{border-color:#d2ad68;background:linear-gradient(145deg,#5a4322,#2a2115);color:#ffe0a0;box-shadow:0 0 10px #c89c4c25}
+@media(max-width:380px){.admin-sort-row{gap:5px}.admin-sort-btn{font-size:8px;padding:5px 1px}}
 .admin-sort-btn.active{border-color:#d2ad68;background:linear-gradient(145deg,#5a4322,#2a2115);color:#ffe0a0;box-shadow:0 0 10px #c89c4c25}
 .admin-user-list{padding:11px;margin:8px 0}
 .admin-user-list h3{margin-bottom:5px}
@@ -2582,7 +2585,7 @@ body.admin-open{overflow:hidden}
 <div class="admin-content"><div class="admin-section-top"><span>ADMIN / <b id="adminSectionName">用户管理</b></span></div>
 <section class="admin-page" id="adminUsersPage"><h2 class="admin-page-title">用户管理</h2><p class="admin-page-desc">用户账户、会员身份及访问状态管理</p>
 <div class="admin-stat-grid admin-user-stats"><div class="admin-stat"><span>总用户量</span><b>—</b></div><div class="admin-stat"><span>今日新增</span><b>—</b></div><div class="admin-stat"><span>比较昨日</span><b>—</b></div><div class="admin-stat"><span>僵尸用户</span><b>—</b></div><div class="admin-stat"><span>今日活跃</span><b>—</b></div><div class="admin-stat"><span>会员用户</span><b>—</b></div><div class="admin-stat"><span>普通用户</span><b>—</b></div><div class="admin-stat"><span>当前在线</span><b>—</b></div></div>
-<div class="admin-panel admin-user-tools"><div class="admin-search-row"><input class="admin-input" id="adminUserSearch" placeholder="搜索完整手机号或推荐码"><button class="admin-btn" id="adminUserSearchBtn">搜索</button></div><div class="admin-sort-row" aria-label="用户排序"><button class="admin-sort-btn active" data-sort="online">🟢 在线优先</button><button class="admin-sort-btn" data-sort="ios"> iOS</button><button class="admin-sort-btn" data-sort="android">▣ 安卓</button><button class="admin-sort-btn" data-sort="registered">◷ 注册时间</button><button class="admin-sort-btn" data-sort="active">🔥 活跃</button><button class="admin-sort-btn" data-sort="memberExpiry">⌛ 会员到期</button><button class="admin-sort-btn" data-sort="memberTotal">♛ 会员累计</button><button class="admin-sort-btn" data-sort="frozen">❄ 冻结账号</button><button class="admin-sort-btn" data-sort="deleted">⊘ 注销账号</button></div></div>
+<div class="admin-panel admin-user-tools"><div class="admin-search-row"><input class="admin-input" id="adminUserSearch" placeholder="搜索账号"><button class="admin-btn" id="adminUserSearchBtn">搜索</button></div><div class="admin-sort-row" aria-label="用户排序"><button class="admin-sort-btn active" data-sort="online">🟢 在线优先</button><button class="admin-sort-btn" data-sort="ios"> iOS</button><button class="admin-sort-btn" data-sort="android">▣ 安卓</button><button class="admin-sort-btn" data-sort="registered">◷ 注册时间</button><button class="admin-sort-btn" data-sort="active">🔥 活跃</button><button class="admin-sort-btn" data-sort="memberExpiry">⌛ 会员到期</button><button class="admin-sort-btn" data-sort="memberTotal">♛ 会员累计</button><button class="admin-sort-btn" data-sort="frozen">❄ 冻结账号</button><button class="admin-sort-btn" data-sort="deleted">⊘ 注销账号</button></div></div>
 <div class="admin-panel admin-user-list"><h3>用户列表 <small style="color:#99886a;font-size:10px;font-weight:400">示例布局 · 非真实用户</small></h3>
 <article class="admin-user admin-user-compact" data-demo-user data-phone="13812342468" data-code="A123" data-online="1" data-device="ios" data-registered="20261210" data-active="25" data-member-expiry="100" data-member-total="180" data-frozen="0" data-deleted="0"><div class="admin-user-line"><span class="admin-user-badge member" title="会员用户">A123</span><span class="admin-online-dot online" title="在线"></span><span class="admin-account" style="color:#FFD700!important;-webkit-text-fill-color:#FFD700!important;text-shadow:0 0 5px #E9B94B55">13812342468</span><span class="admin-device apple" aria-label="Apple"></span><span class="admin-user-detail">🔥25天</span><span class="admin-user-detail">注册2026-12-10</span><span class="admin-member-state member-state">还剩100天</span></div><div class="admin-actions"><button class="admin-action action-message">✉ 发送消息</button><button class="admin-action action-member">♛ 会员管理</button><button class="admin-action action-edit">✎ 编辑用户</button><button class="admin-action action-freeze">❄ 冻结账号</button><button class="admin-action action-delete">⌫ 删除账号</button></div></article>
 <article class="admin-user admin-user-compact" data-demo-user data-phone="13976541357" data-code="Q456" data-online="0" data-device="android" data-registered="20261128" data-active="8" data-member-expiry="-12" data-member-total="0" data-frozen="0" data-deleted="0"><div class="admin-user-line"><span class="admin-user-badge normal" title="普通用户">Q456</span><span class="admin-online-dot offline" title="离线"></span><span class="admin-account" style="color:#FFD700!important;-webkit-text-fill-color:#FFD700!important;text-shadow:0 0 5px #E9B94B55">13976541357</span><span class="admin-device android" aria-label="Android">A</span><span class="admin-user-detail">🔥8天</span><span class="admin-user-detail">注册2026-11-28</span><span class="admin-member-state expired">过期12天</span></div><div class="admin-actions"><button class="admin-action action-message">✉ 发送消息</button><button class="admin-action action-member">♛ 会员管理</button><button class="admin-action action-edit">✎ 编辑用户</button><button class="admin-action action-freeze">❄ 冻结账号</button><button class="admin-action action-delete">⌫ 删除账号</button></div></article>
@@ -2787,11 +2790,17 @@ document.querySelectorAll('.admin-sort-btn').forEach(button=>button.addEventList
  rows.sort((a,b)=>(getters[key](b)-getters[key](a))||(Number(b.dataset.online)-Number(a.dataset.online)));
  rows.forEach(row=>wrap.appendChild(row));
 }));
-document.getElementById('adminUserSearchBtn').addEventListener('click',()=>{
- const q=document.getElementById('adminUserSearch').value.trim().toLowerCase();
- document.querySelectorAll('[data-demo-user]').forEach(card=>card.hidden=!!q&&!(card.dataset.phone+' '+card.dataset.code).toLowerCase().includes(q));
-});
-document.getElementById('adminUserSearch').addEventListener('keydown',event=>{if(event.key==='Enter')document.getElementById('adminUserSearchBtn').click()});
+const adminUserSearch=document.getElementById('adminUserSearch');
+function filterAdminUsers(){
+ const q=adminUserSearch.value.trim().toLowerCase();
+ document.querySelectorAll('[data-demo-user]').forEach(card=>{
+  const searchable=`${card.dataset.phone||''} ${card.dataset.code||''}`.toLowerCase();
+  card.hidden=!!q&&!searchable.includes(q);
+ });
+}
+document.getElementById('adminUserSearchBtn').addEventListener('click',filterAdminUsers);
+adminUserSearch.addEventListener('input',filterAdminUsers);
+adminUserSearch.addEventListener('keydown',event=>{if(event.key==='Enter')filterAdminUsers()});
 
 
 registerForm.addEventListener('submit',async event=>{
