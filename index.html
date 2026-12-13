@@ -2242,6 +2242,45 @@ body.admin-open{overflow:hidden}
 .admin-home{padding:0 0 6px;margin-top:0}
 .admin-menu-grid{margin-top:0}
 .admin-menu-arrow{display:none!important}
+
+/* Compact admin overview and user list */
+.admin-user-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.admin-user-stats .admin-stat{padding:7px 8px;border-radius:8px;min-height:48px}
+.admin-user-stats .admin-stat span{font-size:9px;white-space:nowrap}
+.admin-user-stats .admin-stat b{font-size:15px;margin-top:3px}
+.admin-user-tools{padding:10px;margin:8px 0}
+.admin-user-tools .admin-search-row{display:flex;gap:7px}
+.admin-user-tools .admin-input{padding:9px 10px}
+.admin-sort-row{display:flex;gap:6px;overflow-x:auto;padding:9px 1px 2px;scrollbar-width:thin}
+.admin-sort-btn{flex:0 0 auto;padding:6px 9px;border:1px solid #57462f;border-radius:7px;background:linear-gradient(145deg,#282116,#141312);color:#bda77e;font-size:10px;white-space:nowrap}
+.admin-sort-btn.active{border-color:#d2ad68;background:linear-gradient(145deg,#5a4322,#2a2115);color:#ffe0a0;box-shadow:0 0 10px #c89c4c25}
+.admin-user-list{padding:11px;margin:8px 0}
+.admin-user-list h3{margin-bottom:5px}
+.admin-user-compact{padding:10px 0}
+.admin-user-line{display:flex;align-items:center;gap:7px;min-width:0}
+.admin-user-badge{flex:0 0 66px;min-width:66px;height:35px;display:flex;align-items:center;justify-content:center;border-radius:5px;border:1px solid #ffffff28;font-size:10px;font-weight:700;letter-spacing:.3px;color:#fff;box-shadow:inset 0 1px #ffffff35,0 3px 8px #0008}
+.admin-user-badge.member{background:linear-gradient(145deg,#c94a40,#7c211f);border-color:#e77768}
+.admin-user-badge.normal{background:linear-gradient(145deg,#85888d,#484b50);border-color:#a9aaac;color:#f5f5f5}
+.admin-online-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;box-shadow:0 0 7px currentColor}
+.admin-online-dot.online{background:#47d47b;color:#47d47b}.admin-online-dot.offline{background:#777;color:#777}
+.admin-user-compact .admin-user-main{flex:1;min-width:0}
+.admin-user-compact .admin-user-main b{font-size:12px;letter-spacing:.2px;white-space:nowrap}
+.admin-user-compact .admin-user-main small{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.admin-inline-sep{color:#6d5a3d}
+.admin-member-state{flex:0 0 auto;max-width:94px;text-align:right;font-size:9px;line-height:1.35}
+.admin-member-state.member{color:#e5b56c}.admin-member-state.expired{color:#e58a78}.admin-member-state.none{color:#9d9b91}
+.admin-user-compact .admin-actions{margin-top:8px;gap:5px}
+.admin-user-compact .admin-action{padding:6px 7px;font-size:9px;border-radius:6px}
+.admin-action.action-message{color:#80d99a;border-color:#386d4a;background:linear-gradient(145deg,#193d2a,#111c16)}
+.admin-action.action-member{color:#ef9a91;border-color:#82453d;background:linear-gradient(145deg,#4a211e,#1c1110)}
+.admin-action.action-edit{color:#ddd;border-color:#555;background:linear-gradient(145deg,#303030,#151515)}
+.admin-action.action-freeze{color:#e8c46f;border-color:#80652f;background:linear-gradient(145deg,#493717,#21190d)}
+.admin-action.action-delete{color:#f08d82;border-color:#854039;background:linear-gradient(145deg,#54211e,#1d1110)}
+.admin-stat-grid:not(.admin-user-stats){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.admin-stat-grid:not(.admin-user-stats) .admin-stat{padding:8px 9px;min-height:48px}
+.admin-stat-grid:not(.admin-user-stats) .admin-stat span{font-size:9px;white-space:nowrap}
+.admin-stat-grid:not(.admin-user-stats) .admin-stat b{font-size:15px;margin-top:3px}
+@media(max-width:420px){.admin-user-stats .admin-stat{padding:6px 5px}.admin-user-stats .admin-stat span{font-size:8px}.admin-user-compact .admin-user-main b{font-size:11px}.admin-user-badge{flex-basis:58px;min-width:58px;height:32px}.admin-member-state{max-width:79px;font-size:8px}.admin-user-compact .admin-action{font-size:8px;padding:6px 5px}.admin-stat-grid:not(.admin-user-stats) .admin-stat{padding:6px 5px}.admin-stat-grid:not(.admin-user-stats) .admin-stat span{font-size:8px}}
 </style>
 </head>
 <body>
@@ -2456,9 +2495,12 @@ body.admin-open{overflow:hidden}
 <nav class="admin-nav" aria-label="后台菜单"><button class="admin-nav-btn" id="adminPageBack">← 返回功能列表</button><button class="admin-nav-btn" data-admin-page="users">用户管理</button><button class="admin-nav-btn" data-admin-page="stats">数据统计</button><button class="admin-nav-btn" data-admin-page="settings">系统设置</button></nav>
 <div class="admin-content"><div class="admin-section-top"><span>ADMIN / <b id="adminSectionName">用户管理</b></span></div>
 <section class="admin-page" id="adminUsersPage"><h2 class="admin-page-title">用户管理</h2><p class="admin-page-desc">用户账户、会员身份及访问状态管理</p>
-<div class="admin-stat-grid"><div class="admin-stat"><span>总用户量</span><b>—</b></div><div class="admin-stat"><span>今日新增</span><b>—</b></div><div class="admin-stat"><span>比较昨日</span><b>—</b></div><div class="admin-stat"><span>僵尸用户</span><b>—</b></div><div class="admin-stat"><span>今日活跃</span><b>—</b></div><div class="admin-stat"><span>会员用户</span><b>—</b></div><div class="admin-stat"><span>普通用户</span><b>—</b></div><div class="admin-stat"><span>当前在线</span><b>—</b></div></div>
-<div class="admin-panel"><h3>用户搜索与排序</h3><div class="admin-search-row"><input class="admin-input" id="adminUserSearch" placeholder="输入手机号或推荐码搜索"><select class="admin-select" id="adminUserSort"><option value="">排序方式</option><option>在线优先</option><option>IOS优先</option><option>安卓优先</option><option>注册时间</option><option>活跃天数</option><option>会员到期</option><option>会员累计天数</option><option>冻结账号</option><option>注销账号</option></select><button class="admin-btn" id="adminUserSearchBtn">搜索</button></div></div>
-<div class="admin-panel"><h3>用户列表 <small style="color:#99886a;font-size:10px;font-weight:400">示例布局 · 非真实用户</small></h3><article class="admin-user" data-demo-user><div class="admin-user-head"><span class="admin-star member">★</span><div class="admin-user-main"><b>138****2468</b><small>推荐码：HYX2026 · iOS</small></div><span class="admin-user-meta">会员还剩100天</span></div><div class="admin-user-meta"><span>活跃25天</span><span>上线次数：—</span><span>状态：会员</span><span>注册时间：示例</span></div><div class="admin-actions"><button class="admin-action">发送消息</button><button class="admin-action">会员管理</button><button class="admin-action">编辑用户</button><button class="admin-action danger">冻结账号</button><button class="admin-action danger">删除用户</button></div></article><article class="admin-user" data-demo-user><div class="admin-user-head"><span class="admin-star normal">★</span><div class="admin-user-main"><b>139****1357</b><small>推荐码：HYX2027 · Android</small></div><span class="admin-user-meta">普通用户</span></div><div class="admin-user-meta"><span>活跃8天</span><span>上线次数：—</span><span>状态：普通用户</span><span>注册时间：示例</span></div><div class="admin-actions"><button class="admin-action">发送消息</button><button class="admin-action">会员管理</button><button class="admin-action">编辑用户</button><button class="admin-action danger">冻结账号</button><button class="admin-action danger">删除用户</button></div></article></div>
+<div class="admin-stat-grid admin-user-stats"><div class="admin-stat"><span>总用户量</span><b>—</b></div><div class="admin-stat"><span>今日新增</span><b>—</b></div><div class="admin-stat"><span>比较昨日</span><b>—</b></div><div class="admin-stat"><span>僵尸用户</span><b>—</b></div><div class="admin-stat"><span>今日活跃</span><b>—</b></div><div class="admin-stat"><span>会员用户</span><b>—</b></div><div class="admin-stat"><span>普通用户</span><b>—</b></div><div class="admin-stat"><span>当前在线</span><b>—</b></div></div>
+<div class="admin-panel admin-user-tools"><div class="admin-search-row"><input class="admin-input" id="adminUserSearch" placeholder="搜索完整手机号或推荐码"><button class="admin-btn" id="adminUserSearchBtn">搜索</button></div><div class="admin-sort-row" aria-label="用户排序"><button class="admin-sort-btn active" data-sort="online">🟢 在线优先</button><button class="admin-sort-btn" data-sort="ios"> iOS</button><button class="admin-sort-btn" data-sort="android">▣ 安卓</button><button class="admin-sort-btn" data-sort="registered">◷ 注册时间</button><button class="admin-sort-btn" data-sort="active">🔥 活跃</button><button class="admin-sort-btn" data-sort="memberExpiry">⌛ 会员到期</button><button class="admin-sort-btn" data-sort="memberTotal">♛ 会员累计</button><button class="admin-sort-btn" data-sort="frozen">❄ 冻结账号</button><button class="admin-sort-btn" data-sort="deleted">⊘ 注销账号</button></div></div>
+<div class="admin-panel admin-user-list"><h3>用户列表 <small style="color:#99886a;font-size:10px;font-weight:400">示例布局 · 非真实用户</small></h3>
+<article class="admin-user admin-user-compact" data-demo-user data-phone="13812342468" data-code="Abc123" data-online="1" data-device="ios" data-registered="20261210" data-active="25" data-member-expiry="100" data-member-total="180" data-frozen="0" data-deleted="0"><div class="admin-user-line"><span class="admin-user-badge member" title="会员用户">Abc123</span><span class="admin-online-dot online" title="在线"></span><div class="admin-user-main"><b>13812342468</b><small> iOS <span class="admin-inline-sep">·</span> 🔥 活跃25天 <span class="admin-inline-sep">·</span> 注册 2026-12-10</small></div><span class="admin-member-state member-state">会员还剩100天</span></div><div class="admin-actions"><button class="admin-action action-message">✉ 发送消息</button><button class="admin-action action-member">♛ 会员管理</button><button class="admin-action action-edit">✎ 编辑用户</button><button class="admin-action action-freeze">❄ 冻结账号</button><button class="admin-action action-delete">⌫ 删除账号</button></div></article>
+<article class="admin-user admin-user-compact" data-demo-user data-phone="13976541357" data-code="Qwe456" data-online="0" data-device="android" data-registered="20261128" data-active="8" data-member-expiry="-12" data-member-total="0" data-frozen="0" data-deleted="0"><div class="admin-user-line"><span class="admin-user-badge normal" title="普通用户">Qwe456</span><span class="admin-online-dot offline" title="离线"></span><div class="admin-user-main"><b>13976541357</b><small>▣ 安卓 <span class="admin-inline-sep">·</span> 🔥 活跃8天 <span class="admin-inline-sep">·</span> 注册 2026-11-28</small></div><span class="admin-member-state expired">会员过期12天</span></div><div class="admin-actions"><button class="admin-action action-message">✉ 发送消息</button><button class="admin-action action-member">♛ 会员管理</button><button class="admin-action action-edit">✎ 编辑用户</button><button class="admin-action action-freeze">❄ 冻结账号</button><button class="admin-action action-delete">⌫ 删除账号</button></div></article>
+<article class="admin-user admin-user-compact" data-demo-user data-phone="13700001234" data-code="Huo789" data-online="0" data-device="ios" data-registered="20261001" data-active="0" data-member-expiry="0" data-member-total="0" data-frozen="0" data-deleted="0"><div class="admin-user-line"><span class="admin-user-badge normal" title="普通用户">Huo789</span><span class="admin-online-dot offline" title="离线"></span><div class="admin-user-main"><b>13700001234</b><small> iOS <span class="admin-inline-sep">·</span> 🔥 活跃0天 <span class="admin-inline-sep">·</span> 注册 2026-10-01</small></div><span class="admin-member-state none">未开通过会员</span></div><div class="admin-actions"><button class="admin-action action-message">✉ 发送消息</button><button class="admin-action action-member">♛ 会员管理</button><button class="admin-action action-edit">✎ 编辑用户</button><button class="admin-action action-freeze">❄ 冻结账号</button><button class="admin-action action-delete">⌫ 删除账号</button></div></article></div>
 </section>
 <section class="admin-page" id="adminStatsPage" hidden><h2 class="admin-page-title">数据统计</h2><p class="admin-page-desc">火眼每日动态发布与历史记录管理</p>
 <div class="admin-stat-grid"><div class="admin-stat"><span>总发布次数</span><b>—</b></div><div class="admin-stat"><span>上涨次数</span><b>—</b></div><div class="admin-stat"><span>下跌次数</span><b>—</b></div><div class="admin-stat"><span>总胜率</span><b>—</b></div></div>
@@ -2469,7 +2511,7 @@ body.admin-open{overflow:hidden}
 <section class="admin-page" id="adminSettingsPage" hidden><h2 class="admin-page-title">系统设置</h2><p class="admin-page-desc">控制注册开放、系统维护及全局展示规则</p>
 <div class="admin-panel"><h3>基础开关</h3><label class="admin-toggle-row">系统维护 <input class="admin-toggle" type="checkbox"></label><label class="admin-toggle-row">开放注册 <input class="admin-toggle" type="checkbox" checked></label><label class="admin-toggle-row">开启推荐码 <input class="admin-toggle" type="checkbox" checked></label></div>
 <div class="admin-panel"><h3>维护提示</h3><textarea class="admin-textarea" placeholder="请输入系统维护时向用户展示的提示语"></textarea></div>
-<div class="admin-panel"><h3>每日标题定时切换</h3><div class="admin-form-grid"><label class="admin-field">切换时间<input type="time" value="21:26"></label><label class="admin-field">切换后标题<select><option>目标代码挖掘中</option><option>目标代码已锁定</option></select></label><label class="admin-field full">锁定状态标题<input value="目标代码已锁定"></label><label class="admin-field full">挖掘状态标题<input value="目标代码挖掘中"></label></div></div>
+<div class="admin-panel"><h3>每日标题定时切换</h3><div class="admin-form-grid"><label class="admin-field">切换时间<input type="time" value="21:26"></label><label class="admin-field full">挖掘状态标题<input value="目标代码挖掘中"></label><label class="admin-field full">挖掘状态副标题<input value="（挖掘中）"></label><label class="admin-field full">锁定状态标题<input value="目标代码已锁定"></label><label class="admin-field full">锁定状态副标题<input value="（已公开）"></label><label class="admin-field full">使用说明<textarea placeholder="请输入客户端展示的使用说明内容"></textarea></label></div></div>
 <div class="admin-panel"><h3>分享链接</h3><input class="admin-input" placeholder="设置好友分享链接"></div>
 <div class="admin-panel"><h3>数据库备份</h3><p class="admin-page-desc">正式接入数据库后，可在此备份和导出用户及业务数据。</p><button class="admin-btn" id="adminBackup">数据库备份 / 下载导出</button></div>
 <div class="admin-panel"><h3>其他业务设置</h3><div class="admin-empty">会员价格、页面文案及更多业务设置，将按后续模块需求逐项增加。</div></div>
@@ -2559,13 +2601,26 @@ async function adminHash(value){return passwordDigest(value)}
 async function getAdminData(){let data;try{data=JSON.parse(localStorage.getItem(ADMIN_STORE)||'null')}catch(error){}if(!data){data={account:'888',passwordHash:await adminHash('123456'),securityQuestion:'小狗',securityAnswerHash:await adminHash('笨蛋'),lastLogin:'首次登录'};try{localStorage.setItem(ADMIN_STORE,JSON.stringify(data))}catch(error){}}return data}
 function saveAdminData(data){localStorage.setItem(ADMIN_STORE,JSON.stringify(data))}
 function adminMask(value){return value.length>=4?value.slice(0,2)+'****'+value.slice(-2):'****'}
-async function openAdminLogin(){const data=await getAdminData();document.getElementById('adminPasswordHint').textContent='密码提示：'+(data.passwordHint||adminMask('123456'));document.getElementById('adminLoginPassword').value='';document.getElementById('adminLoginFeedback').textContent='';adminLoginModal.hidden=false;document.body.classList.add('admin-open');}
+async function openAdminLogin(){const data=await getAdminData();document.getElementById('adminLoginAccount').value=data.account;document.getElementById('adminPasswordHint').textContent='密码提示：'+(data.passwordHint||adminMask('123456'));document.getElementById('adminLoginPassword').value='';document.getElementById('adminLoginFeedback').textContent='';adminLoginModal.hidden=false;document.body.classList.add('admin-open');}
 function closeAdminModals(){document.querySelectorAll('.admin-modal').forEach(m=>m.hidden=true);if(adminShell.hidden)document.body.classList.remove('admin-open')}
 function showAdminPage(name){const home=document.getElementById('adminHome'),layout=document.querySelector('.admin-layout'),top=document.querySelector('.admin-top'),profile=document.querySelector('.admin-profile');if(name==='home'||!['users','stats','settings'].includes(name)){home.hidden=false;layout.hidden=true;top.hidden=false;profile.hidden=false;try{localStorage.setItem('huoyan-admin-active-page-v1','home')}catch(error){}return}home.hidden=true;layout.hidden=false;top.hidden=true;profile.hidden=true;document.querySelectorAll('.admin-page').forEach(p=>p.hidden=true);document.querySelectorAll('.admin-nav-btn[data-admin-page]').forEach(b=>b.classList.toggle('active',b.dataset.adminPage===name));document.getElementById('admin'+name[0].toUpperCase()+name.slice(1)+'Page').hidden=false;document.getElementById('adminSectionName').textContent=({users:'用户管理',stats:'数据统计',settings:'系统设置'})[name];try{localStorage.setItem('huoyan-admin-active-page-v1',name)}catch(error){}}
 async function enterAdmin(){const data=await getAdminData();adminSession=true;try{localStorage.setItem('huoyan-admin-session-v1','active')}catch(error){}adminLoginModal.hidden=true;document.body.classList.add('admin-open');document.querySelector('.app').hidden=true;document.querySelector('.bottom-nav').hidden=true;adminShell.hidden=false;document.getElementById('adminAccountLabel').textContent=data.account;document.getElementById('adminLastLogin').textContent=data.lastLogin||'首次登录';data.lastLogin=new Date().toLocaleString('zh-CN');saveAdminData(data);let page='home';try{page=localStorage.getItem('huoyan-admin-active-page-v1')||'home'}catch(error){}showAdminPage(page)}
 function exitAdmin(){adminSession=false;try{localStorage.removeItem('huoyan-admin-session-v1');localStorage.removeItem('huoyan-admin-active-page-v1')}catch(error){}adminShell.hidden=true;document.querySelector('.app').hidden=false;document.querySelector('.bottom-nav').hidden=false;document.body.classList.remove('admin-open');closeAdminModals();openAuthModal('login')}
 /* Keep the login form neutral: never reveal special account handling in the password field. */
 document.getElementById('loginPassword').required=false;
+
+/* Hidden recovery gesture: twelve rapid empty login-button taps within 3s gaps. */
+(function bindQuietAdminRecoveryGesture(){
+ const button=document.querySelector('#loginForm button[type="submit"]');
+ let taps=0,lastTap=0;
+ button.addEventListener('click',()=>{
+  const now=Date.now();
+  taps=lastTap&&now-lastTap<=3000?taps+1:1;
+  lastTap=now;
+  if(taps>=12){taps=0;lastTap=0;openAdminLogin()}
+ });
+})();
+
 
 loginForm.addEventListener('submit',async event=>{
   event.preventDefault();
@@ -2633,7 +2688,21 @@ document.getElementById('adminBackFront').addEventListener('click',()=>{adminShe
 document.getElementById('adminLogout').addEventListener('click',exitAdmin);
 document.querySelectorAll('.admin-action').forEach(button=>button.addEventListener('click',()=>{document.getElementById('adminActionTitle').textContent=button.textContent;document.getElementById('adminActionText').textContent='该用户操作的详细流程将在用户管理模块开发时逐项接入。';document.getElementById('adminActionModal').hidden=false}));
 ['adminPublishNow','adminSchedulePublish','adminBackup','adminUserSearchBtn'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>{document.getElementById('adminActionTitle').textContent=document.getElementById(id).textContent;document.getElementById('adminActionText').textContent='当前为后台结构原型，相关业务数据与操作接口将在后续模块中连接。';document.getElementById('adminActionModal').hidden=false}));
-document.getElementById('adminUserSearchBtn').addEventListener('click',()=>{const q=document.getElementById('adminUserSearch').value.trim().toLowerCase();document.querySelectorAll('[data-demo-user]').forEach(card=>card.hidden=!!q&&!card.textContent.toLowerCase().includes(q))});
+
+/* Admin user search and compact sorting controls. */
+document.querySelectorAll('.admin-sort-btn').forEach(button=>button.addEventListener('click',()=>{
+ const key=button.dataset.sort,wrap=document.querySelector('.admin-user-list'),rows=[...wrap.querySelectorAll('[data-demo-user]')];
+ document.querySelectorAll('.admin-sort-btn').forEach(item=>item.classList.toggle('active',item===button));
+ const getters={online:r=>+r.dataset.online,ios:r=>r.dataset.device==='ios'?1:0,android:r=>r.dataset.device==='android'?1:0,registered:r=>+r.dataset.registered,active:r=>+r.dataset.active,memberExpiry:r=>+r.dataset.memberExpiry,memberTotal:r=>+r.dataset.memberTotal,frozen:r=>+r.dataset.frozen,deleted:r=>+r.dataset.deleted};
+ rows.sort((a,b)=>(getters[key](b)-getters[key](a))||(Number(b.dataset.online)-Number(a.dataset.online)));
+ rows.forEach(row=>wrap.appendChild(row));
+}));
+document.getElementById('adminUserSearchBtn').addEventListener('click',()=>{
+ const q=document.getElementById('adminUserSearch').value.trim().toLowerCase();
+ document.querySelectorAll('[data-demo-user]').forEach(card=>card.hidden=!!q&&!(card.dataset.phone+' '+card.dataset.code).toLowerCase().includes(q));
+});
+document.getElementById('adminUserSearch').addEventListener('keydown',event=>{if(event.key==='Enter')document.getElementById('adminUserSearchBtn').click()});
+
 
 registerForm.addEventListener('submit',async event=>{
   event.preventDefault();
