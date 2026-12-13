@@ -2131,6 +2131,67 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .auth-security-question small b{color:#e5c47f;font-size:14px;letter-spacing:2px}
 .auth-recover-query{width:100%;height:42px;cursor:pointer}
 @media(max-width:360px){.auth-dialog h2{font-size:20px;margin-left:28px;margin-right:28px}.auth-field{grid-template-columns:54px minmax(0,1fr);column-gap:7px}}
+
+/* Admin console prototype */
+body.admin-open{overflow:hidden}
+.admin-shell[hidden],.admin-modal[hidden]{display:none!important}
+.admin-shell{position:fixed;inset:0;z-index:900;background:radial-gradient(ellipse at 50% 0%,#332719 0,#15120e 38%,#0c0d0f 100%);color:#ead9b8;overflow:auto;padding:env(safe-area-inset-top) 0 calc(22px + env(safe-area-inset-bottom));}
+.admin-wrap{width:min(1180px,100%);margin:auto;padding:18px 16px 34px}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid #59472d}
+.admin-brand h1{margin:0;color:#f2dfb5;font:600 25px Georgia,"Microsoft YaHei",serif;letter-spacing:2px}
+.admin-brand p{margin:6px 0 0;color:#a68a59;font-size:11px;letter-spacing:1.5px}
+.admin-top-actions{display:flex;gap:8px}
+.admin-btn,.admin-nav-btn,.admin-action{border:1px solid #745a32;border-radius:8px;background:linear-gradient(145deg,#49361e,#1c1710);color:#e8ca8b;padding:9px 12px;font-size:12px;cursor:pointer}
+.admin-btn.primary{background:linear-gradient(#e7ca8a,#a77d3f);color:#21170d;border-color:#e5c17d;font-weight:700}
+.admin-profile{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;padding:14px;border:1px solid #55442c;border-radius:12px;background:linear-gradient(135deg,#292116,#141311);box-shadow:inset 0 1px #fff1}
+.admin-profile strong{color:#f0d49b}.admin-profile small{display:block;color:#9d8c6c;margin-top:5px;font-size:11px}
+.admin-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;margin-top:16px}
+.admin-nav{display:flex;flex-direction:column;gap:8px}
+.admin-nav-btn{text-align:left;padding:13px 14px;background:linear-gradient(145deg,#211d16,#111);color:#b8a37d}
+.admin-nav-btn.active{border-color:#d0a85f;color:#f4d99e;box-shadow:inset 3px 0 #d0a85f,0 4px 14px #0007}
+.admin-content{min-width:0}
+.admin-page[hidden]{display:none!important}
+.admin-page-title{margin:2px 0 4px;color:#f1dbad;font-size:20px}
+.admin-page-desc{margin:0 0 16px;color:#99886a;font-size:11px}
+.admin-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+.admin-stat{min-width:0;padding:13px 11px;border:1px solid #54432c;border-radius:10px;background:linear-gradient(145deg,#2a2319,#121212);box-shadow:inset 0 1px #fff1}
+.admin-stat span{display:block;color:#a99775;font-size:10px;line-height:1.4}.admin-stat b{display:block;margin-top:7px;color:#f1d59c;font-size:21px;font-weight:650}
+.admin-panel{padding:14px;margin:12px 0;border:1px solid #4c3d29;border-radius:12px;background:linear-gradient(145deg,#201b14,#111214);box-shadow:inset 0 1px #fff1}
+.admin-panel h3{margin:0 0 12px;color:#e7cc96;font-size:14px}
+.admin-search-row{display:flex;gap:8px;align-items:center}
+.admin-input,.admin-select,.admin-textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid #5c492e;border-radius:7px;background:#0d0e0f;color:#f0dfbe;padding:11px;font:inherit;font-size:12px;outline:none}
+.admin-input:focus,.admin-select:focus,.admin-textarea:focus{border-color:#c6a15d;box-shadow:0 0 0 2px #c6a15d25}
+.admin-user{padding:13px 0;border-bottom:1px solid #493b29}.admin-user:last-child{border-bottom:0;padding-bottom:0}
+.admin-user-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.admin-star{font-size:21px;line-height:1}.admin-star.member{color:#e25c50;text-shadow:0 0 10px #d24b3580}.admin-star.normal{color:#8b8d91}
+.admin-user-main{flex:1;min-width:110px}.admin-user-main b{display:block;color:#ead7b3;font-size:13px}.admin-user-main small{display:block;color:#99896e;font-size:10px;margin-top:4px}
+.admin-user-meta{display:flex;flex-wrap:wrap;gap:7px 13px;margin:10px 0;color:#b6a582;font-size:10px}
+.admin-actions{display:flex;flex-wrap:wrap;gap:6px}
+.admin-action{padding:7px 9px;font-size:10px}
+.admin-action.danger{border-color:#74423b;color:#e69b8b;background:linear-gradient(145deg,#43231f,#1a1110)}
+.admin-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.admin-toolbar>*{flex:1;min-width:130px}
+.admin-table-wrap{overflow:auto}
+.admin-table{width:100%;border-collapse:collapse;min-width:570px;font-size:11px}
+.admin-table th,.admin-table td{padding:10px 8px;text-align:left;border-bottom:1px solid #493b29;white-space:nowrap}
+.admin-table th{color:#c6a66f;font-weight:600}.admin-table td{color:#d5c4a2}
+.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.admin-field{display:flex;flex-direction:column;gap:6px;color:#bca77e;font-size:11px;min-width:0}
+.admin-field.full{grid-column:1/-1}
+.admin-field input,.admin-field select,.admin-field textarea{box-sizing:border-box;width:100%;border:1px solid #5c492e;border-radius:7px;background:#0d0e0f;color:#f0dfbe;padding:10px;font:inherit;font-size:12px}
+.admin-field textarea{min-height:74px;resize:vertical}
+.admin-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #463824;color:#d8c49d;font-size:12px}
+.admin-toggle-row:last-child{border-bottom:0}
+.admin-toggle{accent-color:#c5a15d;width:18px;height:18px}
+.admin-empty{padding:28px 14px;text-align:center;color:#9c8b6b;font-size:12px;border:1px dashed #5b492e;border-radius:9px}
+.admin-modal{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:16px;background:#000c;backdrop-filter:blur(7px)}
+.admin-modal-card{position:relative;width:min(420px,100%);max-height:90dvh;overflow:auto;padding:22px;border:1px solid #9b7844;border-radius:15px;background:radial-gradient(ellipse at 50% -10%,#49371f,#1b1711 52%,#101112);box-shadow:0 22px 70px #000e}
+.admin-modal-card h2{margin:0 34px 7px 0;color:#f0d9a9;font-size:19px}.admin-modal-card p{margin:0 0 16px;color:#9e8c6b;font-size:11px}
+.admin-modal-close{position:absolute;right:12px;top:10px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid #765d36;border-radius:8px;background:#211b12;color:#e8ce9b;font-size:21px;line-height:1;cursor:pointer}
+.admin-modal-actions{display:flex;gap:8px;margin-top:14px}.admin-modal-actions>*{flex:1}
+.admin-feedback{min-height:17px;margin-top:9px;color:#e2aa84;font-size:11px}
+@media(max-width:760px){.admin-layout{grid-template-columns:1fr}.admin-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.admin-nav-btn{text-align:center;padding:11px 5px;font-size:11px}.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-wrap{padding-left:13px;padding-right:13px}.admin-brand h1{font-size:22px}.admin-profile{align-items:flex-start}.admin-form-grid{grid-template-columns:1fr}}
+@media(max-width:370px){.admin-top{align-items:flex-start}.admin-top-actions{flex-direction:column}.admin-brand h1{font-size:19px}.admin-stat b{font-size:19px}}
 </style>
 </head>
 <body>
@@ -2327,6 +2388,37 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 </section><section class="account-sub" id="sub-close" hidden aria-label="注销账户"><header class="sub-head"><button type="button" class="sub-back" data-sub-back><span class="back-arrow" aria-hidden="true">‹</span><span>返回</span></button><h2>注销账户</h2></header><div class="sub-emblem" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M24 3 44 12v18Q42 43 24 50 6 43 4 30V12Z"/><path d="M24 15v15m0 6v2" fill="none" stroke-width="3"/></svg></div><section class="sub-panel"><h3>注销前请确认</h3><p class="sub-warning">正式注销后，账户及会员权益将无法恢复。您可以重新注册，但原账户权益不会自动恢复。</p><p>请完成身份验证后提交注销申请。</p></section><section class="sub-panel"><h3>身份验证</h3><form data-demo-form><label>完整手机号<input type="tel" autocomplete="tel" pattern="[0-9+ ()-]{7,20}" required></label><label>登录密码<input type="password" autocomplete="current-password" required></label><label>密保答案<input type="password" autocomplete="off" required></label><label><input type="checkbox" required style="width:auto"> 我已了解注销后无法恢复</label><button class="sub-action sub-danger" type="submit">确认注销账户</button><p class="sub-status" role="status"></p></form></section></section>
 </main>
+<section class="admin-shell" id="adminShell" hidden aria-label="火眼·X后台管理">
+<div class="admin-wrap">
+<header class="admin-top"><div class="admin-brand"><h1>后台管理</h1><p>火眼·X 管理控制台</p></div><div class="admin-top-actions"><button class="admin-btn" id="adminBackFront">返回前台</button><button class="admin-btn" id="adminLogout">退出后台</button></div></header>
+<section class="admin-profile"><div><strong>管理员账号：<span id="adminAccountLabel">888</span></strong><small>上次登录：<span id="adminLastLogin">首次登录</span></small></div><button class="admin-btn" id="adminEditProfile">编辑管理员信息</button></section>
+<div class="admin-layout">
+<nav class="admin-nav" aria-label="后台菜单"><button class="admin-nav-btn active" data-admin-page="users">用户管理</button><button class="admin-nav-btn" data-admin-page="stats">数据统计</button><button class="admin-nav-btn" data-admin-page="settings">系统设置</button></nav>
+<div class="admin-content">
+<section class="admin-page" id="adminUsersPage"><h2 class="admin-page-title">用户管理</h2><p class="admin-page-desc">用户账户、会员身份及访问状态管理</p>
+<div class="admin-stat-grid"><div class="admin-stat"><span>总用户量</span><b>—</b></div><div class="admin-stat"><span>今日新增</span><b>—</b></div><div class="admin-stat"><span>比较昨日</span><b>—</b></div><div class="admin-stat"><span>僵尸用户</span><b>—</b></div><div class="admin-stat"><span>今日活跃</span><b>—</b></div><div class="admin-stat"><span>会员用户</span><b>—</b></div><div class="admin-stat"><span>普通用户</span><b>—</b></div><div class="admin-stat"><span>当前在线</span><b>—</b></div></div>
+<div class="admin-panel"><h3>用户搜索与排序</h3><div class="admin-search-row"><input class="admin-input" id="adminUserSearch" placeholder="输入手机号或推荐码搜索"><select class="admin-select" id="adminUserSort"><option value="">排序方式</option><option>在线优先</option><option>IOS优先</option><option>安卓优先</option><option>注册时间</option><option>活跃天数</option><option>会员到期</option><option>会员累计天数</option><option>冻结账号</option><option>注销账号</option></select><button class="admin-btn" id="adminUserSearchBtn">搜索</button></div></div>
+<div class="admin-panel"><h3>用户列表</h3><div class="admin-empty">用户数据将在接入正式数据库后显示。当前为后台界面原型，尚未连接真实用户资料。</div></div>
+</section>
+<section class="admin-page" id="adminStatsPage" hidden><h2 class="admin-page-title">数据统计</h2><p class="admin-page-desc">火眼每日动态发布与历史记录管理</p>
+<div class="admin-stat-grid"><div class="admin-stat"><span>总发布次数</span><b>—</b></div><div class="admin-stat"><span>上涨次数</span><b>—</b></div><div class="admin-stat"><span>下跌次数</span><b>—</b></div><div class="admin-stat"><span>总胜率</span><b>—</b></div></div>
+<div class="admin-toolbar"><button class="admin-btn primary" id="adminPublishNow">立即发布</button><button class="admin-btn" id="adminSchedulePublish">定时发布</button></div>
+<div class="admin-panel"><h3>搜索历史动态</h3><div class="admin-search-row"><input class="admin-input" placeholder="搜索日期或代码"><button class="admin-btn">搜索</button></div></div>
+<div class="admin-panel"><h3>动态发布列表</h3><div class="admin-empty">尚未连接前端动态数据。</div></div>
+</section>
+<section class="admin-page" id="adminSettingsPage" hidden><h2 class="admin-page-title">系统设置</h2><p class="admin-page-desc">控制注册开放、系统维护及全局展示规则</p>
+<div class="admin-panel"><h3>基础开关</h3><label class="admin-toggle-row">系统维护 <input class="admin-toggle" type="checkbox"></label><label class="admin-toggle-row">开放注册 <input class="admin-toggle" type="checkbox" checked></label><label class="admin-toggle-row">开启推荐码 <input class="admin-toggle" type="checkbox" checked></label></div>
+<div class="admin-panel"><h3>维护提示</h3><textarea class="admin-textarea" placeholder="请输入系统维护时向用户展示的提示语"></textarea></div>
+<div class="admin-panel"><h3>每日标题定时切换</h3><div class="admin-form-grid"><label class="admin-field">切换时间<input type="time" value="21:26"></label><label class="admin-field">切换后标题<select><option>目标代码挖掘中</option><option>目标代码已锁定</option></select></label><label class="admin-field full">锁定状态标题<input value="目标代码已锁定"></label><label class="admin-field full">挖掘状态标题<input value="目标代码挖掘中"></label></div></div>
+<div class="admin-panel"><h3>分享链接</h3><input class="admin-input" placeholder="设置好友分享链接"></div>
+<div class="admin-panel"><h3>数据库备份</h3><p class="admin-page-desc">正式接入数据库后，可在此备份和导出用户及业务数据。</p><button class="admin-btn" id="adminBackup">数据库备份 / 下载导出</button></div>
+<div class="admin-panel"><h3>其他业务设置</h3><div class="admin-empty">会员价格、页面文案及更多业务设置，将按后续模块需求逐项增加。</div></div>
+</section>
+</div></div></div></section>
+<section class="admin-modal" id="adminLoginModal" hidden aria-modal="true" role="dialog"><div class="admin-modal-card"><button class="admin-modal-close" data-admin-close type="button">×</button><h2>管理员登录</h2><p>请输入管理员密码，验证后进入管理控制台。</p><label class="admin-field">管理员账号<input id="adminLoginAccount" value="888" readonly></label><label class="admin-field" style="margin-top:10px">管理员密码<input id="adminLoginPassword" type="password" autocomplete="current-password" placeholder="请输入管理员密码"></label><div class="admin-hint" id="adminPasswordHint" style="margin-top:8px;color:#b99b65;font-size:11px">密码提示：12****56</div><div class="admin-modal-actions"><button class="admin-btn primary" id="adminLoginSubmit">确认登录</button></div><div class="admin-feedback" id="adminLoginFeedback"></div><button class="admin-text-link" id="adminForgotLink" type="button" style="margin-top:7px;border:0;background:none;color:#d2b477;text-decoration:underline">忘记密码？</button></div></section>
+<section class="admin-modal" id="adminProfileModal" hidden aria-modal="true" role="dialog"><div class="admin-modal-card"><button class="admin-modal-close" data-admin-close type="button">×</button><h2>管理员信息设置</h2><p>修改管理员账号、登录密码及密保信息。</p><label class="admin-field">管理员账号<input id="adminNewAccount" value="888" maxlength="20"></label><label class="admin-field" style="margin-top:10px">原密码<input id="adminOldPassword" type="password"></label><label class="admin-field" style="margin-top:10px">新密码<input id="adminNewPassword" type="password" placeholder="不修改可留空"></label><label class="admin-field" style="margin-top:10px">确认新密码<input id="adminConfirmPassword" type="password"></label><label class="admin-field" style="margin-top:10px">密保问题<input id="adminSecurityQuestion" value="小狗"></label><label class="admin-field" style="margin-top:10px">密保答案<input id="adminSecurityAnswer" placeholder="设置或修改密保答案"></label><div class="admin-feedback" id="adminProfileFeedback"></div><div class="admin-modal-actions"><button class="admin-btn" data-admin-close>取消</button><button class="admin-btn primary" id="adminSaveProfile">保存修改</button></div></div></section>
+<section class="admin-modal" id="adminRecoveryModal" hidden aria-modal="true" role="dialog"><div class="admin-modal-card"><button class="admin-modal-close" data-admin-close type="button">×</button><h2>管理员密码找回</h2><p>通过管理员密保答案重置登录密码。</p><div class="admin-security-question">密保问题：<strong id="adminRecoveryQuestion">小狗</strong><br>答案提示：<b id="adminRecoveryHint">*蛋</b></div><label class="admin-field" style="margin-top:12px">密保答案<input id="adminRecoveryAnswer"></label><label class="admin-field" style="margin-top:10px">新密码<input id="adminRecoveryNewPassword" type="password"></label><label class="admin-field" style="margin-top:10px">确认新密码<input id="adminRecoveryConfirmPassword" type="password"></label><div class="admin-feedback" id="adminRecoveryFeedback"></div><div class="admin-modal-actions"><button class="admin-btn primary" id="adminRecoverySubmit">重置密码</button></div></div></section>
+<section class="admin-modal" id="adminActionModal" hidden aria-modal="true" role="dialog"><div class="admin-modal-card"><button class="admin-modal-close" data-admin-close type="button">×</button><h2 id="adminActionTitle">管理操作</h2><p id="adminActionText">此功能将在对应模块开发时接入。</p><button class="admin-btn primary" data-admin-close>知道了</button></div></section>
 <section class="auth-overlay" id="authOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="authTitle"><div class="auth-backdrop" data-auth-close></div><div class="auth-dialog">
 <button class="auth-close" type="button" aria-label="关闭登录窗口" data-auth-close>×</button><h2 id="authTitle">欢迎来到火眼 · X</h2><p class="auth-subtitle" id="authSubtitle">登录后即可使用完整服务</p>
 <form id="loginForm" class="auth-form"><label class="auth-field"><span>账号</span><input id="loginAccount" type="text" autocomplete="username" placeholder="请输入账号或手机号" maxlength="64" required></label><label class="auth-field"><span>密码</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入登录密码" maxlength="64" required></label><div class="auth-login-options"><label class="auth-remember"><input id="rememberAccount" type="checkbox" checked><span class="auth-check"></span><span>记住账号</span></label><button class="auth-text-button" type="button" data-auth-mode="forgot">忘记密码？</button></div><button class="auth-submit" type="submit">登 录</button><p class="auth-status" id="loginStatus" role="status" aria-live="polite"></p><button class="auth-submit" type="button" data-auth-mode="register">注 册</button></form>
@@ -2399,9 +2491,26 @@ otpButton.addEventListener('click',()=>{
   },2000);
 });
 document.getElementById('refreshCaptcha').addEventListener('click',makeCaptcha);
+
+const adminShell=document.getElementById('adminShell'),adminLoginModal=document.getElementById('adminLoginModal');
+const ADMIN_STORE='huoyan-admin-demo-v1';
+let adminSession=false,adminModalReturn=null;
+async function adminHash(value){return passwordDigest(value)}
+async function getAdminData(){let data;try{data=JSON.parse(localStorage.getItem(ADMIN_STORE)||'null')}catch(error){}if(!data){data={account:'888',passwordHash:await adminHash('123456'),securityQuestion:'小狗',securityAnswerHash:await adminHash('笨蛋'),lastLogin:'首次登录'};try{localStorage.setItem(ADMIN_STORE,JSON.stringify(data))}catch(error){}}return data}
+function saveAdminData(data){localStorage.setItem(ADMIN_STORE,JSON.stringify(data))}
+function adminMask(value){return value.length>=4?value.slice(0,2)+'****'+value.slice(-2):'****'}
+async function openAdminLogin(){const data=await getAdminData();document.getElementById('adminPasswordHint').textContent='密码提示：'+adminMask('123456');document.getElementById('adminLoginPassword').value='';document.getElementById('adminLoginFeedback').textContent='';adminLoginModal.hidden=false;document.body.classList.add('admin-open');}
+function closeAdminModals(){document.querySelectorAll('.admin-modal').forEach(m=>m.hidden=true);if(adminShell.hidden)document.body.classList.remove('admin-open')}
+function showAdminPage(name){document.querySelectorAll('.admin-page').forEach(p=>p.hidden=true);document.querySelectorAll('.admin-nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.adminPage===name));document.getElementById('admin'+name[0].toUpperCase()+name.slice(1)+'Page').hidden=false}
+async function enterAdmin(){const data=await getAdminData();adminSession=true;adminLoginModal.hidden=true;document.body.classList.remove('admin-open');document.querySelector('.app').hidden=true;document.querySelector('.bottom-nav').hidden=true;adminShell.hidden=false;document.getElementById('adminAccountLabel').textContent=data.account;document.getElementById('adminLastLogin').textContent=data.lastLogin||'首次登录';data.lastLogin=new Date().toLocaleString('zh-CN');saveAdminData(data);showAdminPage('users')}
+function exitAdmin(){adminSession=false;adminShell.hidden=true;document.querySelector('.app').hidden=false;document.querySelector('.bottom-nav').hidden=false;document.body.classList.remove('admin-open');closeAdminModals();openAuthModal('login')}
+document.getElementById('loginAccount').addEventListener('input',event=>{const isAdmin=event.target.value.trim()==='888',password=document.getElementById('loginPassword');password.required=!isAdmin;password.placeholder=isAdmin?'管理员账号，请直接点击登录':'请输入登录密码';});
+document.getElementById('loginPassword').required=true;
+
 loginForm.addEventListener('submit',async event=>{
   event.preventDefault();
   const phone=document.getElementById('loginAccount').value.trim(),password=document.getElementById('loginPassword').value;
+  if(phone==='888'){closeAuthModal();await openAdminLogin();return;}
   if(!phone||!password){loginStatus.textContent='请输入账号和密码';return}
   const account=readAccounts()[phone];
   if(!account||account.passwordHash!==await passwordDigest(password)){loginStatus.textContent='账号或密码不正确';return}
@@ -2409,6 +2518,41 @@ loginForm.addEventListener('submit',async event=>{
   try{if(remember)localStorage.setItem('huoyan-remembered-account',phone);else localStorage.removeItem('huoyan-remembered-account')}catch(error){}
   closeAuthModal();showPage(pendingAuthPage,false);showAuthToast('登录成功，欢迎回来');
 });
+
+document.getElementById('adminLoginSubmit').addEventListener('click',async()=>{
+ const data=await getAdminData(),password=document.getElementById('adminLoginPassword').value,feedback=document.getElementById('adminLoginFeedback');
+ if(await adminHash(password)!==data.passwordHash){feedback.textContent='管理员密码不正确';return}
+ await enterAdmin();
+});
+document.getElementById('adminForgotLink').addEventListener('click',async()=>{
+ const data=await getAdminData();document.getElementById('adminRecoveryQuestion').textContent=data.securityQuestion;document.getElementById('adminRecoveryHint').textContent='*'+(data.securityHint||'蛋');document.getElementById('adminRecoveryFeedback').textContent='';document.getElementById('adminRecoveryModal').hidden=false;
+});
+document.getElementById('adminRecoverySubmit').addEventListener('click',async()=>{
+ const data=await getAdminData(),answer=document.getElementById('adminRecoveryAnswer').value,newPassword=document.getElementById('adminRecoveryNewPassword').value,confirm=document.getElementById('adminRecoveryConfirmPassword').value,feedback=document.getElementById('adminRecoveryFeedback');
+ if(await adminHash(answer)!==data.securityAnswerHash){feedback.textContent='密保答案不正确';return}
+ if(newPassword.length<6){feedback.textContent='新密码至少需要6位';return}
+ if(newPassword!==confirm){feedback.textContent='两次输入的新密码不一致';return}
+ data.passwordHash=await adminHash(newPassword);data.passwordHint=adminMask(newPassword);saveAdminData(data);feedback.textContent='密码已重置，请返回管理员登录';document.getElementById('adminPasswordHint').textContent='密码提示：'+data.passwordHint;
+});
+document.getElementById('adminEditProfile').addEventListener('click',async()=>{
+ const data=await getAdminData();document.getElementById('adminNewAccount').value=data.account;document.getElementById('adminSecurityQuestion').value=data.securityQuestion;document.getElementById('adminSecurityAnswer').value='';['adminOldPassword','adminNewPassword','adminConfirmPassword'].forEach(id=>document.getElementById(id).value='');document.getElementById('adminProfileFeedback').textContent='';document.getElementById('adminProfileModal').hidden=false;
+});
+document.getElementById('adminSaveProfile').addEventListener('click',async()=>{
+ const data=await getAdminData(),old=document.getElementById('adminOldPassword').value,newPassword=document.getElementById('adminNewPassword').value,confirm=document.getElementById('adminConfirmPassword').value,question=document.getElementById('adminSecurityQuestion').value.trim(),answer=document.getElementById('adminSecurityAnswer').value.trim(),feedback=document.getElementById('adminProfileFeedback');
+ if(await adminHash(old)!==data.passwordHash){feedback.textContent='原密码不正确';return}
+ if(newPassword&&(newPassword.length<6||newPassword!==confirm)){feedback.textContent='请检查新密码长度及两次输入是否一致';return}
+ if(!question||!answer){feedback.textContent='请填写密保问题和答案';return}
+ data.account=document.getElementById('adminNewAccount').value.trim()||data.account;data.securityQuestion=question;data.securityAnswerHash=await adminHash(answer);data.securityHint=Array.from(answer).at(-1);
+ if(newPassword){data.passwordHash=await adminHash(newPassword);data.passwordHint=adminMask(newPassword)}
+ saveAdminData(data);document.getElementById('adminAccountLabel').textContent=data.account;feedback.textContent='管理员信息已保存';document.getElementById('adminPasswordHint').textContent='密码提示：'+(data.passwordHint||adminMask('123456'));
+});
+document.querySelectorAll('[data-admin-close]').forEach(button=>button.addEventListener('click',()=>{button.closest('.admin-modal').hidden=true;if(adminShell.hidden)document.body.classList.remove('admin-open')}));
+document.querySelectorAll('[data-admin-page]').forEach(button=>button.addEventListener('click',()=>showAdminPage(button.dataset.adminPage)));
+document.getElementById('adminBackFront').addEventListener('click',()=>{adminShell.hidden=true;document.querySelector('.app').hidden=false;document.querySelector('.bottom-nav').hidden=false;document.body.classList.remove('admin-open');});
+document.getElementById('adminLogout').addEventListener('click',exitAdmin);
+document.querySelectorAll('.admin-action').forEach(button=>button.addEventListener('click',()=>{document.getElementById('adminActionTitle').textContent=button.textContent;document.getElementById('adminActionText').textContent='该用户操作的详细流程将在用户管理模块开发时逐项接入。';document.getElementById('adminActionModal').hidden=false}));
+['adminPublishNow','adminSchedulePublish','adminBackup','adminUserSearchBtn'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>{document.getElementById('adminActionTitle').textContent=document.getElementById(id).textContent;document.getElementById('adminActionText').textContent='当前为后台结构原型，相关业务数据与操作接口将在后续模块中连接。';document.getElementById('adminActionModal').hidden=false}));
+
 registerForm.addEventListener('submit',async event=>{
   event.preventDefault();
   const phone=document.getElementById('registerPhone').value.trim(),password=document.getElementById('registerPassword').value,confirm=document.getElementById('registerConfirm').value,sms=otpInput.value.trim(),answer=document.getElementById('captchaAnswer').value.trim(),referralCode=document.getElementById('registerReferralCode').value.trim(),state=readOtpState();
