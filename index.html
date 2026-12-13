@@ -2236,6 +2236,12 @@ body.admin-open{overflow:hidden}
 .admin-top[hidden],.admin-profile[hidden]{display:none!important}
 .admin-nav{padding-top:2px}
 @media(max-width:560px){.admin-menu-grid{gap:8px}.admin-menu-card{min-height:76px;padding:10px 11px}.admin-menu-icon{flex-basis:35px;width:35px;height:35px}.admin-menu-icon i{font-size:19px}.admin-menu-copy b{font-size:13px}.admin-menu-copy small{font-size:8px}.admin-home{padding-top:6px}}
+
+/* Final admin launcher spacing */
+.admin-profile{margin-bottom:0}
+.admin-home{padding:0 0 6px;margin-top:0}
+.admin-menu-grid{margin-top:0}
+.admin-menu-arrow{display:none!important}
 </style>
 </head>
 <body>
@@ -2437,10 +2443,9 @@ body.admin-open{overflow:hidden}
 <header class="admin-top"><div class="admin-brand"><h1>后台管理</h1><p>火眼·X 管理控制台</p></div><div class="admin-top-actions"><button class="admin-btn" id="adminBackFront">返回前台</button><button class="admin-btn" id="adminLogout">退出后台</button></div></header>
 <section class="admin-profile"><div><strong>管理员账号：<span id="adminAccountLabel">888</span></strong><small>上次登录：<span id="adminLastLogin">首次登录</span></small></div><button class="admin-btn" id="adminEditProfile">编辑管理员信息</button></section>
 <section class="admin-home" id="adminHome">
-<div class="admin-home-heading"><h2>管理功能</h2><p>选择一个管理模块进入工作台</p></div>
 <div class="admin-menu-grid">
 <button class="admin-menu-card" data-admin-page="users"><span class="admin-menu-icon"><i>✦</i></span><span class="admin-menu-copy"><b>用户管理</b><small>账户 · 会员 · 权限 · 用户状态</small></span><span class="admin-menu-index">01</span></button>
-<button class="admin-menu-card" data-admin-page="stats"><span class="admin-menu-icon"><i>⌁</i></span><span class="admin-menu-copy"><b>数据统计</b><small>每日动态 · 发布记录 · 胜率统计</small></span><span class="admin-menu-arrow">↗</span><span class="admin-menu-index">02</span></button>
+<button class="admin-menu-card" data-admin-page="stats"><span class="admin-menu-icon"><i>⌁</i></span><span class="admin-menu-copy"><b>数据统计</b><small>每日动态 · 发布记录 · 胜率统计</small></span><span class="admin-menu-index">02</span></button>
 <button class="admin-menu-card" data-admin-page="settings"><span class="admin-menu-icon"><i>⚙</i></span><span class="admin-menu-copy"><b>系统设置</b><small>系统状态 · 注册规则 · 全局配置</small></span><span class="admin-menu-arrow">↗</span><span class="admin-menu-index">03</span></button>
 <div class="admin-menu-card admin-menu-soon"><span class="admin-menu-icon"><i>◇</i></span><span class="admin-menu-copy"><b>更多功能</b><small>后续模块 · 敬请期待</small></span><span class="admin-menu-index">04</span></div>
 <div class="admin-menu-card admin-menu-soon"><span class="admin-menu-icon"><i>⌘</i></span><span class="admin-menu-copy"><b>更多功能</b><small>预留扩展位置</small></span><span class="admin-menu-index">05</span></div>
@@ -2605,6 +2610,25 @@ document.getElementById('adminSaveProfile').addEventListener('click',async()=>{
 document.querySelectorAll('[data-admin-close]').forEach(button=>button.addEventListener('click',()=>{button.closest('.admin-modal').hidden=true;if(adminShell.hidden)document.body.classList.remove('admin-open')}));
 document.querySelectorAll('[data-admin-page]').forEach(button=>button.addEventListener('click',()=>showAdminPage(button.dataset.adminPage)));
 document.getElementById('adminPageBack').addEventListener('click',()=>showAdminPage('home'));
+
+/* Right-swipe navigation: return from an admin module to the module list. */
+(function bindAdminSwipeBack(){
+ let startX=0,startY=0;
+ adminShell.addEventListener('touchstart',event=>{
+  if(!adminSession||adminShell.hidden||!event.touches.length)return;
+  startX=event.touches[0].clientX;startY=event.touches[0].clientY;
+ },{passive:true});
+ adminShell.addEventListener('touchend',event=>{
+  if(!adminSession||adminShell.hidden||!event.changedTouches.length)return;
+  const dx=event.changedTouches[0].clientX-startX,dy=event.changedTouches[0].clientY-startY;
+  if(dx>85&&Math.abs(dx)>Math.abs(dy)*1.35&&!document.getElementById('adminHome').hidden){
+   showAdminPage('home');
+  }else if(dx>85&&Math.abs(dx)>Math.abs(dy)*1.35&&document.getElementById('adminHome').hidden){
+   showAdminPage('home');
+  }
+ },{passive:true});
+})();
+
 document.getElementById('adminBackFront').addEventListener('click',()=>{adminShell.hidden=true;document.querySelector('.app').hidden=false;document.querySelector('.bottom-nav').hidden=false;document.body.classList.remove('admin-open');});
 document.getElementById('adminLogout').addEventListener('click',exitAdmin);
 document.querySelectorAll('.admin-action').forEach(button=>button.addEventListener('click',()=>{document.getElementById('adminActionTitle').textContent=button.textContent;document.getElementById('adminActionText').textContent='该用户操作的详细流程将在用户管理模块开发时逐项接入。';document.getElementById('adminActionModal').hidden=false}));
