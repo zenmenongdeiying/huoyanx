@@ -2192,6 +2192,32 @@ body.admin-open{overflow:hidden}
 .admin-feedback{min-height:17px;margin-top:9px;color:#e2aa84;font-size:11px}
 @media(max-width:760px){.admin-layout{grid-template-columns:1fr}.admin-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.admin-nav-btn{text-align:center;padding:11px 5px;font-size:11px}.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-wrap{padding-left:13px;padding-right:13px}.admin-brand h1{font-size:22px}.admin-profile{align-items:flex-start}.admin-form-grid{grid-template-columns:1fr}}
 @media(max-width:370px){.admin-top{align-items:flex-start}.admin-top-actions{flex-direction:column}.admin-brand h1{font-size:19px}.admin-stat b{font-size:19px}}
+
+/* Refined admin module launcher */
+.admin-home{padding:26px 0 8px}
+.admin-home-heading{margin:4px 0 22px;padding:0 2px}
+.admin-overline{display:inline-block;color:#b28c50;font-size:9px;letter-spacing:3px;text-shadow:0 0 12px #bd914b66}
+.admin-home-heading h2{margin:9px 0 5px;color:#f4e1b9;font-size:25px;letter-spacing:2px;text-shadow:0 2px 12px #e0b56a44}
+.admin-home-heading p{margin:0;color:#9d8b6b;font-size:12px}
+.admin-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.admin-menu-card{position:relative;isolation:isolate;overflow:hidden;min-height:128px;display:flex;align-items:center;gap:13px;padding:19px 16px;border:1px solid #75572f;border-radius:13px;text-align:left;color:#ead7b0;background:linear-gradient(135deg,#3b2c19 0%,#211a12 42%,#111214 100%);box-shadow:inset 0 1px 0 #fff3,inset 0 -12px 25px #0005,0 9px 22px #0008;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.admin-menu-card:before{content:"";position:absolute;inset:1px;border-radius:12px;background:linear-gradient(125deg,#f2d18c18,transparent 38%,transparent 70%,#e1b66b0c);z-index:-1;pointer-events:none}
+.admin-menu-card:after{content:"";position:absolute;width:130px;height:130px;right:-50px;bottom:-75px;border-radius:50%;border:1px solid #d7ad6540;box-shadow:0 0 0 9px #d7ad6508,0 0 0 19px #d7ad6505;z-index:-1}
+.admin-menu-card:active{transform:translateY(2px) scale(.99);border-color:#e4bf78;box-shadow:inset 0 2px 9px #0008,0 3px 10px #0008}
+.admin-menu-icon{flex:0 0 47px;width:47px;height:47px;display:grid;place-items:center;border:1px solid #b18a4e;border-radius:12px;background:linear-gradient(145deg,#66502d,#2a2115 58%,#17130e);box-shadow:inset 0 1px 4px #fff4,0 5px 13px #0009,0 0 18px #d2a75a20;color:#f0d092}
+.admin-menu-icon i{font-style:normal;font-size:25px;text-shadow:0 2px 5px #000,0 0 12px #e5bf7a88}
+.admin-menu-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:7px}
+.admin-menu-copy b{font-size:16px;letter-spacing:1px;color:#f2dfb9;text-shadow:0 2px 8px #e6bf7b35}
+.admin-menu-copy small{font-size:10px;line-height:1.5;color:#aa9877}
+.admin-menu-arrow{position:absolute;right:14px;top:12px;color:#d7b574;font-size:17px;text-shadow:0 0 10px #e0b96c88}
+.admin-menu-index{position:absolute;right:13px;bottom:9px;color:#947443;font:10px Georgia,serif;letter-spacing:1px}
+.admin-menu-soon{cursor:default;opacity:.56;border-style:dashed;background:linear-gradient(135deg,#27231d,#131416)}
+.admin-menu-soon .admin-menu-icon{filter:saturate(.45);border-color:#62553e}
+.admin-home-foot{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:13px;border-top:1px solid #59472d;color:#826d49;font-size:8px;letter-spacing:2px}
+.admin-section-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px;padding-bottom:12px;border-bottom:1px solid #59472d;color:#a78c5d;font-size:10px;letter-spacing:1px}
+.admin-section-top b{color:#ead3a4}
+.admin-layout[hidden],.admin-home[hidden]{display:none!important}
+@media(max-width:560px){.admin-menu-grid{grid-template-columns:1fr;gap:10px}.admin-menu-card{min-height:105px;padding:15px}.admin-menu-icon{width:43px;height:43px;flex-basis:43px}.admin-home{padding-top:20px}.admin-home-heading h2{font-size:23px}}
 </style>
 </head>
 <body>
@@ -2392,9 +2418,20 @@ body.admin-open{overflow:hidden}
 <div class="admin-wrap">
 <header class="admin-top"><div class="admin-brand"><h1>后台管理</h1><p>火眼·X 管理控制台</p></div><div class="admin-top-actions"><button class="admin-btn" id="adminBackFront">返回前台</button><button class="admin-btn" id="adminLogout">退出后台</button></div></header>
 <section class="admin-profile"><div><strong>管理员账号：<span id="adminAccountLabel">888</span></strong><small>上次登录：<span id="adminLastLogin">首次登录</span></small></div><button class="admin-btn" id="adminEditProfile">编辑管理员信息</button></section>
-<div class="admin-layout">
-<nav class="admin-nav" aria-label="后台菜单"><button class="admin-nav-btn active" data-admin-page="users">用户管理</button><button class="admin-nav-btn" data-admin-page="stats">数据统计</button><button class="admin-nav-btn" data-admin-page="settings">系统设置</button></nav>
-<div class="admin-content">
+<section class="admin-home" id="adminHome">
+<div class="admin-home-heading"><span class="admin-overline">CONTROL CENTER / OVERVIEW</span><h2>管理功能</h2><p>选择一个管理模块进入工作台</p></div>
+<div class="admin-menu-grid">
+<button class="admin-menu-card" data-admin-page="users"><span class="admin-menu-icon"><i>✦</i></span><span class="admin-menu-copy"><b>用户管理</b><small>账户 · 会员 · 权限 · 用户状态</small></span><span class="admin-menu-arrow">↗</span><span class="admin-menu-index">01</span></button>
+<button class="admin-menu-card" data-admin-page="stats"><span class="admin-menu-icon"><i>⌁</i></span><span class="admin-menu-copy"><b>数据统计</b><small>每日动态 · 发布记录 · 胜率统计</small></span><span class="admin-menu-arrow">↗</span><span class="admin-menu-index">02</span></button>
+<button class="admin-menu-card" data-admin-page="settings"><span class="admin-menu-icon"><i>⚙</i></span><span class="admin-menu-copy"><b>系统设置</b><small>系统状态 · 注册规则 · 全局配置</small></span><span class="admin-menu-arrow">↗</span><span class="admin-menu-index">03</span></button>
+<div class="admin-menu-card admin-menu-soon"><span class="admin-menu-icon"><i>◇</i></span><span class="admin-menu-copy"><b>更多功能</b><small>后续模块 · 敬请期待</small></span><span class="admin-menu-index">04</span></div>
+<div class="admin-menu-card admin-menu-soon"><span class="admin-menu-icon"><i>⌘</i></span><span class="admin-menu-copy"><b>更多功能</b><small>预留扩展位置</small></span><span class="admin-menu-index">05</span></div>
+<div class="admin-menu-card admin-menu-soon"><span class="admin-menu-icon"><i>◈</i></span><span class="admin-menu-copy"><b>更多功能</b><small>预留扩展位置</small></span><span class="admin-menu-index">06</span></div>
+</div><div class="admin-home-foot"><span>HUOYAN · X</span><span>ADMINISTRATOR WORKSPACE</span></div>
+</section>
+<div class="admin-layout" hidden>
+<nav class="admin-nav" aria-label="后台菜单"><button class="admin-nav-btn" id="adminPageBack">← 返回功能列表</button><button class="admin-nav-btn" data-admin-page="users">用户管理</button><button class="admin-nav-btn" data-admin-page="stats">数据统计</button><button class="admin-nav-btn" data-admin-page="settings">系统设置</button></nav>
+<div class="admin-content"><div class="admin-section-top"><button class="admin-btn" id="adminContentBack">← 返回功能列表</button><span>ADMIN / <b id="adminSectionName">用户管理</b></span></div>
 <section class="admin-page" id="adminUsersPage"><h2 class="admin-page-title">用户管理</h2><p class="admin-page-desc">用户账户、会员身份及访问状态管理</p>
 <div class="admin-stat-grid"><div class="admin-stat"><span>总用户量</span><b>—</b></div><div class="admin-stat"><span>今日新增</span><b>—</b></div><div class="admin-stat"><span>比较昨日</span><b>—</b></div><div class="admin-stat"><span>僵尸用户</span><b>—</b></div><div class="admin-stat"><span>今日活跃</span><b>—</b></div><div class="admin-stat"><span>会员用户</span><b>—</b></div><div class="admin-stat"><span>普通用户</span><b>—</b></div><div class="admin-stat"><span>当前在线</span><b>—</b></div></div>
 <div class="admin-panel"><h3>用户搜索与排序</h3><div class="admin-search-row"><input class="admin-input" id="adminUserSearch" placeholder="输入手机号或推荐码搜索"><select class="admin-select" id="adminUserSort"><option value="">排序方式</option><option>在线优先</option><option>IOS优先</option><option>安卓优先</option><option>注册时间</option><option>活跃天数</option><option>会员到期</option><option>会员累计天数</option><option>冻结账号</option><option>注销账号</option></select><button class="admin-btn" id="adminUserSearchBtn">搜索</button></div></div>
@@ -2501,8 +2538,8 @@ function saveAdminData(data){localStorage.setItem(ADMIN_STORE,JSON.stringify(dat
 function adminMask(value){return value.length>=4?value.slice(0,2)+'****'+value.slice(-2):'****'}
 async function openAdminLogin(){const data=await getAdminData();document.getElementById('adminPasswordHint').textContent='密码提示：'+(data.passwordHint||adminMask('123456'));document.getElementById('adminLoginPassword').value='';document.getElementById('adminLoginFeedback').textContent='';adminLoginModal.hidden=false;document.body.classList.add('admin-open');}
 function closeAdminModals(){document.querySelectorAll('.admin-modal').forEach(m=>m.hidden=true);if(adminShell.hidden)document.body.classList.remove('admin-open')}
-function showAdminPage(name){if(!['users','stats','settings'].includes(name))name='users';document.querySelectorAll('.admin-page').forEach(p=>p.hidden=true);document.querySelectorAll('.admin-nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.adminPage===name));document.getElementById('admin'+name[0].toUpperCase()+name.slice(1)+'Page').hidden=false;try{localStorage.setItem('huoyan-admin-active-page-v1',name)}catch(error){}}
-async function enterAdmin(){const data=await getAdminData();adminSession=true;try{localStorage.setItem('huoyan-admin-session-v1','active')}catch(error){}adminLoginModal.hidden=true;document.body.classList.add('admin-open');document.querySelector('.app').hidden=true;document.querySelector('.bottom-nav').hidden=true;adminShell.hidden=false;document.getElementById('adminAccountLabel').textContent=data.account;document.getElementById('adminLastLogin').textContent=data.lastLogin||'首次登录';data.lastLogin=new Date().toLocaleString('zh-CN');saveAdminData(data);let page='users';try{page=localStorage.getItem('huoyan-admin-active-page-v1')||'users'}catch(error){}showAdminPage(page)}
+function showAdminPage(name){const home=document.getElementById('adminHome'),layout=document.querySelector('.admin-layout');if(name==='home'||!['users','stats','settings'].includes(name)){home.hidden=false;layout.hidden=true;try{localStorage.setItem('huoyan-admin-active-page-v1','home')}catch(error){}return}home.hidden=true;layout.hidden=false;document.querySelectorAll('.admin-page').forEach(p=>p.hidden=true);document.querySelectorAll('.admin-nav-btn[data-admin-page]').forEach(b=>b.classList.toggle('active',b.dataset.adminPage===name));document.getElementById('admin'+name[0].toUpperCase()+name.slice(1)+'Page').hidden=false;document.getElementById('adminSectionName').textContent=({users:'用户管理',stats:'数据统计',settings:'系统设置'})[name];try{localStorage.setItem('huoyan-admin-active-page-v1',name)}catch(error){}}
+async function enterAdmin(){const data=await getAdminData();adminSession=true;try{localStorage.setItem('huoyan-admin-session-v1','active')}catch(error){}adminLoginModal.hidden=true;document.body.classList.add('admin-open');document.querySelector('.app').hidden=true;document.querySelector('.bottom-nav').hidden=true;adminShell.hidden=false;document.getElementById('adminAccountLabel').textContent=data.account;document.getElementById('adminLastLogin').textContent=data.lastLogin||'首次登录';data.lastLogin=new Date().toLocaleString('zh-CN');saveAdminData(data);let page='home';try{page=localStorage.getItem('huoyan-admin-active-page-v1')||'home'}catch(error){}showAdminPage(page)}
 function exitAdmin(){adminSession=false;try{localStorage.removeItem('huoyan-admin-session-v1');localStorage.removeItem('huoyan-admin-active-page-v1')}catch(error){}adminShell.hidden=true;document.querySelector('.app').hidden=false;document.querySelector('.bottom-nav').hidden=false;document.body.classList.remove('admin-open');closeAdminModals();openAuthModal('login')}
 /* Keep the login form neutral: never reveal special account handling in the password field. */
 document.getElementById('loginPassword').required=false;
@@ -2549,6 +2586,8 @@ document.getElementById('adminSaveProfile').addEventListener('click',async()=>{
 });
 document.querySelectorAll('[data-admin-close]').forEach(button=>button.addEventListener('click',()=>{button.closest('.admin-modal').hidden=true;if(adminShell.hidden)document.body.classList.remove('admin-open')}));
 document.querySelectorAll('[data-admin-page]').forEach(button=>button.addEventListener('click',()=>showAdminPage(button.dataset.adminPage)));
+document.getElementById('adminPageBack').addEventListener('click',()=>showAdminPage('home'));
+document.getElementById('adminContentBack').addEventListener('click',()=>showAdminPage('home'));
 document.getElementById('adminBackFront').addEventListener('click',()=>{adminShell.hidden=true;document.querySelector('.app').hidden=false;document.querySelector('.bottom-nav').hidden=false;document.body.classList.remove('admin-open');});
 document.getElementById('adminLogout').addEventListener('click',exitAdmin);
 document.querySelectorAll('.admin-action').forEach(button=>button.addEventListener('click',()=>{document.getElementById('adminActionTitle').textContent=button.textContent;document.getElementById('adminActionText').textContent='该用户操作的详细流程将在用户管理模块开发时逐项接入。';document.getElementById('adminActionModal').hidden=false}));
