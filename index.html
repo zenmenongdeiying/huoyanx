@@ -2329,7 +2329,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </main>
 <section class="auth-overlay" id="authOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="authTitle"><div class="auth-backdrop" data-auth-close></div><div class="auth-dialog">
 <button class="auth-close" type="button" aria-label="关闭登录窗口" data-auth-close>×</button><h2 id="authTitle">欢迎来到火眼 · X</h2><p class="auth-subtitle" id="authSubtitle">登录后即可使用完整服务</p>
-<form id="loginForm" class="auth-form"><label class="auth-field"><span>账号</span><input id="loginAccount" type="text" autocomplete="username" placeholder="请输入账号或手机号" maxlength="64" required></label><label class="auth-field"><span>密码</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入登录密码" maxlength="64" required></label><div class="auth-login-options"><label class="auth-remember"><input id="rememberAccount" type="checkbox" checked><span class="auth-check"></span><span>记住账号</span></label><button class="auth-text-button" type="button" data-auth-mode="forgot">忘记密码？</button></div><button class="auth-submit" type="submit">登 录</button><p class="auth-status" id="loginStatus" role="status" aria-live="polite"></p><button class="auth-switch" type="button" data-auth-mode="register">没有账号？<strong>10秒快速注册！</strong></button></form>
+<form id="loginForm" class="auth-form"><label class="auth-field"><span>账号</span><input id="loginAccount" type="text" autocomplete="username" placeholder="请输入账号或手机号" maxlength="64" required></label><label class="auth-field"><span>密码</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入登录密码" maxlength="64" required></label><div class="auth-login-options"><label class="auth-remember"><input id="rememberAccount" type="checkbox" checked><span class="auth-check"></span><span>记住账号</span></label><button class="auth-text-button" type="button" data-auth-mode="forgot">忘记密码？</button></div><button class="auth-submit" type="submit">登 录</button><p class="auth-status" id="loginStatus" role="status" aria-live="polite"></p><button class="auth-submit" type="button" data-auth-mode="register">注 册</button></form>
 <form id="forgotForm" class="auth-form" hidden>
 <label class="auth-field"><span>注册手机号</span><input id="forgotPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="请输入注册时使用的手机号" maxlength="11" required></label>
 <button class="auth-code-button auth-recover-query" id="lookupSecurity" type="button">查询密保问题</button>
@@ -2343,7 +2343,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <p class="auth-status" id="forgotStatus" role="status" aria-live="polite"></p>
 <button class="auth-switch" type="button" data-auth-mode="login">返回登录</button>
 </form>
-<form id="registerForm" class="auth-form" hidden><label class="auth-field"><span>手机号码</span><input id="registerPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="请输入11位手机号码" maxlength="11" required></label><label class="auth-field"><span>设置密码</span><input id="registerPassword" type="password" autocomplete="new-password" placeholder="设置6-20位密码" minlength="6" maxlength="20" required></label><label class="auth-field"><span>确认密码</span><input id="registerConfirm" type="password" autocomplete="new-password" placeholder="请再次输入密码" minlength="6" maxlength="20" required></label><div class="auth-code-row"><label class="auth-field"><span>验证码</span><input id="registerSmsCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="请输入验证码" maxlength="8" required></label><button class="auth-code-button" id="sendSmsButton" type="button">获取验证码</button></div><div class="auth-captcha-row"><label class="auth-field"><span>真人验证</span><input id="captchaAnswer" type="text" inputmode="numeric" placeholder="请输入计算结果" maxlength="2" required></label><div class="auth-captcha-question"><span id="captchaQuestion">3 + 4 = ?</span><button type="button" id="refreshCaptcha">换一题</button></div></div><label class="auth-field"><span>推荐码</span><input id="registerReferralCode" type="text" autocomplete="off" placeholder="请输入有效推荐码" maxlength="32" required></label><button class="auth-submit" type="submit">提 交 注 册</button><p class="auth-status" id="registerStatus" role="status" aria-live="polite"></p><button class="auth-switch" type="button" data-auth-mode="login">已有账号？<strong>返回登录</strong></button></form>
+<form id="registerForm" class="auth-form" hidden><label class="auth-field"><span>手机号码</span><input id="registerPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="请输入11位手机号码" maxlength="11" required></label><label class="auth-field"><span>设置密码</span><input id="registerPassword" type="password" autocomplete="new-password" placeholder="设置6-20位密码" minlength="6" maxlength="20" required></label><label class="auth-field"><span>确认密码</span><input id="registerConfirm" type="password" autocomplete="new-password" placeholder="请再次输入密码" minlength="6" maxlength="20" required></label><div class="auth-captcha-row"><label class="auth-field"><span>真人验证</span><input id="captchaAnswer" type="text" inputmode="numeric" placeholder="请输入计算结果" maxlength="2" required></label><div class="auth-captcha-question"><span id="captchaQuestion">3 + 4 = ?</span><button type="button" id="refreshCaptcha">换一题</button></div></div><label class="auth-field"><span>推荐码</span><input id="registerReferralCode" type="text" autocomplete="off" placeholder="请输入有效推荐码" maxlength="32" required></label><div class="auth-code-row"><label class="auth-field"><span>验证码</span><input id="registerSmsCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="请输入验证码" maxlength="8" required></label><button class="auth-code-button" id="sendSmsButton" type="button">获取验证码</button></div><button class="auth-submit" type="submit">提 交 注 册</button><p class="auth-status" id="registerStatus" role="status" aria-live="polite"></p><button class="auth-switch" type="button" data-auth-mode="login">已有账号？<strong>返回登录</strong></button></form>
 <div class="auth-footnote"><span></span> 安全连接 · 火眼·X 账户中心 <span></span></div></div></section><div class="auth-toast" id="authToast" role="status" aria-live="polite" hidden></div><nav class="bottom-nav" aria-label="主导航">
   <button class="nav-item active" data-page="market" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3.5 24S11 10.5 24 10.5 44.5 24 44.5 24 37 37.5 24 37.5 3.5 24 3.5 24Z"/><circle cx="24" cy="24" r="8.5"/><circle cx="24" cy="24" r="3.2"/><path d="M24 5v3M24 40v3M5 24h3M40 24h3"/></svg></span><span>火眼</span></button>
   <button class="nav-item" data-page="service" type="button"><span class="nav-glyph"><svg viewBox="0 0 48 48"><path d="M7 10h34v25H23l-10 7v-7H7Z"/><path d="M15 19h18M15 26h12"/></svg></span><span>消息</span></button>
@@ -2352,7 +2352,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </nav>
 <script>
 const authOverlay=document.getElementById('authOverlay'),authToast=document.getElementById('authToast'),loginForm=document.getElementById('loginForm'),registerForm=document.getElementById('registerForm'),forgotForm=document.getElementById('forgotForm'),loginStatus=document.getElementById('loginStatus'),registerStatus=document.getElementById('registerStatus'),authTitle=document.getElementById('authTitle'),authSubtitle=document.getElementById('authSubtitle'),otpButton=document.getElementById('sendSmsButton'),otpInput=document.getElementById('registerSmsCode');
-let captchaExpected=0,toastTimer=null,otpTimer=null,pendingAuthPage='market';
+let captchaExpected=0,toastTimer=null,otpTimer=null,pendingAuthPage='market',otpGenerating=false;
 const authState={authenticated:false,user:null};
 const DEMO_ACCOUNTS_KEY='huoyan-demo-accounts-v1',DEMO_SESSION_KEY='huoyan-demo-session-v1',OTP_LIMIT_KEY='huoyan-demo-otp-limit-v1';
 function isAuthenticated(){return authState.authenticated===true&&!!authState.user}
@@ -2363,7 +2363,8 @@ function writeOtpState(state){try{localStorage.setItem(OTP_LIMIT_KEY,JSON.string
 function otpCooldown(state){return state.count===1?60:state.count===2?120:0}
 function updateOtpButton(){
   const state=readOtpState(),remaining=Math.max(0,otpCooldown(state)-Math.floor((Date.now()-state.lastIssuedAt)/1000));
-  if(state.count>=3){otpButton.disabled=true;otpButton.textContent='今日次数已用完'}
+  if(otpGenerating){otpButton.disabled=true;otpButton.textContent='生成中…'}
+  else if(state.count>=3){otpButton.disabled=true;otpButton.textContent='今日次数已用完'}
   else if(remaining>0){otpButton.disabled=true;otpButton.textContent='倒计时 '+remaining+'s'}
   else{otpButton.disabled=false;otpButton.textContent=state.count?'重新获取验证码':'获取验证码'}
 }
@@ -2383,13 +2384,19 @@ document.querySelectorAll('[data-auth-close]').forEach(el=>el.addEventListener('
 document.querySelectorAll('[data-auth-mode]').forEach(el=>el.addEventListener('click',()=>setAuthMode(el.dataset.authMode)));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!authOverlay.hidden)closeAuthModal()});
 otpButton.addEventListener('click',()=>{
+  if(otpGenerating)return;
   const phone=document.getElementById('registerPhone').value.trim();
   if(!isValidPhone(phone)){registerStatus.textContent='请填写正确的手机号码';return}
   const state=readOtpState(),remaining=otpCooldown(state)-Math.floor((Date.now()-state.lastIssuedAt)/1000);
   if(state.count>=3){registerStatus.textContent='今日验证码获取次数已用完，请明日再试';updateOtpButton();return}
   if(remaining>0){showAuthToast('请稍候 '+remaining+' 秒后再获取验证码');updateOtpButton();return}
-  state.count+=1;state.lastIssuedAt=Date.now();state.phone=phone;state.code=makeOtp();writeOtpState(state);
-  otpInput.value=state.code;registerStatus.textContent='此手机号已分发注册验证码，请尽快注册！';showAuthToast('此手机号已分发注册验证码，请尽快注册！');startOtpCountdown();
+  state.count+=1;state.lastIssuedAt=Date.now();state.phone=phone;state.code='';writeOtpState(state);
+  otpInput.value='';otpGenerating=true;registerStatus.textContent='注册匹配码生成中..';updateOtpButton();startOtpCountdown();
+  setTimeout(()=>{
+    const latest=readOtpState();
+    if(latest.phone===phone&&latest.count===state.count){latest.code=makeOtp();writeOtpState(latest);otpInput.value=latest.code}
+    otpGenerating=false;registerStatus.textContent='此手机号已分发注册验证码，请尽快注册！';showAuthToast('此手机号已分发注册验证码，请尽快注册！');updateOtpButton();
+  },2000);
 });
 document.getElementById('refreshCaptcha').addEventListener('click',makeCaptcha);
 loginForm.addEventListener('submit',async event=>{
