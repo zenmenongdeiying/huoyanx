@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { buildApp } from './app.js'
+import { pool } from './db/pool.js'
+import { hashPassword } from './security/password.js'
 
-test('health endpoints expose process and database readiness separately', async () => {
+test('health endpoints and single-device user session rotation', async () => {
   const app = await buildApp()
+  const phone = '19900000001'
+  const password = 'test-password-123'
 
   try {
     const live = await app.inject({ method: 'GET', url: '/health/live' })
@@ -14,13 +18,84 @@ test('health endpoints expose process and database readiness separately', async 
     })
 
     const ready = await app.inject({ method: 'GET', url: '/health/ready' })
-    if (process.env.DATABASE_URL) {
-      assert.equal(ready.statusCode, 200)
-      assert.equal(ready.json().status, 'ready')
-    } else {
+    if (!pool) {
       assert.equal(ready.statusCode, 503)
       assert.equal(ready.json().status, 'not_ready')
+      return
     }
+
+    assert.equal(ready.statusCode, 200)
+    assert.equal(ready.json().status, 'ready')
+
+    const passwordHash = await hashPassword(password)
+    await pool.query(
+      `INSERT INTO users(phone, password_hash, status)
+       VALUES ($1, $2, 'active')
+       ON CONFLICT (phone) DO UPDATE
+       SET password_hash = EXCLUDED.password_hash,
+           status = 'active',
+           freeze_reason = NULL,
+           freeze_until = NULL`,
+      [phone, passwordHash],
+    )
+
+    const firstLogin = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/user/login',
+      payload: { phone, password },
+    })
+    assert.equal(firstLogin.statusCode, 200)
+    const firstCookieHeader = firstLogin.headers['set-cookie']
+    assert.ok(firstCookieHeader)
+    const firstCookie = (Array.isArray(firstCookieHeader) ? firstCookieHeader[0] : firstCookieHeader).split(';')[0]
+
+    const firstMe = await app.inject({
+      method: 'GET',
+      url: '/api/v1/auth/user/me',
+      headers: { cookie: firstCookie },
+    })
+    assert.equal(firstMe.statusCode, 200)
+    assert.equal(firstMe.json().phone, phone)
+
+    const secondLogin = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/user/login',
+      payload: { phone, password },
+    })
+    assert.equal(secondLogin.statusCode, 200)
+    const secondCookieHeader = secondLogin.headers['set-cookie']
+    assert.ok(secondCookieHeader)
+    const secondCookie = (Array.isArray(secondCookieHeader) ? secondCookieHeader[0] : secondCookieHeader).split(';')[0]
+
+    const revokedSession = await app.inject({
+      method: 'GET',
+      url: '/api/v1/auth/user/me',
+      headers: { cookie: firstCookie },
+    })
+    assert.equal(revokedSession.statusCode, 401)
+
+    const activeSession = await app.inject({
+      method: 'GET',
+      url: '/api/v1/auth/user/me',
+      headers: { cookie: secondCookie },
+    })
+    assert.equal(activeSession.statusCode, 200)
+
+    const logout = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/user/logout',
+      headers: { cookie: secondCookie },
+    })
+    assert.equal(logout.statusCode, 200)
+
+    const loggedOut = await app.inject({
+      method: 'GET',
+      url: '/api/v1/auth/user/me',
+      headers: { cookie: secondCookie },
+    })
+    assert.equal(loggedOut.statusCode, 401)
+
+    await pool.query('DELETE FROM users WHERE phone = $1', [phone])
   } finally {
     await app.close()
   }
