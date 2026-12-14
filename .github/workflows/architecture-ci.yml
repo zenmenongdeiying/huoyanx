@@ -1,0 +1,27 @@
+name: Architecture CI
+
+on:
+  push:
+    branches:
+      - foundation/uniapp-api
+  pull_request:
+    branches:
+      - vue3-foundation
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install workspace dependencies
+        run: npm install
+      - name: Type-check uni-app client
+        run: npm run typecheck:client
+      - name: Build uni-app H5
+        run: npm run build:client
+      - name: Build API server
+        run: npm run build:server
