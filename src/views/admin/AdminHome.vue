@@ -6,7 +6,7 @@
       <p class="muted">管理模块将在认证与数据服务接入后逐项启用。</p>
     </header>
     <section class="module-list">
-      <article v-for="item in ['用户管理', '数据统计', '系统设置']" :key="item">
+      <article v-for="item in ['用户管理', '消息中心', '数据统计', '系统设置']" :key="item">
         <span>{{ item }}</span>
         <small>待接入</small>
       </article>
