@@ -1,0 +1,36 @@
+type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+
+interface RequestOptions {
+  method?: HttpMethod
+  data?: Record<string, unknown>
+  headers?: Record<string, string>
+}
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000'
+
+export async function apiRequest<T>(
+  path: string,
+  options: RequestOptions = {},
+): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    uni.request({
+      url: `${API_BASE_URL}${path}`,
+      method: options.method ?? 'GET',
+      data: options.data,
+      header: {
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+      timeout: 10_000,
+      success: (response) => {
+        if (response.statusCode >= 200 && response.statusCode < 300) {
+          resolve(response.data as T)
+          return
+        }
+
+        reject(new Error(`API request failed (${response.statusCode})`))
+      },
+      fail: reject,
+    })
+  })
+}
