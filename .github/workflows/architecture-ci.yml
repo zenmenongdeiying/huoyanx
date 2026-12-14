@@ -36,6 +36,9 @@ jobs:
           node-version: 22
       - name: Install workspace dependencies
         run: npm install
+      - name: Inspect uni-app Vite plugin export
+        working-directory: apps/client
+        run: node --input-type=module -e "const m = await import('@dcloudio/vite-plugin-uni'); console.log({ keys: Object.keys(m), defaultType: typeof m.default, nestedDefaultType: typeof m.default?.default })"
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
       - name: Apply PostgreSQL migrations
