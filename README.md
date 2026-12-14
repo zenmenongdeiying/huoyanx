@@ -45,6 +45,17 @@ API 健康检查：
 - `GET /health/live`：进程存活检查。
 - `GET /health/ready`：数据库就绪检查。
 
+认证接口（当前阶段）：
+- `POST /api/v1/auth/user/login`、`GET /api/v1/auth/user/me`、`POST /api/v1/auth/user/logout`。
+- `POST /api/v1/auth/admin/login`、`GET /api/v1/auth/admin/me`、`POST /api/v1/auth/admin/logout`。
+- 登录使用 HttpOnly 会话 Cookie；数据库只保存会话令牌哈希。
+- 用户账号新设备登录会撤销旧会话；连续5次输错密码锁定15分钟。
+
+首次创建管理员（仅首次部署执行）：
+1. 在 `apps/server/.env` 中设置 `BOOTSTRAP_ADMIN_USERNAME` 和至少12位的强密码 `BOOTSTRAP_ADMIN_PASSWORD`。
+2. 执行 `npm --workspace @huoyan/server run bootstrap:admin`。
+3. 创建成功后从环境变量/密钥管理器移除引导密码；脚本不会覆盖已存在的管理员账号。
+
 ### 应用数据库结构
 
 配置 `apps/server/.env` 中的 `DATABASE_URL` 后执行迁移器：
