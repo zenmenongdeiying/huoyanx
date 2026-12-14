@@ -36,6 +36,8 @@ jobs:
           node-version: 22
       - name: Install workspace dependencies
         run: npm install
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
       - name: Apply PostgreSQL migrations
         run: npm run db:migrate
       - name: Type-check uni-app client
