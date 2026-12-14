@@ -7,6 +7,7 @@ import { hashPassword } from './security/password.js'
 test('health endpoints and single-device user session rotation', async () => {
   const app = await buildApp()
   const phone = '19900000001'
+  const lockoutPhone = '19900000002'
   const password = 'test-password-123'
 
   try {
@@ -34,9 +35,21 @@ test('health endpoints and single-device user session rotation', async () => {
        ON CONFLICT (phone) DO UPDATE
        SET password_hash = EXCLUDED.password_hash,
            status = 'active',
+           failed_login_attempts = 0,
+           locked_until = NULL,
            freeze_reason = NULL,
            freeze_until = NULL`,
       [phone, passwordHash],
+    )
+    await pool.query(
+      `INSERT INTO users(phone, password_hash, status)
+       VALUES ($1, $2, 'active')
+       ON CONFLICT (phone) DO UPDATE
+       SET password_hash = EXCLUDED.password_hash,
+           status = 'active',
+           failed_login_attempts = 0,
+           locked_until = NULL`,
+      [lockoutPhone, passwordHash],
     )
 
     const firstLogin = await app.inject({
@@ -95,7 +108,24 @@ test('health endpoints and single-device user session rotation', async () => {
     })
     assert.equal(loggedOut.statusCode, 401)
 
-    await pool.query('DELETE FROM users WHERE phone = $1', [phone])
+    for (let attempt = 1; attempt <= 5; attempt += 1) {
+      const failedLogin = await app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/user/login',
+        payload: { phone: lockoutPhone, password: 'wrong-password' },
+      })
+      assert.equal(failedLogin.statusCode, attempt === 5 ? 423 : 401)
+    }
+
+    const blockedCorrectPassword = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/user/login',
+      payload: { phone: lockoutPhone, password },
+    })
+    assert.equal(blockedCorrectPassword.statusCode, 423)
+
+    await pool.query('DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2)', [phone, lockoutPhone])
+    await pool.query('DELETE FROM users WHERE phone IN ($1, $2)', [phone, lockoutPhone])
   } finally {
     await app.close()
   }
