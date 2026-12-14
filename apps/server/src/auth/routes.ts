@@ -2,7 +2,7 @@ import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import { z } from 'zod'
 import { env } from '../config/env.js'
 import { pool } from '../db/pool.js'
-import { hashPassword, verifyPassword } from '../security/password.js'
+import { verifyPassword } from '../security/password.js'
 import { createSessionToken, hashSessionToken } from '../security/session.js'
 
 const USER_COOKIE = 'hx_user_session'
