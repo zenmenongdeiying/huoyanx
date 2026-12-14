@@ -47,8 +47,12 @@ API 健康检查：
 
 ### 应用数据库结构
 
+配置 `apps/server/.env` 中的 `DATABASE_URL` 后执行迁移器：
+
 ```bash
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f infra/db/migrations/001_initial_schema.sql
+npm run db:migrate
 ```
+
+迁移器按文件编号顺序执行，并将已应用的迁移记录在 `schema_migrations` 中。
 
 生产环境部署前必须替换示例密码、设置严格的 CORS 域名、配置 TLS、数据库备份和密钥管理。不得将真实凭据提交到 Git。
