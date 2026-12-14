@@ -22,6 +22,7 @@ export async function apiRequest<T>(
         ...options.headers,
       },
       timeout: 10_000,
+      withCredentials: true,
       success: (response) => {
         if (response.statusCode >= 200 && response.statusCode < 300) {
           resolve(response.data as T)
