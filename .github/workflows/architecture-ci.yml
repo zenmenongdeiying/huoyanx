@@ -11,6 +11,24 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/huoyan_test
+      CORS_ORIGIN: http://localhost:5173
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: huoyan_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d huoyan_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,9 +36,13 @@ jobs:
           node-version: 22
       - name: Install workspace dependencies
         run: npm install
+      - name: Apply PostgreSQL migrations
+        run: npm run db:migrate
       - name: Type-check uni-app client
         run: npm run typecheck:client
       - name: Build uni-app H5
         run: npm run build:client
       - name: Build API server
         run: npm run build:server
+      - name: Test API health endpoints
+        run: npm test
