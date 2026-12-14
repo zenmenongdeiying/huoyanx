@@ -16,6 +16,7 @@
     "build:server": "npm --workspace @huoyan/server run build",
     "start:server": "npm --workspace @huoyan/server run start",
     "typecheck": "npm run typecheck:client && npm run build:server",
-    "test": "npm --workspace @huoyan/server run test"
+    "test": "npm --workspace @huoyan/server run test",
+    "db:migrate": "npm --workspace @huoyan/server run db:migrate"
   }
 }
