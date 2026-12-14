@@ -1,0 +1,11 @@
+{
+  "name": "火眼·X",
+  "appid": "__UNI__HUOYANX",
+  "description": "火眼·X 股票推荐与会员服务平台",
+  "versionName": "0.2.0",
+  "versionCode": "20",
+  "transformPx": false,
+  "h5": {
+    "title": "火眼·X"
+  }
+}
