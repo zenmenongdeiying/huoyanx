@@ -9,6 +9,7 @@ const USER_COOKIE = 'hx_user_session'
 const ADMIN_COOKIE = 'hx_admin_session'
 const USER_SESSION_TTL_SECONDS = 60 * 60 * 24 * 365
 const ADMIN_SESSION_TTL_SECONDS = 60 * 60 * 12
+const MAX_LOGIN_FAILURES = 5
 
 const userLoginSchema = z.object({
   phone: z.string().regex(/^\d{11}$/),
@@ -51,6 +52,64 @@ function clearCookie(reply: FastifyReply, name: string): void {
   const attributes = [`${name}=`, 'Path=/', 'HttpOnly', 'SameSite=Lax', 'Max-Age=0']
   if (env.NODE_ENV === 'production') attributes.push('Secure')
   reply.header('Set-Cookie', attributes.join('; '))
+}
+
+async function logLoginEvent(
+  userId: string | null,
+  phone: string,
+  request: FastifyRequest,
+  outcome: string,
+): Promise<void> {
+  if (!pool) return
+  await pool.query(
+    `INSERT INTO login_security_events(user_id, attempted_phone, ip_address, user_agent, outcome)
+     VALUES ($1, $2, $3, $4, $5)`,
+    [userId, phone, request.ip, request.headers['user-agent'] ?? null, outcome],
+  )
+}
+
+async function recordLoginFailure(
+  userId: string | null,
+  phone: string,
+  request: FastifyRequest,
+): Promise<Date | null> {
+  if (!pool) return null
+  if (!userId) {
+    await logLoginEvent(null, phone, request, 'unknown_account')
+    return null
+  }
+
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    const update = await client.query<{ failed_login_attempts: number; locked_until: Date | null }>(
+      `UPDATE users
+       SET failed_login_attempts = failed_login_attempts + 1,
+           locked_until = CASE
+             WHEN failed_login_attempts + 1 >= $2 THEN now() + interval '15 minutes'
+             ELSE locked_until
+           END
+       WHERE id = $1
+       RETURNING failed_login_attempts, locked_until`,
+      [userId, MAX_LOGIN_FAILURES],
+    )
+    const state = update.rows[0]
+    const outcome = state && state.failed_login_attempts >= MAX_LOGIN_FAILURES
+      ? 'locked'
+      : 'password_failed'
+    await client.query(
+      `INSERT INTO login_security_events(user_id, attempted_phone, ip_address, user_agent, outcome)
+       VALUES ($1, $2, $3, $4, $5)`,
+      [userId, phone, request.ip, request.headers['user-agent'] ?? null, outcome],
+    )
+    await client.query('COMMIT')
+    return state?.locked_until ?? null
+  } catch (error) {
+    await client.query('ROLLBACK')
+    throw error
+  } finally {
+    client.release()
+  }
 }
 
 async function requireUser(request: FastifyRequest, reply: FastifyReply): Promise<void> {
@@ -149,15 +208,38 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
       status: string
       freeze_reason: string | null
       freeze_until: Date | null
+      locked_until: Date | null
     }>(
-      'SELECT id, password_hash, status, freeze_reason, freeze_until FROM users WHERE phone = $1',
+      'SELECT id, password_hash, status, freeze_reason, freeze_until, locked_until FROM users WHERE phone = $1',
       [phone],
     )
     const user = lookup.rows[0]
-    if (!user || !(await verifyPassword(password, user.password_hash))) {
+    if (!user) {
+      await recordLoginFailure(null, phone, request)
       return reply.code(401).send({ error: '手机号或密码错误' })
     }
+
+    if (user.locked_until && user.locked_until > new Date()) {
+      await logLoginEvent(user.id, phone, request, 'blocked_locked')
+      return reply.code(423).send({
+        error: '登录失败次数过多，账号已锁定15分钟',
+        lockedUntil: user.locked_until,
+      })
+    }
+
+    if (!(await verifyPassword(password, user.password_hash))) {
+      const lockedUntil = await recordLoginFailure(user.id, phone, request)
+      if (lockedUntil && lockedUntil > new Date()) {
+        return reply.code(423).send({
+          error: '登录失败次数过多，账号已锁定15分钟',
+          lockedUntil,
+        })
+      }
+      return reply.code(401).send({ error: '手机号或密码错误' })
+    }
+
     if (user.status !== 'active') {
+      await logLoginEvent(user.id, phone, request, user.status)
       return reply.code(403).send({
         error: user.status === 'frozen' ? '账号已被冻结' : '该账号无法使用，可联系管理员解冻！',
         reason: user.freeze_reason,
@@ -178,15 +260,24 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
         return reply.code(403).send({ error: '账号当前不可登录' })
       }
 
+      await client.query(
+        `UPDATE users SET failed_login_attempts = 0, locked_until = NULL WHERE id = $1`,
+        [user.id],
+      )
       // One active user session per account: the newest successful login wins.
       await client.query(
         'UPDATE user_sessions SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL',
         [user.id],
       )
       await client.query(
-        `INSERT INTO user_sessions(user_id, token_hash, user_agent, expires_at)
-         VALUES ($1, $2, $3, now() + interval '365 days')`,
-        [user.id, hashSessionToken(token), request.headers['user-agent'] ?? null],
+        `INSERT INTO user_sessions(user_id, token_hash, user_agent, ip_address, expires_at)
+         VALUES ($1, $2, $3, $4, now() + interval '365 days')`,
+        [user.id, hashSessionToken(token), request.headers['user-agent'] ?? null, request.ip],
+      )
+      await client.query(
+        `INSERT INTO login_security_events(user_id, attempted_phone, ip_address, user_agent, outcome)
+         VALUES ($1, $2, $3, $4, 'success')`,
+        [user.id, phone, request.ip, request.headers['user-agent'] ?? null],
       )
       await client.query('COMMIT')
     } catch (error) {
@@ -218,9 +309,9 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
 
     const token = createSessionToken()
     await pool.query(
-      `INSERT INTO admin_sessions(admin_id, token_hash, user_agent, expires_at)
-       VALUES ($1, $2, $3, now() + interval '12 hours')`,
-      [admin.id, hashSessionToken(token), request.headers['user-agent'] ?? null],
+      `INSERT INTO admin_sessions(admin_id, token_hash, user_agent, ip_address, expires_at)
+       VALUES ($1, $2, $3, $4, now() + interval '12 hours')`,
+      [admin.id, hashSessionToken(token), request.headers['user-agent'] ?? null, request.ip],
     )
 
     writeCookie(reply, ADMIN_COOKIE, token, ADMIN_SESSION_TTL_SECONDS)
