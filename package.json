@@ -1,23 +1,17 @@
 {
-  "name": "huoyan-x",
+  "name": "huoyan-x-platform",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
+  "workspaces": ["apps/client", "apps/server"],
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vue-tsc -b && vite build",
-    "preview": "vite preview --host 0.0.0.0",
-    "typecheck": "vue-tsc -b"
-  },
-  "dependencies": {
-    "pinia": "^3.0.3",
-    "vue": "^3.5.13",
-    "vue-router": "^4.5.0"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-vue": "^5.2.1",
-    "typescript": "~5.7.2",
-    "vite": "^6.0.5",
-    "vue-tsc": "^2.2.0"
+    "dev": "npm run dev:client",
+    "dev:client": "npm --workspace @huoyan/client run dev:h5",
+    "build:client": "npm --workspace @huoyan/client run build:h5",
+    "typecheck:client": "npm --workspace @huoyan/client run type-check",
+    "dev:server": "npm --workspace @huoyan/server run dev",
+    "build:server": "npm --workspace @huoyan/server run build",
+    "start:server": "npm --workspace @huoyan/server run start",
+    "typecheck": "npm run typecheck:client && npm run build:server"
   }
 }
