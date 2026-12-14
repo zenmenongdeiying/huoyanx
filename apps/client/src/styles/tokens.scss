@@ -1,0 +1,13 @@
+$hx-bg: #100e0b;
+$hx-panel: #1d1811;
+$hx-gold: #b89552;
+$hx-gold-bright: #f0d69a;
+$hx-text: #f3ead8;
+$hx-muted: #a69a84;
+$hx-border: rgba(190, 151, 82, .38);
+
+page {
+  background: $hx-bg;
+  color: $hx-text;
+  font-size: 28rpx;
+}
