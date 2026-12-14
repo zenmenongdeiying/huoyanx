@@ -3,7 +3,10 @@
   "private": true,
   "version": "0.2.0",
   "type": "module",
-  "workspaces": ["apps/client", "apps/server"],
+  "workspaces": [
+    "apps/client",
+    "apps/server"
+  ],
   "scripts": {
     "dev": "npm run dev:client",
     "dev:client": "npm --workspace @huoyan/client run dev:h5",
@@ -12,6 +15,7 @@
     "dev:server": "npm --workspace @huoyan/server run dev",
     "build:server": "npm --workspace @huoyan/server run build",
     "start:server": "npm --workspace @huoyan/server run start",
-    "typecheck": "npm run typecheck:client && npm run build:server"
+    "typecheck": "npm run typecheck:client && npm run build:server",
+    "test": "npm --workspace @huoyan/server run test"
   }
 }
