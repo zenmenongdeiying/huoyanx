@@ -1,11 +1,25 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+import { onLoad } from '@dcloudio/uni-app'
+import { apiRequest } from '../../services/api'
+
 const navigation = ['火眼', '消息', '通知', '我的']
+const openRegistration = ref(false)
+
+onLoad(async () => {
+  try {
+    const options = await apiRequest<{ openRegistration: boolean }>('/api/v1/auth/user/registration-options')
+    openRegistration.value = options.openRegistration
+  } catch {
+    openRegistration.value = false
+  }
+})
 </script>
 
 <template>
   <view class="page-shell">
     <view class="brand">
-      <navigator class="register-link" url="/pages/register/index">注册账号</navigator>
+      <navigator v-if="openRegistration" class="register-link" url="/pages/register/index">注册账号</navigator>
       <text class="tagline">洞察行情先机，一击命中标的</text>
       <text class="brand-name">火眼·X</text>
       <text class="status">目标代码挖掘中</text>
