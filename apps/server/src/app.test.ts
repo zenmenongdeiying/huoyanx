@@ -33,6 +33,54 @@ test('health endpoints and single-device user session rotation', async () => {
     assert.equal(ready.statusCode, 200)
     assert.equal(ready.json().status, 'ready')
 
+    const issued = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/user/registration-challenge',
+      payload: { phone: registeredPhone },
+    })
+    assert.equal(issued.statusCode, 200)
+    const challenge = issued.json()
+    assert.match(challenge.registrationCode, /^\\d{4}$/)
+    assert.equal(challenge.expiresInSeconds, 300)
+    const [left, operator, right] = challenge.question.split(' ')
+    const answer = String(operator === '+' ? Number(left) + Number(right) : Number(left) - Number(right))
+    const registrationPayload = {
+      phone: registeredPhone,
+      password: 'safe-pass-123',
+      confirmPassword: 'safe-pass-123',
+      challengeId: challenge.challengeId,
+      registrationCode: challenge.registrationCode,
+      arithmeticAnswer: String((Number(answer) + 1) % 11),
+    }
+    const rejectedCaptcha = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/user/register',
+      payload: registrationPayload,
+    })
+    assert.equal(rejectedCaptcha.statusCode, 400)
+
+    const registered = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/user/register',
+      payload: { ...registrationPayload, arithmeticAnswer: answer },
+    })
+    assert.equal(registered.statusCode, 201)
+    assert.equal(isValidReferralCode(registered.json().referralCode), true)
+
+    const replayed = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/user/register',
+      payload: { ...registrationPayload, arithmeticAnswer: answer },
+    })
+    assert.equal(replayed.statusCode, 400)
+
+    const invalidPhone = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/user/registration-challenge',
+      payload: { phone: '13811111111' },
+    })
+    assert.equal(invalidPhone.statusCode, 400)
+
     const passwordHash = await hashPassword(password)
     const createTestUser = async (input: Parameters<typeof createUserAccount>[1]) => {
       const client = await pool.connect()
@@ -43,11 +91,11 @@ test('health endpoints and single-device user session rotation', async () => {
       }
     }
     await pool.query(
-      'DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2, $3, $4, $5)',
+      'DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2, $3, $4, $5, $6)',
       [phone, lockoutPhone, '19900000003', '19900000004', invitedPhone, registeredPhone],
     )
     await pool.query('UPDATE users SET referred_by_user_id = NULL WHERE phone = $1', [invitedPhone])
-    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3, $4, $5)', [phone, lockoutPhone, '19900000003', '19900000004', invitedPhone, registeredPhone])
+    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3, $4, $5, $6)', [phone, lockoutPhone, '19900000003', '19900000004', invitedPhone, registeredPhone])
 
     const firstUser = await createTestUser({ phone, passwordHash })
     const lockoutUser = await createTestUser({
