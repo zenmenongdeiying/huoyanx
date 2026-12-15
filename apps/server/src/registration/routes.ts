@@ -2,6 +2,7 @@ import type { FastifyPluginAsync } from 'fastify'
 import { randomInt, createHash } from 'node:crypto'
 import { z } from 'zod'
 import { pool } from '../db/pool.js'
+import { requireAdmin } from '../auth/routes.js'
 import { hashPassword } from '../security/password.js'
 import { createUserAccount } from '../users/create-user.js'
 import { createArithmeticChallenge, hashChallengeValue, isValidMainlandMobile } from './challenge.js'
@@ -30,6 +31,38 @@ async function getSettings() {
 }
 
 export const registrationRoutes: FastifyPluginAsync = async (app) => {
+  const settingsSchema = z.object({
+    openRegistration: z.boolean(),
+    referralCodeRequired: z.boolean(),
+  })
+
+  app.get('/admin/registration-settings', { preHandler: requireAdmin }, async (_request, reply) => {
+    const settings = await getSettings()
+    if (!settings) return reply.code(503).send({ error: '系统设置暂不可用' })
+    return {
+      openRegistration: settings.open_registration,
+      referralCodeRequired: settings.referral_code_required,
+    }
+  })
+
+  app.put('/admin/registration-settings', { preHandler: requireAdmin }, async (request, reply) => {
+    if (!pool) return reply.code(503).send({ error: '服务暂不可用' })
+    const parsed = settingsSchema.safeParse(request.body)
+    if (!parsed.success) return reply.code(400).send({ error: '设置内容不正确' })
+    const result = await pool.query(
+      `UPDATE system_settings
+       SET open_registration = $1, referral_code_required = $2, updated_at = now()
+       WHERE id = 1
+       RETURNING open_registration, referral_code_required`,
+      [parsed.data.openRegistration, parsed.data.referralCodeRequired],
+    )
+    const settings = result.rows[0]
+    return {
+      openRegistration: settings.open_registration,
+      referralCodeRequired: settings.referral_code_required,
+    }
+  })
+
   app.post('/user/registration-challenge', async (request, reply) => {
     if (!pool) return reply.code(503).send({ error: '服务暂不可用' })
     const parsed = issueSchema.safeParse(request.body)
