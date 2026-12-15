@@ -5,6 +5,7 @@ import rateLimit from '@fastify/rate-limit'
 import { env } from './config/env.js'
 import { pool } from './db/pool.js'
 import { authRoutes } from './auth/routes.js'
+import { registrationRoutes } from './registration/routes.js'
 
 export async function buildApp() {
   const app = Fastify({
@@ -24,6 +25,7 @@ export async function buildApp() {
   await app.register(rateLimit, { max: 120, timeWindow: '1 minute' })
 
   await app.register(authRoutes, { prefix: '/api/v1/auth' })
+  await app.register(registrationRoutes, { prefix: '/api/v1/auth' })
 
   app.get('/health/live', async () => ({
     status: 'ok',
