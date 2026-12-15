@@ -5,6 +5,7 @@ const navigation = ['火眼', '消息', '通知', '我的']
 <template>
   <view class="page-shell">
     <view class="brand">
+      <navigator class="register-link" url="/pages/register/index">注册 / 登录</navigator>
       <text class="tagline">洞察行情先机，一击命中标的</text>
       <text class="brand-name">火眼·X</text>
       <text class="status">目标代码挖掘中</text>
@@ -28,6 +29,7 @@ const navigation = ['火眼', '消息', '通知', '我的']
 
 <style lang="scss" scoped>
 .page-shell { width: 100%; min-height: 100vh; padding: 56rpx 28rpx 150rpx; }
+.register-link { align-self: flex-end; padding: 12rpx 22rpx; border: 1px solid rgba(190, 151, 82, .5); color: #e7c987; font-size: 23rpx; letter-spacing: 2rpx; }
 .brand { display: flex; flex-direction: column; align-items: center; padding: 48rpx 0 56rpx; }
 .tagline, .status, .panel-title { color: #c5a66a; }
 .tagline { font-size: 22rpx; letter-spacing: 3rpx; }
