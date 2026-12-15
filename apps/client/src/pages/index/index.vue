@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { onLoad } from '@dcloudio/uni-app'
+import { onShow } from '@dcloudio/uni-app'
 import { apiRequest } from '../../services/api'
 
 const navigation = ['火眼', '消息', '通知', '我的']
 const openRegistration = ref(false)
 
-onLoad(async () => {
+onShow(async () => {
   try {
     const options = await apiRequest<{ openRegistration: boolean }>('/api/v1/auth/user/registration-options')
     openRegistration.value = options.openRegistration
