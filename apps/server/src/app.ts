@@ -14,7 +14,7 @@ export async function buildApp() {
       redact: ['req.headers.authorization', 'req.headers.cookie'],
     },
     bodyLimit: 1_048_576,
-    trustProxy: false,
+    trustProxy: env.TRUST_PROXY ? env.TRUST_PROXY.split(',').map((value) => value.trim()) : false,
   })
 
   await app.register(helmet)
