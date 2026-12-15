@@ -202,5 +202,5 @@ test('referral codes use unambiguous letters and expand at 90 percent capacity',
   assert.equal(getReferralCodeDigitLength(215_999, 4), 4)
   assert.equal(getReferralCodeDigitLength(216_000, 4), 5)
   assert.equal(isValidReferralCode('A1234'), true)
-  assert.equal(isValidReferralCode('A12345'), false)
+  assert.equal(isValidReferralCode(`A${'1'.repeat(33)}`), false)
 })
