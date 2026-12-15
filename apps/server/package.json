@@ -8,7 +8,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "tsx --test src/app.test.ts",
+    "test": "tsx --test src/app.test.ts src/registration/challenge.test.ts",
     "db:migrate": "tsx scripts/migrate.ts",
     "bootstrap:admin": "tsx scripts/bootstrap-admin.ts"
   },
