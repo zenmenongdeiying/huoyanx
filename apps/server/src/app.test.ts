@@ -42,7 +42,7 @@ test('health endpoints and single-device user session rotation', async () => {
       }
     }
     await pool.query(
-      'DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2, $3, $4)',
+      'DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2, $3, $4, $5)',
       [phone, lockoutPhone, '19900000003', '19900000004', invitedPhone],
     )
     await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3, $4, $5)', [phone, lockoutPhone, '19900000003', '19900000004', invitedPhone])
@@ -174,14 +174,14 @@ test('health endpoints and single-device user session rotation', async () => {
     assert.equal(blockedCorrectPassword.statusCode, 423)
 
     await pool.query('DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2)', [phone, lockoutPhone])
-    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3, $4)', [phone, lockoutPhone, '19900000003', '19900000004'])
+    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3, $4, $5)', [phone, lockoutPhone, '19900000003', '19900000004', invitedPhone])
   } finally {
     await app.close()
   }
 })
 
 
-test('referral codes use one unambiguous letter and three random digits', () => {
+test('referral codes use unambiguous letters and expand at 90 percent capacity', () => {
   for (let index = 0; index < 500; index += 1) {
     const code = generateReferralCode()
     assert.equal(isValidReferralCode(code), true)
@@ -197,6 +197,8 @@ test('referral codes use one unambiguous letter and three random digits', () => 
   assert.equal(isValidReferralCode(extendedCode), true)
   assert.equal(getReferralCodeDigitLength(21_599), 3)
   assert.equal(getReferralCodeDigitLength(21_600), 4)
+  assert.equal(getReferralCodeDigitLength(215_999, 4), 4)
+  assert.equal(getReferralCodeDigitLength(216_000, 4), 5)
   assert.equal(isValidReferralCode('A1234'), true)
   assert.equal(isValidReferralCode('A12345'), false)
 })
