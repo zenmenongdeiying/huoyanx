@@ -41,24 +41,30 @@ export async function createUserAccount(
     // Serialize allocation so the 90% threshold is crossed exactly once.
     await client.query('SELECT pg_advisory_xact_lock(731205151)')
 
+    const allocator = await client.query<{ digit_length: number }>(
+      'SELECT digit_length FROM referral_code_allocator WHERE id = 1 FOR UPDATE',
+    )
+    const currentDigitLength = allocator.rows[0]?.digit_length ?? 3
     const usage = await client.query<{ used: number }>(
       `SELECT count(*)::int AS used
        FROM users
-       WHERE referral_code ~ '^[A-HJ-NP-Z][0-9]{3}$'`,
+       WHERE length(referral_code) = $1
+         AND referral_code ~ '^[A-HJ-NP-Z][0-9]+$'`,
+      [currentDigitLength + 1],
     )
-    const digitLength = getReferralCodeDigitLength(usage.rows[0]?.used ?? 0)
-
-    await client.query(
-      `UPDATE referral_code_allocator
-       SET digit_length = 4, updated_at = now()
-       WHERE id = 1 AND digit_length = 3 AND $1 >= 21600`,
-      [usage.rows[0]?.used ?? 0],
+    const activeDigitLength = getReferralCodeDigitLength(
+      usage.rows[0]?.used ?? 0,
+      currentDigitLength,
     )
 
-    const allocator = await client.query<{ digit_length: 3 | 4 }>(
-      'SELECT digit_length FROM referral_code_allocator WHERE id = 1',
-    )
-    const activeDigitLength = allocator.rows[0]?.digit_length ?? digitLength
+    if (activeDigitLength !== currentDigitLength) {
+      await client.query(
+        `UPDATE referral_code_allocator
+         SET digit_length = $1, updated_at = now()
+         WHERE id = 1`,
+        [activeDigitLength],
+      )
+    }
 
     for (let attempt = 0; attempt < MAX_GENERATION_ATTEMPTS; attempt += 1) {
       const ownCode = customCode ?? generateReferralCode(activeDigitLength)
