@@ -165,7 +165,7 @@ async function requireUser(request: FastifyRequest, reply: FastifyReply): Promis
   }
 }
 
-async function requireAdmin(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+export async function requireAdmin(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   if (!pool) {
     reply.code(503).send({ error: '服务暂不可用' })
     return
