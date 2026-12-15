@@ -19,5 +19,5 @@ export function hashChallengeValue(challengeId: string, value: string): string {
 }
 
 export function isValidMainlandMobile(phone: string): boolean {
-  return /^1[3-9]\d{9}$/.test(phone)
+  return /^(?!.*(\d)\1{7})1[3-9]\d{9}$/.test(phone)
 }
