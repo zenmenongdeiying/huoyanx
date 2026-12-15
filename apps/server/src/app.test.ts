@@ -4,14 +4,14 @@ import { buildApp } from './app.js'
 import { pool } from './db/pool.js'
 import { hashPassword } from './security/password.js'
 import { generateReferralCode, isValidReferralCode } from './security/referral-code.js'
+import { createUserAccount } from './users/create-user.js'
 
 test('health endpoints and single-device user session rotation', async () => {
   const app = await buildApp()
   const phone = '19900000001'
   const lockoutPhone = '19900000002'
   const password = 'test-password-123'
-  const referralCode = generateReferralCode()
-  const lockoutReferralCode = generateReferralCode()
+
 
   try {
     const live = await app.inject({ method: 'GET', url: '/health/live' })
@@ -33,27 +33,31 @@ test('health endpoints and single-device user session rotation', async () => {
 
     const passwordHash = await hashPassword(password)
     await pool.query(
-      `INSERT INTO users(phone, password_hash, referral_code, status)
-       VALUES ($1, $2, $3, 'active')
-       ON CONFLICT (phone) DO UPDATE
-       SET password_hash = EXCLUDED.password_hash,
-           status = 'active',
-           failed_login_attempts = 0,
-           locked_until = NULL,
-           freeze_reason = NULL,
-           freeze_until = NULL`,
-      [phone, passwordHash, referralCode],
+      'DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2, $3)',
+      [phone, lockoutPhone, '19900000003'],
     )
-    await pool.query(
-      `INSERT INTO users(phone, password_hash, referral_code, status)
-       VALUES ($1, $2, $3, 'active')
-       ON CONFLICT (phone) DO UPDATE
-       SET password_hash = EXCLUDED.password_hash,
-           status = 'active',
-           failed_login_attempts = 0,
-           locked_until = NULL`,
-      [lockoutPhone, passwordHash, lockoutReferralCode],
+    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3)', [phone, lockoutPhone, '19900000003'])
+
+    const firstUser = await createUserAccount(await pool.connect(), { phone, passwordHash })
+    const lockoutUser = await createUserAccount(await pool.connect(), {
+      phone: lockoutPhone,
+      passwordHash,
+    })
+    const referralCode = firstUser.referralCode
+    const lockoutReferralCode = lockoutUser.referralCode
+    assert.equal(isValidReferralCode(referralCode), true)
+    assert.equal(isValidReferralCode(lockoutReferralCode), true)
+    assert.notEqual(referralCode, lockoutReferralCode)
+
+    await assert.rejects(
+      async () => createUserAccount(await pool.connect(), {
+        phone: '19900000003',
+        passwordHash,
+        referralCode,
+      }),
+      /推荐码已被使用/,
     )
+
 
     const firstLogin = await app.inject({
       method: 'POST',
@@ -130,7 +134,7 @@ test('health endpoints and single-device user session rotation', async () => {
     assert.equal(blockedCorrectPassword.statusCode, 423)
 
     await pool.query('DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2)', [phone, lockoutPhone])
-    await pool.query('DELETE FROM users WHERE phone IN ($1, $2)', [phone, lockoutPhone])
+    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3)', [phone, lockoutPhone, '19900000003'])
   } finally {
     await app.close()
   }
