@@ -5,7 +5,7 @@ const navigation = ['火眼', '消息', '通知', '我的']
 <template>
   <view class="page-shell">
     <view class="brand">
-      <navigator class="register-link" url="/pages/register/index">注册 / 登录</navigator>
+      <navigator class="register-link" url="/pages/register/index">注册账号</navigator>
       <text class="tagline">洞察行情先机，一击命中标的</text>
       <text class="brand-name">火眼·X</text>
       <text class="status">目标代码挖掘中</text>
