@@ -32,14 +32,22 @@ test('health endpoints and single-device user session rotation', async () => {
     assert.equal(ready.json().status, 'ready')
 
     const passwordHash = await hashPassword(password)
+    const createTestUser = async (input: Parameters<typeof createUserAccount>[1]) => {
+      const client = await pool.connect()
+      try {
+        return await createUserAccount(client, input)
+      } finally {
+        client.release()
+      }
+    }
     await pool.query(
       'DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2, $3)',
       [phone, lockoutPhone, '19900000003'],
     )
     await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3)', [phone, lockoutPhone, '19900000003'])
 
-    const firstUser = await createUserAccount(await pool.connect(), { phone, passwordHash })
-    const lockoutUser = await createUserAccount(await pool.connect(), {
+    const firstUser = await createTestUser({ phone, passwordHash })
+    const lockoutUser = await createTestUser({
       phone: lockoutPhone,
       passwordHash,
     })
@@ -50,7 +58,7 @@ test('health endpoints and single-device user session rotation', async () => {
     assert.notEqual(referralCode, lockoutReferralCode)
 
     await assert.rejects(
-      async () => createUserAccount(await pool.connect(), {
+      async () => createTestUser({
         phone: '19900000003',
         passwordHash,
         referralCode,
