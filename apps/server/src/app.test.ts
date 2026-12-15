@@ -225,7 +225,7 @@ test('health endpoints and single-device user session rotation', async () => {
 
     await pool.query('DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2)', [phone, lockoutPhone])
     await pool.query('UPDATE users SET referred_by_user_id = NULL WHERE phone = $1', [invitedPhone])
-    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3, $4, $5)', [phone, lockoutPhone, '19900000003', '19900000004', invitedPhone])
+    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3, $4, $5, $6)', [phone, lockoutPhone, '19900000003', '19900000004', invitedPhone, registeredPhone])
   } finally {
     await app.close()
   }
