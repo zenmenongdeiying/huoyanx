@@ -147,6 +147,10 @@ export const registrationRoutes: FastifyPluginAsync = async (app) => {
         [digest(phone), digest(ip)],
       )
 
+      await client.query(
+        'UPDATE registration_challenges SET used_at = now() WHERE phone = $1 AND used_at IS NULL',
+        [phone],
+      )
       const arithmetic = createArithmeticChallenge()
       const code = String(randomInt(1000, 10_000))
       const challenge = await client.query<{ id: string }>(
