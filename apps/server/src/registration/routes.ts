@@ -1,5 +1,5 @@
 import type { FastifyPluginAsync } from 'fastify'
-import { randomInt, createHash } from 'node:crypto'
+import { createHash, randomInt } from 'node:crypto'
 import { z } from 'zod'
 import { pool } from '../db/pool.js'
 import { requireAdmin } from '../auth/routes.js'
@@ -177,7 +177,10 @@ export const registrationRoutes: FastifyPluginAsync = async (app) => {
     if (settings.referral_code_required && !referralCode) {
       return reply.code(400).send({ error: '请填写推荐码' })
     }
-    if (!settings.referral_code_required && referralCode) {\n      return reply.code(400).send({ error: '当前未开放推荐码注册' })\n    }\n    if (referralCode && !/^[A-HJ-NP-Z]\d{3,32}$/.test(referralCode.trim().toUpperCase())) {
+    if (!settings.referral_code_required && referralCode) {
+      return reply.code(400).send({ error: '当前未开放推荐码注册' })
+    }
+    if (referralCode && !/^[A-HJ-NP-Z]\d{3,32}$/.test(referralCode.trim().toUpperCase())) {
       return reply.code(400).send({ error: '推荐码格式不正确' })
     }
 
