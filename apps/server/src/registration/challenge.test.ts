@@ -23,5 +23,7 @@ test('challenge answer hashes are scoped to a challenge and mainland phone valid
   assert.equal(isValidMainlandMobile('12800138000'), false)
   assert.equal(isValidMainlandMobile('1380013800'), false)
   assert.equal(isValidMainlandMobile('13811111111'), false)
-  assert.equal(isValidMainlandMobile('13812345678'), true)\n  assert.equal(isValidMainlandMobile('13811111111'), false)\n  assert.equal(isValidMainlandMobile('13812345678'), true)
+  assert.equal(isValidMainlandMobile('13812345678'), true)
+  assert.equal(isValidMainlandMobile('13811111111'), false)
+  assert.equal(isValidMainlandMobile('13812345678'), true)
 })
