@@ -29,7 +29,10 @@ export async function apiRequest<T>(
           return
         }
 
-        reject(new Error(`API request failed (${response.statusCode})`))
+        const payload = response.data as { error?: string; retryAfter?: number } | null
+        const error = new Error(payload?.error || `API request failed (${response.statusCode})`)
+        Object.assign(error, { statusCode: response.statusCode, retryAfter: payload?.retryAfter })
+        reject(error)
       },
       fail: reject,
     })
