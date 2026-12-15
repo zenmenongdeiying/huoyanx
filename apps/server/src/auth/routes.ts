@@ -127,12 +127,13 @@ async function requireUser(request: FastifyRequest, reply: FastifyReply): Promis
   const result = await pool.query<{
     id: string
     phone: string
+    referral_code: string
     membership_expires_at: Date | null
     status: string
     freeze_reason: string | null
     freeze_until: Date | null
   }>(
-    `SELECT u.id, u.phone, u.membership_expires_at, u.status, u.freeze_reason, u.freeze_until
+    `SELECT u.id, u.phone, u.referral_code, u.membership_expires_at, u.status, u.freeze_reason, u.freeze_until
      FROM user_sessions s
      JOIN users u ON u.id = s.user_id
      WHERE s.token_hash = $1
@@ -159,6 +160,7 @@ async function requireUser(request: FastifyRequest, reply: FastifyReply): Promis
   request.userAuth = {
     id: user.id,
     phone: user.phone.trim(),
+    referralCode: user.referral_code,
     membershipExpiresAt: user.membership_expires_at,
   }
 }
@@ -321,6 +323,7 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
   app.get('/user/me', { preHandler: requireUser }, async (request) => ({
     id: request.userAuth!.id,
     phone: request.userAuth!.phone,
+    referralCode: request.userAuth!.referralCode,
     role: request.userAuth!.membershipExpiresAt && request.userAuth!.membershipExpiresAt > new Date()
       ? 'member'
       : 'user',
