@@ -350,7 +350,7 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
     return {
       items: result.rows.map((user) => ({
         id: user.id,
-        maskedPhone: user.phone.replace(/^(\\d{3})\\d{4}(\\d{4})$/, '$1****$2'),
+        maskedPhone: user.phone.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2'),
         registeredAt: user.created_at,
       })),
       total: result.rows[0]?.total_count ?? 0,
