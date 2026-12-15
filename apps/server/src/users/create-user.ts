@@ -39,6 +39,7 @@ export async function createUserAccount(
         [input.phone, input.passwordHash, referralCode],
       )
       const user = result.rows[0]
+      if (!user) throw new Error('创建用户失败，请重试')
       return {
         id: user.id,
         phone: user.phone.trim(),
