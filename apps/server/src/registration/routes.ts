@@ -1,5 +1,5 @@
 import type { FastifyPluginAsync } from 'fastify'
-import { createHash, randomInt } from 'node:crypto'
+import { createHash, randomInt, randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import { pool } from '../db/pool.js'
 import { requireAdmin } from '../auth/routes.js'
@@ -153,19 +153,11 @@ export const registrationRoutes: FastifyPluginAsync = async (app) => {
       )
       const arithmetic = createArithmeticChallenge()
       const code = String(randomInt(1000, 10_000))
-      const challenge = await client.query<{ id: string }>(
-        `INSERT INTO registration_challenges(phone, code_hash, answer_hash, expires_at)
-         VALUES ($1, '', '', now() + interval '5 minutes')
-         RETURNING id`,
-        [phone],
-      )
-      const id = challenge.rows[0]?.id
-      if (!id) throw new Error('无法创建注册验证，请稍后重试')
+      const id = randomUUID()
       await client.query(
-        `UPDATE registration_challenges
-         SET code_hash = $2, answer_hash = $3
-         WHERE id = $1`,
-        [id, hashChallengeValue(id, code), hashChallengeValue(id, arithmetic.answer)],
+        `INSERT INTO registration_challenges(id, phone, code_hash, answer_hash, expires_at)
+         VALUES ($1, $2, $3, $4, now() + interval '5 minutes')`,
+        [id, phone, hashChallengeValue(id, code), hashChallengeValue(id, arithmetic.answer)],
       )
       await client.query('COMMIT')
       const remainingToday = Math.max(0, Math.min(...limits.rows.map((limit) => 2 - limit.request_count)))
