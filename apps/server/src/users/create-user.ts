@@ -30,7 +30,7 @@ export async function createUserAccount(
   const inviterCode = input.invitedByReferralCode?.trim().toUpperCase()
 
   if (customCode && !isValidReferralCode(customCode)) {
-    throw new Error('推荐码格式必须为一个非 I/O 字母加三位或四位数字')
+    throw new Error('推荐码格式必须为一个非 I/O 字母加至少三位数字')
   }
   if (inviterCode && !isValidReferralCode(inviterCode)) {
     throw new Error('推荐人的推荐码格式不正确')
