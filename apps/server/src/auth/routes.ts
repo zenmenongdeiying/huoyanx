@@ -330,6 +330,33 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
     membershipExpiresAt: request.userAuth!.membershipExpiresAt,
   }))
 
+  app.get('/user/referrals', { preHandler: requireUser }, async (request) => {
+    if (!pool) return { items: [], total: 0 }
+
+    const result = await pool.query<{
+      id: string
+      phone: string
+      created_at: Date
+      total_count: number
+    }>(
+      `SELECT id, phone, created_at, count(*) OVER()::int AS total_count
+       FROM users
+       WHERE referred_by_user_id = $1
+       ORDER BY created_at DESC, id DESC
+       LIMIT 100`,
+      [request.userAuth!.id],
+    )
+
+    return {
+      items: result.rows.map((user) => ({
+        id: user.id,
+        maskedPhone: user.phone.replace(/^(\\d{3})\\d{4}(\\d{4})$/, '$1****$2'),
+        registeredAt: user.created_at,
+      })),
+      total: result.rows[0]?.total_count ?? 0,
+    }
+  })
+
   app.get('/admin/me', { preHandler: requireAdmin }, async (request) => ({
     id: request.adminAuth!.id,
     username: request.adminAuth!.username,
