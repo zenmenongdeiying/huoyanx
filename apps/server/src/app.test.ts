@@ -40,7 +40,7 @@ test('health endpoints and single-device user session rotation', async () => {
     })
     assert.equal(issued.statusCode, 200)
     const challenge = issued.json()
-    assert.match(challenge.registrationCode, /^\\d{4}$/)
+    assert.match(challenge.registrationCode, /^\d{4}$/)
     assert.equal(challenge.expiresInSeconds, 300)
     const [left, operator, right] = challenge.question.split(' ')
     const answer = String(operator === '+' ? Number(left) + Number(right) : Number(left) - Number(right))
