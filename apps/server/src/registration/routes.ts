@@ -6,9 +6,9 @@ import { hashPassword } from '../security/password.js'
 import { createUserAccount } from '../users/create-user.js'
 import { createArithmeticChallenge, hashChallengeValue, isValidMainlandMobile } from './challenge.js'
 
-const issueSchema = z.object({ phone: z.string().regex(/^1[3-9]\d{9}$/) })
+const issueSchema = z.object({ phone: z.string().refine(isValidMainlandMobile) })
 const registerSchema = z.object({
-  phone: z.string().regex(/^1[3-9]\d{9}$/),
+  phone: z.string().refine(isValidMainlandMobile),
   password: z.string().min(6).max(20),
   confirmPassword: z.string().min(6).max(20),
   challengeId: z.string().uuid(),
@@ -144,7 +144,7 @@ export const registrationRoutes: FastifyPluginAsync = async (app) => {
     if (settings.referral_code_required && !referralCode) {
       return reply.code(400).send({ error: '请填写推荐码' })
     }
-    if (referralCode && !/^[A-HJ-NP-Z]\d{3,32}$/.test(referralCode.trim().toUpperCase())) {
+    if (!settings.referral_code_required && referralCode) {\n      return reply.code(400).send({ error: '当前未开放推荐码注册' })\n    }\n    if (referralCode && !/^[A-HJ-NP-Z]\d{3,32}$/.test(referralCode.trim().toUpperCase())) {
       return reply.code(400).send({ error: '推荐码格式不正确' })
     }
 
