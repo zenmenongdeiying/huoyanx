@@ -147,7 +147,8 @@ export const registrationRoutes: FastifyPluginAsync = async (app) => {
          RETURNING id`,
         [phone],
       )
-      const id = challenge.rows[0].id
+      const id = challenge.rows[0]?.id
+      if (!id) throw new Error('无法创建注册验证，请稍后重试')
       await client.query(
         `UPDATE registration_challenges
          SET code_hash = $2, answer_hash = $3
