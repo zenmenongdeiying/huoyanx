@@ -3,12 +3,15 @@ import test from 'node:test'
 import { buildApp } from './app.js'
 import { pool } from './db/pool.js'
 import { hashPassword } from './security/password.js'
+import { generateReferralCode, isValidReferralCode } from './security/referral-code.js'
 
 test('health endpoints and single-device user session rotation', async () => {
   const app = await buildApp()
   const phone = '19900000001'
   const lockoutPhone = '19900000002'
   const password = 'test-password-123'
+  const referralCode = generateReferralCode()
+  const lockoutReferralCode = generateReferralCode()
 
   try {
     const live = await app.inject({ method: 'GET', url: '/health/live' })
@@ -30,8 +33,8 @@ test('health endpoints and single-device user session rotation', async () => {
 
     const passwordHash = await hashPassword(password)
     await pool.query(
-      `INSERT INTO users(phone, password_hash, status)
-       VALUES ($1, $2, 'active')
+      `INSERT INTO users(phone, password_hash, referral_code, status)
+       VALUES ($1, $2, $3, 'active')
        ON CONFLICT (phone) DO UPDATE
        SET password_hash = EXCLUDED.password_hash,
            status = 'active',
@@ -39,17 +42,17 @@ test('health endpoints and single-device user session rotation', async () => {
            locked_until = NULL,
            freeze_reason = NULL,
            freeze_until = NULL`,
-      [phone, passwordHash],
+      [phone, passwordHash, referralCode],
     )
     await pool.query(
-      `INSERT INTO users(phone, password_hash, status)
-       VALUES ($1, $2, 'active')
+      `INSERT INTO users(phone, password_hash, referral_code, status)
+       VALUES ($1, $2, $3, 'active')
        ON CONFLICT (phone) DO UPDATE
        SET password_hash = EXCLUDED.password_hash,
            status = 'active',
            failed_login_attempts = 0,
            locked_until = NULL`,
-      [lockoutPhone, passwordHash],
+      [lockoutPhone, passwordHash, lockoutReferralCode],
     )
 
     const firstLogin = await app.inject({
@@ -69,6 +72,8 @@ test('health endpoints and single-device user session rotation', async () => {
     })
     assert.equal(firstMe.statusCode, 200)
     assert.equal(firstMe.json().phone, phone)
+    assert.equal(firstMe.json().referralCode, referralCode)
+    assert.equal(isValidReferralCode(firstMe.json().referralCode), true)
 
     const secondLogin = await app.inject({
       method: 'POST',
@@ -129,4 +134,19 @@ test('health endpoints and single-device user session rotation', async () => {
   } finally {
     await app.close()
   }
+})
+
+
+test('referral codes use one unambiguous letter and three random digits', () => {
+  for (let index = 0; index < 500; index += 1) {
+    const code = generateReferralCode()
+    assert.equal(isValidReferralCode(code), true)
+    assert.equal(code.length, 4)
+    assert.equal(/[IO]/.test(code), false)
+  }
+
+  assert.equal(isValidReferralCode('I123'), false)
+  assert.equal(isValidReferralCode('O123'), false)
+  assert.equal(isValidReferralCode('A12'), false)
+  assert.equal(isValidReferralCode('A1234'), false)
 })
