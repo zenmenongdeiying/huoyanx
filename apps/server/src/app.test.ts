@@ -3,7 +3,7 @@ import test from 'node:test'
 import { buildApp } from './app.js'
 import { pool } from './db/pool.js'
 import { hashPassword } from './security/password.js'
-import { generateReferralCode, isValidReferralCode } from './security/referral-code.js'
+import { generateReferralCode, getReferralCodeDigitLength, isValidReferralCode } from './security/referral-code.js'
 import { createUserAccount } from './users/create-user.js'
 
 test('health endpoints and single-device user session rotation', async () => {
@@ -11,6 +11,7 @@ test('health endpoints and single-device user session rotation', async () => {
   const phone = '19900000001'
   const lockoutPhone = '19900000002'
   const password = 'test-password-123'
+  const invitedPhone = '19900000005'
 
 
   try {
@@ -42,9 +43,9 @@ test('health endpoints and single-device user session rotation', async () => {
     }
     await pool.query(
       'DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2, $3, $4)',
-      [phone, lockoutPhone, '19900000003', '19900000004'],
+      [phone, lockoutPhone, '19900000003', '19900000004', invitedPhone],
     )
-    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3, $4)', [phone, lockoutPhone, '19900000003', '19900000004'])
+    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3, $4, $5)', [phone, lockoutPhone, '19900000003', '19900000004', invitedPhone])
 
     const firstUser = await createTestUser({ phone, passwordHash })
     const lockoutUser = await createTestUser({
@@ -63,6 +64,13 @@ test('health endpoints and single-device user session rotation', async () => {
       referralCode: 'B007',
     })
     assert.equal(manualCodeUser.referralCode, 'B007')
+
+    const invitedUser = await createTestUser({
+      phone: invitedPhone,
+      passwordHash,
+      invitedByReferralCode: firstUser.referralCode,
+    })
+    assert.equal(invitedUser.referredByUserId, firstUser.id)
 
     await assert.rejects(
       async () => createTestUser({
@@ -126,6 +134,15 @@ test('health endpoints and single-device user session rotation', async () => {
     })
     assert.equal(activeSession.statusCode, 200)
 
+    const referredFriends = await app.inject({
+      method: 'GET',
+      url: '/api/v1/auth/user/referrals',
+      headers: { cookie: secondCookie },
+    })
+    assert.equal(referredFriends.statusCode, 200)
+    assert.equal(referredFriends.json().total, 1)
+    assert.equal(referredFriends.json().items[0].maskedPhone, '199****0005')
+
     const logout = await app.inject({
       method: 'POST',
       url: '/api/v1/auth/user/logout',
@@ -175,5 +192,11 @@ test('referral codes use one unambiguous letter and three random digits', () => 
   assert.equal(isValidReferralCode('I123'), false)
   assert.equal(isValidReferralCode('O123'), false)
   assert.equal(isValidReferralCode('A12'), false)
-  assert.equal(isValidReferralCode('A1234'), false)
+  const extendedCode = generateReferralCode(4)
+  assert.equal(extendedCode.length, 5)
+  assert.equal(isValidReferralCode(extendedCode), true)
+  assert.equal(getReferralCodeDigitLength(21_599), 3)
+  assert.equal(getReferralCodeDigitLength(21_600), 4)
+  assert.equal(isValidReferralCode('A1234'), true)
+  assert.equal(isValidReferralCode('A12345'), false)
 })
