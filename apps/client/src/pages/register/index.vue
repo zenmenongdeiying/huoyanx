@@ -66,6 +66,14 @@ function startCountdown(seconds: number) {
   }, 1000)
 }
 
+function invalidateChallenge() {
+  challengeId.value = ''
+  registrationCode.value = ''
+  arithmeticQuestion.value = ''
+  arithmeticAnswer.value = ''
+  successMessage.value = ''
+}
+
 async function requestChallenge() {
   errorMessage.value = ''
   successMessage.value = ''
@@ -98,6 +106,7 @@ async function requestChallenge() {
       : 0
     if (retryAfter > 0) startCountdown(retryAfter)
     errorMessage.value = error instanceof Error ? error.message : '获取注册匹配码失败'
+    if (errorMessage.value.includes('今日获取次数已用完')) remainingToday.value = 0
   } finally {
     requestingCode.value = false
   }
@@ -166,7 +175,7 @@ onBeforeUnmount(() => {
       <template v-else>
         <view class="field">
           <text class="field-label">手机号码</text>
-          <input v-model="phone" class="field-input" type="number" maxlength="11" placeholder="请输入中国大陆手机号" />
+          <input v-model="phone" class="field-input" type="number" maxlength="11" placeholder="请输入中国大陆手机号" @input="invalidateChallenge" />
         </view>
         <view class="field">
           <text class="field-label">设置密码</text>
