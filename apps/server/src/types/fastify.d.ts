@@ -5,6 +5,7 @@ declare module 'fastify' {
     userAuth?: {
       id: string
       phone: string
+      referralCode: string
       membershipExpiresAt: Date | null
     }
     adminAuth?: {
