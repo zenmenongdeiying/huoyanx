@@ -31,6 +31,14 @@ async function getSettings() {
 }
 
 export const registrationRoutes: FastifyPluginAsync = async (app) => {
+  app.get('/user/registration-options', async (_request, reply) => {
+    const settings = await getSettings()
+    if (!settings) return reply.code(503).send({ error: '系统设置暂不可用' })
+    return {
+      openRegistration: settings.open_registration,
+      referralCodeRequired: settings.referral_code_required,
+    }
+  })
   const settingsSchema = z.object({
     openRegistration: z.boolean(),
     referralCodeRequired: z.boolean(),
@@ -156,7 +164,19 @@ export const registrationRoutes: FastifyPluginAsync = async (app) => {
         [id, hashChallengeValue(id, code), hashChallengeValue(id, arithmetic.answer)],
       )
       await client.query('COMMIT')
-      return { challengeId: id, registrationCode: code, question: arithmetic.question, expiresInSeconds: 300 }
+      const remainingToday = Math.max(0, Math.min(...limits.rows.map((limit) => 2 - limit.request_count)))
+      const nextRequestWaitSeconds = remainingToday > 0
+        ? Math.max(...limits.rows.map((limit) => limit.request_count === 0 ? 60 : 120))
+        : null
+      reply.header('Cache-Control', 'no-store')
+      return {
+        challengeId: id,
+        registrationCode: code,
+        question: arithmetic.question,
+        expiresInSeconds: 300,
+        remainingToday,
+        nextRequestWaitSeconds,
+      }
     } catch (error) {
       await client.query('ROLLBACK')
       throw error
