@@ -41,10 +41,10 @@ test('health endpoints and single-device user session rotation', async () => {
       }
     }
     await pool.query(
-      'DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2, $3)',
-      [phone, lockoutPhone, '19900000003'],
+      'DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2, $3, $4)',
+      [phone, lockoutPhone, '19900000003', '19900000004'],
     )
-    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3)', [phone, lockoutPhone, '19900000003'])
+    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3, $4)', [phone, lockoutPhone, '19900000003', '19900000004'])
 
     const firstUser = await createTestUser({ phone, passwordHash })
     const lockoutUser = await createTestUser({
@@ -57,13 +57,28 @@ test('health endpoints and single-device user session rotation', async () => {
     assert.equal(isValidReferralCode(lockoutReferralCode), true)
     assert.notEqual(referralCode, lockoutReferralCode)
 
+    const manualCodeUser = await createTestUser({
+      phone: '19900000003',
+      passwordHash,
+      referralCode: 'B007',
+    })
+    assert.equal(manualCodeUser.referralCode, 'B007')
+
     await assert.rejects(
       async () => createTestUser({
-        phone: '19900000003',
+        phone: '19900000004',
         passwordHash,
-        referralCode,
+        referralCode: 'B007',
       }),
       /推荐码已被使用/,
+    )
+    await assert.rejects(
+      async () => createTestUser({
+        phone: '19900000004',
+        passwordHash,
+        referralCode: 'I123',
+      }),
+      /推荐码格式/,
     )
 
 
@@ -142,7 +157,7 @@ test('health endpoints and single-device user session rotation', async () => {
     assert.equal(blockedCorrectPassword.statusCode, 423)
 
     await pool.query('DELETE FROM login_security_events WHERE attempted_phone IN ($1, $2)', [phone, lockoutPhone])
-    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3)', [phone, lockoutPhone, '19900000003'])
+    await pool.query('DELETE FROM users WHERE phone IN ($1, $2, $3, $4)', [phone, lockoutPhone, '19900000003', '19900000004'])
   } finally {
     await app.close()
   }
