@@ -25,7 +25,9 @@ const REFERRAL_CODE_UNIQUE_CONSTRAINT = 'users_referral_code_uidx'
 export async function createUserAccount(
   client: PoolClient,
   input: CreateUserAccountInput,
+  options: { manageTransaction?: boolean } = {},
 ): Promise<CreatedUserAccount> {
+  const manageTransaction = options.manageTransaction ?? true
   const customCode = input.referralCode?.trim().toUpperCase()
   const inviterCode = input.invitedByReferralCode?.trim().toUpperCase()
 
@@ -36,7 +38,7 @@ export async function createUserAccount(
     throw new Error('推荐人的推荐码格式不正确')
   }
 
-  await client.query('BEGIN')
+  if (manageTransaction) await client.query('BEGIN')
   try {
     // Serialize allocation so the 90% threshold is crossed exactly once.
     await client.query('SELECT pg_advisory_xact_lock(731205151)')
@@ -98,7 +100,7 @@ export async function createUserAccount(
 
       const user = result.rows[0]
       if (user) {
-        await client.query('COMMIT')
+        if (manageTransaction) await client.query('COMMIT')
         return {
           id: user.id,
           phone: user.phone.trim(),
@@ -120,7 +122,7 @@ export async function createUserAccount(
 
     throw new Error('暂时无法分配唯一推荐码，请稍后重试')
   } catch (error) {
-    await client.query('ROLLBACK')
+    if (manageTransaction) await client.query('ROLLBACK')
     const databaseError = error as { code?: string; constraint?: string }
     if (databaseError.code === '23505' && databaseError.constraint !== REFERRAL_CODE_UNIQUE_CONSTRAINT) {
       throw new Error('手机号已注册或账号信息冲突')
