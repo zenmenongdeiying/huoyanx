@@ -33,6 +33,14 @@ test('health endpoints and single-device user session rotation', async () => {
     assert.equal(ready.statusCode, 200)
     assert.equal(ready.json().status, 'ready')
 
+    const registrationOptions = await app.inject({
+      method: 'GET',
+      url: '/api/v1/auth/user/registration-options',
+    })
+    assert.equal(registrationOptions.statusCode, 200)
+    assert.equal(registrationOptions.json().openRegistration, true)
+    assert.equal(registrationOptions.json().referralCodeRequired, false)
+
     const issued = await app.inject({
       method: 'POST',
       url: '/api/v1/auth/user/registration-challenge',
@@ -42,6 +50,8 @@ test('health endpoints and single-device user session rotation', async () => {
     const challenge = issued.json()
     assert.match(challenge.registrationCode, /^\d{4}$/)
     assert.equal(challenge.expiresInSeconds, 300)
+    assert.equal(challenge.remainingToday, 2)
+    assert.equal(challenge.nextRequestWaitSeconds, 60)
     const [left, operator, right] = challenge.question.split(' ')
     const answer = String(operator === '+' ? Number(left) + Number(right) : Number(left) - Number(right))
     const registrationPayload = {
